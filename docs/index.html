@@ -314,6 +314,13 @@
   .sit b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.4px; }
   .sit small { display: block; color: var(--sub); font-size: 13px; margin-top: 2px; }
   .sit .arr { margin-left: auto; color: var(--mute); font-size: 22px; }
+  /* 시작 화면 상황 고르기: 2×2 타일 */
+  .sit { grid-template-columns: 1fr 1fr; }
+  .sit button { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; min-height: 150px; }
+  .sit .arr { display: none; }
+  .sit b { line-height: 1.35; word-break: keep-all; }
+  .sit small { word-break: keep-all; line-height: 1.45; margin-top: 6px; }
+  @media (max-width: 350px) { .sit button { padding: 14px 12px; min-height: 140px; } .sit b { font-size: 15px; } .sit small { font-size: 12px; } }
   /* 생존 기록 */
   .life { background: var(--gray); border-radius: 16px; padding: 16px; margin: 10px 0; }
   .life .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
