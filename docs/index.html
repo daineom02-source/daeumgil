@@ -41,6 +41,8 @@
   body.bigtxt .money-in input { width: 82px; }
   body.bigtxt .money-in em { width: 30px; }
   body.bigtxt .cta .btn { font-size: 18px; }
+  .pchip { display: flex; align-items: center; gap: 6px; width: fit-content; margin: -2px 16px 8px; padding: 5px 12px 5px 8px; border-radius: 12px; font-size: 13px; font-weight: 700; }
+  .pchip svg { width: 18px; height: 18px; flex-shrink: 0; }
   .bar-top .ttl { text-align: center; font-weight: 700; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .progress { height: 3px; background: var(--gray); } .progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
   .scr { padding: 8px 20px 120px; }
@@ -431,6 +433,9 @@
 
   /* ---- 토스식: 한 화면에 한 가지 ---- */
   .vh { display: none !important; }
+  .scr.wiz [data-steps] { display: none !important; }
+  #r-biz, #r-move { display: none !important; }
+  #s3 .tabs { margin: 6px 0 18px; }
   .vbadge { display: inline-block; padding: 3px 10px; border-radius: 10px; color: #fff; font-size: 14px; font-weight: 800; margin: 0 0 6px; }
   .tcard { background: #f9fafb; border-radius: 20px; padding: 2px 18px; margin: 0 0 8px; }
   .tcard .r, .tlist .r { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 0; border: 0; border-bottom: 1px solid var(--gray); background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
@@ -510,6 +515,7 @@
 <div class="app">
   <div class="bar-top">
     <div class="row"><button class="back" id="backBtn" aria-label="이전 화면" disabled><span>‹</span>이전</button><div class="ttl" id="ttl">다음길</div><button class="big" id="bigBtn" aria-pressed="false" aria-label="글씨 크게 보기">가<b>가</b></button></div>
+    <div class="pchip hidden" id="pchip"></div>
     <div class="progress"><i id="prog"></i></div>
   </div>
 
@@ -723,13 +729,15 @@
   <!-- 다시 시작 -->
   <section id="s3" class="scr hidden">
     <div class="steps hidden" data-steps></div>
-    <div class="vhead"><div class="vart" style="background:#e8f3ff"><svg viewBox="0 0 64 64" role="img" aria-label="바꾸기 아이콘"><circle cx="32" cy="32" r="26" fill="#3182f6"/><path d="M18 26h26l-6-6M46 38H20l6 6" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="s3t" style="--hlc:var(--accent)">다시 시작할 길을<br><span class="hl">골라 봤어요</span></h2></div>
-    <p class="lead" id="s3l"></p>
+    <div class="vhead vh"><div class="vart" style="background:#e8f3ff"><svg viewBox="0 0 64 64" role="img" aria-label="바꾸기 아이콘"><circle cx="32" cy="32" r="26" fill="#3182f6"/><path d="M18 26h26l-6-6M46 38H20l6 6" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 id="s3t" style="--hlc:var(--accent)">다시 시작할 길을<br><span class="hl">골라 봤어요</span></h2></div>
+    <p class="lead vh" id="s3l"></p>
     <div class="tabs" id="rtabs"><button data-t="biz" class="on">업종 바꾸기</button><button data-t="move">가게 옮기기</button></div>
     <div id="r-biz"></div>
     <div id="r-move" class="hidden"></div>
-    <p class="pathnote">임대료와 매출은 공공데이터에 없어서 반영하지 않았어요. 후보를 정했다면 현장을 직접 보고 상담도 받아 보세요.</p>
-    <ol class="check">
+    <div id="rT-biz"></div><div id="rT-move" class="hidden"></div>
+    <div class="tlist" id="rCommon"></div>
+    <p class="pathnote vh" id="rNote">임대료와 매출은 공공데이터에 없어서 반영하지 않았어요. 후보를 정했다면 현장을 직접 보고 상담도 받아 보세요.</p>
+    <ol class="check vh" id="rCheck">
       <li>희망리턴패키지 재기사업화<small>폐업 후 다시 창업하거나 업종을 바꾸는 소상공인에게 교육·컨설팅과 사업화 자금을 지원해요. 2026년 접수는 끝났고 2027년 1월에 공고돼요.</small><a class="go" href="https://www.sbiz.or.kr/nhrp/edc/stupAbout.do?pageGubun=1" target="_blank" rel="noopener">희망리턴패키지 보기 ›</a></li>
       <li>경기 재도전학교<small>경기도가 운영하는 재기 프로그램이에요. 합숙 교육과 전문가 컨설팅으로 재창업·재취업을 돕고, 수료생 절반 가까이가 재기에 성공했어요.</small><a class="go tel" href="https://www.gg.go.kr" target="_blank" rel="noopener">경기도 누리집에서 찾기 ›</a></li>
       <li>경영 상담부터 받아 보세요<small>소상공인 통합콜센터 1533-0100에서 업종 전환·이전 상담 창구를 안내받을 수 있어요.</small><a class="go tel" href="tel:1533-0100">전화 1533-0100</a></li>
@@ -867,7 +875,7 @@
     return;
   }
   let [cats, IDX, CHGALL, SUP, JC, POLY, LMETA, FMETA, NTS, REV] = loaded;
-  let PICKED = false, MANUAL = false, VN = null, VL = null, VF = null, LIC = null, NAMES = null, NAMES_FILE = '', PATH = 'think', FRB = new Map(); // 점포 번호 → 브랜드 번호
+  let PICKED = false, MANUAL = false, VN = null, VL = null, VF = null, LIC = null, NAMES = null, NAMES_FILE = '', PATH = 'think', START = '', FRB = new Map(); // 점포 번호 → 브랜드 번호
   let city, N, catCount = {}, catList = [], CHG = {}, SIGUN = '';
   const svgNS = 'http://www.w3.org/2000/svg';
   const mk = (tag, attrs) => { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
@@ -1396,7 +1404,7 @@
   const PATHS = { think: ['s0', 's1', 's2', 's4'], close: ['s0', 's1', 's5'], restart: ['s0', 's1', 's2', 's3'], closed: ['s0', 's1', 's5'] };
   let ORDER = PATHS.think;
   let VIA = false; // 리포트에서 이어 온 흐름인지 (진행 표시용)
-  const TITLE = { s0: '', s1: '가게 정보', s2: '내 상권 리포트', s3: '다시 시작하기', s4: '다음 단계', s5: '폐업 정리 플랜', s6: '숫자로 따져 보기', s7: '가게 넘기기' };
+  const TITLE = { s0: '', s1: '가게 정보', s2: '내 상권 리포트', s3: '다시 시작하기', s4: '버티는 방법', s5: '폐업 정리 플랜', s6: '숫자로 따져 보기', s7: '가게 넘기기' };
   let cur = 's0';
   // 폰의 뒤로가기(제스처·버튼)도 앱 안에서 이전 화면으로 가게 기록을 남긴다
   function show(id, fromPop) {
@@ -1413,6 +1421,7 @@
     $('prog').style.width = ((k < 0 ? ORDER.length - 1 : k) / (ORDER.length - 1) * 100) + '%';
     $('backBtn').disabled = k === 0; $('ttl').textContent = TITLE[id];
     window.scrollTo({ top: 0 });
+    pchip(id);
     if (MODE !== 'svg') setTimeout(() => { if (id === 's1') fitPick(); if (id === 's2') fitRad(); }, 30);
     // 한 화면에 한 가지: 리포트·숫자·정리 플랜은 화면 안에서 보기(view)를 바꾼다
     if (VDEF[id]) {
@@ -1497,7 +1506,16 @@
     updGo();
     $('s2next').textContent = p === 'restart' ? '바꿀 업종·옮길 동네 보기' : '다음 단계 보기';
   }
-  document.querySelectorAll('#sit button').forEach(b => { b.disabled = false; b.addEventListener('click', () => { VIA = false; setPath(b.dataset.p); show('s1'); }); });
+  document.querySelectorAll('#sit button').forEach(b => { b.disabled = false; b.addEventListener('click', () => { VIA = false; START = b.dataset.p; setPath(b.dataset.p); show('s1'); }); });
+  // 맨 처음 고른 상황을 위에 색깔 표시로 계속 보여 준다 (시작 화면 타일과 같은 색)
+  const PCHIP = { think: ['폐업 고민 중', '#e8f3ff', '#1b64da'], close: ['가게 정리', '#fff4e0', '#b25e00'], restart: ['다시 시작', '#efedff', '#5b45c9'], closed: ['이미 폐업', '#e6f8f1', '#0a7d4a'] };
+  function pchip(id) {
+    const k = START || PATH, c = PCHIP[k], el = $('pchip');
+    el.classList.toggle('hidden', id === 's0' || !c); if (!c) return;
+    const svg = (document.querySelector(`#sit [data-p="${k}"] .ic svg`) || { outerHTML: '' }).outerHTML;
+    el.style.background = c[1]; el.style.color = c[2];
+    el.innerHTML = `${svg}${c[0]}`; el.setAttribute('aria-label', '처음 고른 상황: ' + c[0]);
+  }
   $('loadMsg').remove();
   $('s2next').addEventListener('click', () => goAct($('s2next').dataset.a || (PATH === 'restart' ? 'move' : 'stay')));
   document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', () => show('s0')));
@@ -1868,7 +1886,7 @@
     const high = near.surv !== null && all.surv !== null && near.surv > all.surv + 0.05;
     $('lifeTag').textContent = near.surv === null ? '표본 적음' : low ? '시 평균보다 짧게 버팀' : high ? '시 평균보다 오래 버팀' : '시 평균과 비슷';
     $('lifeTag').className = 'tag ' + (near.surv === null ? 'w' : low ? 'y' : 'n');
-    VL = { s, low, high, local: near.surv !== null, cl: near.cl, op: near.op };
+    VL = { s, low, high, all: all.surv, local: near.surv !== null, cl: near.cl, op: near.op };
     const cafe = name === '카페' ? ' 카페는 대부분 휴게음식점으로 등록해서, 일반음식점으로 등록한 곳만 들어 있어요.' : '';
     $('lfText').textContent = `반경 500m 안에서 지난 3년 동안 ${name} ${near.op}곳이 문을 열고 ${near.cl}곳이 문을 닫았어요.` +
       (near.cl ? ` 문 닫은 가게는 평균 ${ym(near.avg)} 영업했어요.` : '') +
@@ -1926,11 +1944,11 @@
     const row = (l, v, c, sm) => `<button type="button" class="r" data-why="${WK}"><span>${l}</span><div><b class="${c}">${v}</b>${sm ? `<small>${sm}</small>` : ''}</div><i class="ch" aria-hidden="true">›</i></button>`;
     const t1 = row(`반경 500m 같은 업종`, `${mine}곳`, dense ? 'bad' : Math.round(ratio * 10) / 10 < 1 ? 'good' : '', `시 평균의 ${ratio.toFixed(1)}배`);
     WK = VN ? 'nts' : 'chg';
-    const t2 = VN ? row(`${SIGUN} 사장님 수 1년 변화`, sgn(VN.r), VN.r < -0.03 ? 'bad' : VN.r > 0.03 ? 'good' : '', '')
+    const t2 = VN ? row(`${SIGUN} 사장님 수 1년 변화`, sgn(VN.r), VN.r < -0.03 ? 'bad' : VN.r > 0.03 ? 'good' : '', VN.gg !== null ? `경기도 ${sgn(VN.gg)}` : '')
       : row('동네 상권 변화', ch ? ch.type : '-', shrink ? 'bad' : ch && ch.type === '상권확장' ? 'good' : '', '');
     WK = VL && VL.s !== null ? 'life' : VF ? 'fr' : 'chg';
-    const t3 = VL && VL.s !== null ? row('3년 넘게 버틴 가게', pct(VL.s), VL.low ? 'bad' : VL.high ? 'good' : '', VL.low ? '시 평균보다 낮아요' : VL.high ? '시 평균보다 높아요' : '')
-      : VF ? row('주변 같은 업종 중 프랜차이즈', Math.round(VF.p * 100) + '%', VF.hi ? 'bad' : '', '')
+    const t3 = VL && VL.s !== null ? row('3년 넘게 버틴 가게', pct(VL.s), VL.low ? 'bad' : VL.high ? 'good' : '', VL.local && VL.all !== null ? `시 평균 ${pct(VL.all)}` : '시 전체 기준')
+      : VF ? row('주변 같은 업종 중 프랜차이즈', Math.round(VF.p * 100) + '%', VF.hi ? 'bad' : '', `시 평균 ${Math.round(VF.cp * 100)}%`)
       : row('동네 상권 변화', ch ? ch.type : '-', shrink ? 'bad' : '', '');
     $('vTiles').innerHTML = t1 + t3 + t2;
     $('vTiles').querySelectorAll('[data-why]').forEach(b => b.onclick = () => whySheet(b.dataset.why, o, level));
@@ -2370,7 +2388,7 @@
   const ga = w => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c <= 11171 && c % 28 ? '이' : '가'; };
   function setRTab(t) {
     document.querySelectorAll('#rtabs button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
-    ['biz', 'move'].forEach(k => $('r-' + k).classList.toggle('hidden', k !== t));
+    ['biz', 'move'].forEach(k => { $('r-' + k).classList.toggle('hidden', k !== t); $('rT-' + k).classList.toggle('hidden', k !== t); });
   }
   document.querySelectorAll('#rtabs button').forEach(b => b.addEventListener('click', () => setRTab(b.dataset.t)));
   function rerun(catIdx, dongIdx) {
@@ -2436,7 +2454,32 @@
       </ul><button class="go" data-dong="${x.d}">이 동네로 진단해 보기 ›</button></div>`).join('');
     document.querySelectorAll('#r-biz [data-cat]').forEach(b => b.onclick = () => rerun(Number(b.dataset.cat), null));
     document.querySelectorAll('#r-move [data-dong]').forEach(b => b.onclick = () => rerun(null, Number(b.dataset.dong)));
+    restartToss();
     setRTab('biz');
+  }
+  // 업종 바꾸기·가게 옮기기: 1위를 크게, 후보는 한 줄씩, 자세한 건 눌러서
+  function restartToss() {
+    const rr = (k, l, v, sm) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b>${v}</b>${sm ? `<small>${sm}</small>` : ''}</div><i class="ch" aria-hidden="true">›</i></button>`;
+    const strip = h => h.replace(/ id="[^"]*"/g, '');
+    [['biz', '바꿀 만한 업종', '이 업종으로 진단해 보기'], ['move', '옮길 만한 동네', '이 동네로 진단해 보기']].forEach(([t, what]) => {
+      const box = $('r-' + t), out = $('rT-' + t), cards = [...box.querySelectorAll('.rc')], notes = [...box.querySelectorAll('.pathnote')].map(x => x.outerHTML).join('');
+      if (!cards.length) { out.innerHTML = `<div class="tbig"><span class="tk">${what}</span><h2>추천할 후보가<br>적어요</h2></div>` + notes; return; }
+      const nm = c => c.querySelector('.hd b').textContent, li = c => [...c.querySelectorAll('li')].map(x => x.textContent);
+      const ratio = c => { const m = li(c).join(' ').match(/([\d.]+)배/); return m ? `시 평균의 ${m[1]}배` : ''; };
+      const sub = c => t === 'biz' ? (li(c)[0].match(/반경 500m 안 \S+/) || [''])[0] : (li(c).find(x => /직선/.test(x)) || '').replace('지금 가게에서 ', '');
+      out.innerHTML = `<div class="tbig"><span class="tk">${what} 1위</span><h2 style="color:var(--accent)">${nm(cards[0])}</h2><p>${t === 'biz' ? sub(cards[0]) + ' · ' + ratio(cards[0]) + (parseFloat(ratio(cards[0]).replace(/[^\d.]/g, '')) < 1 ? ' (주변에 적은 편)' : '') : ratio(cards[0]).replace('시 평균', '같은 업종 비중이 시 평균') + ' · ' + sub(cards[0])}</p></div>` +
+        `<div class="tlist">` + cards.map((c, n) => rr(n, `${n + 1}. ${nm(c)}`, ratio(c).replace('시 평균의 ', ''), sub(c))).join('') + rr('how', '어떻게 골랐나요?', '', '기준과 한계') + `</div>`;
+      out.querySelectorAll('button').forEach(b => b.onclick = () => {
+        if (b.dataset.k === 'how') return openInfo(`<h2>어떻게 골랐나요?</h2>${notes}${$('rNote').outerHTML.replace(' vh', '')}`);
+        const c = cards[+b.dataset.k];
+        openInfo(`<div class="rc" style="border:0;padding:0;margin:0">${strip(c.innerHTML)}</div>`);
+        $('sumBox').querySelectorAll('[data-cat],[data-dong]').forEach(x => x.onclick = () => { $('sheet').classList.add('hidden'); x.dataset.cat ? rerun(Number(x.dataset.cat), null) : rerun(null, Number(x.dataset.dong)); });
+      });
+    });
+    const lis = [...$('rCheck').querySelectorAll(':scope > li')];
+    $('rCommon').innerHTML = rr('h0', '희망리턴 재기사업화', '', '2027년 1월 공고') + rr('h1', '경기 재도전학교', '', '합숙 교육 · 컨설팅') +
+      `<a class="r" href="tel:1533-0100" style="text-decoration:none"><span>경영 상담</span><div><b>1533-0100</b><small>업종 전환·이전 상담</small></div><i class="ch" aria-hidden="true">›</i></a>`;
+    $('rCommon').querySelectorAll('button').forEach(b => b.onclick = () => openInfo(liSheet(lis[+b.dataset.k[1]])));
   }
 
   // ---------- 폐업 플랜: 받을 돈과 내 일정표 ----------
@@ -2849,7 +2892,7 @@
     $('catq').value = ''; fillCats(); $('cat').value = p.get('c'); curField = FIELD(Number(p.get('c'))); paintCats();
     if (p.get('d') !== null && Number(p.get('d')) < city.dongs.length) $('dong').value = p.get('d');
     me = [x, y]; drawPick();
-    MANUAL = true; VDONE.s5 = true; VDONE.s4 = true; if (PATHS[p.get('p')]) setPath(p.get('p')); else setManual(true);
+    MANUAL = true; VDONE.s5 = true; VDONE.s4 = true; if (PATHS[p.get('p')]) { START = p.get('p'); setPath(p.get('p')); } else setManual(true);
     const [pl, py, pe, pd] = (p.get('k') || '').split('.'); Object.assign(P, { ls: pl || '', yu: py || '', ei: pe || '', dt: pd || '' });
     if (p.get('t')) { $('cdate').value = p.get('t'); $('cdate').dataset.p = PATH; } if (p.get('m')) $('parea').value = p.get('m');
     const [st, ls, dr, op] = (p.get('q') || '').split('.');
