@@ -474,6 +474,9 @@
   #s6.wiz #cFold { border: 0; padding: 0; margin: 0; background: none; }
   #s6.wiz #cin label.on input { border: 0; box-shadow: none; -webkit-appearance: none; appearance: none; flex: 1; width: 100%; min-width: 0; background: none; padding: 4px 0; font-size: 34px; font-weight: 800; text-align: left; border-radius: 0; outline: 0; }
   #s6.wiz #cin label.on em { width: auto; font-size: 22px; font-weight: 700; color: #4e5968; white-space: nowrap; }
+  .wread { font-size: 15px; font-weight: 700; color: var(--accent); margin: 10px 0 0; min-height: 1px; word-break: keep-all; } .wread.warn { color: #c26a00; }
+  .exband { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff4e0; color: #8a4b00; border-radius: 14px; padding: 10px 14px; margin: 4px 0 12px; font-size: 14px; font-weight: 700; }
+  .exband button { border: 0; background: #fff; color: #8a4b00; font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
   .wnote { font-size: 14px; color: var(--sub); margin: 10px 0 0; word-break: keep-all; }
   .wchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
   .wchips button { height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: var(--gray); font: inherit; font-size: 15px; color: #333d4b; cursor: pointer; }
@@ -809,8 +812,9 @@
       <label><i class="ico" data-ic="brief"></i><span>접은 뒤 한 달 수입<small>취업 월급·실업급여 등 (모르면 0)</small></span><input data-f="w" inputmode="numeric" placeholder="0"><em>만 원</em></label>
       </div></details>
     </div>
+    <p class="wread" id="cRead" data-vw="q"></p>
     <p class="wnote" id="cqNote" data-vw="q"></p>
-    <div class="wchips" data-vw="q"><button type="button" id="cEx">모르겠어요 · 예시로 채우기</button></div>
+    <div class="wchips" data-vw="q"><button type="button" id="cEx">예시로 먼저 둘러보기</button></div>
     <div class="cres" id="cres" data-vw="res"></div>
     <p class="src" data-vw="res">계산은 입력한 숫자만으로 한 단순 추정이에요. 세금과 계절 변동은 넣지 않았어요. 보증금은 '가게를 접는다면'을 채웠을 때만 넣어요. 지원 마감일은 2026년 공고 기준이에요.<br>업종 평균 연매출: 국세청 통계로 보는 생활업종(개인사업자 종합소득세 신고 총수입금액, 2024년 귀속).</p>
     <div class="cta" data-vw="q"><button class="btn sub hidden" id="cSkip">결과 보기</button><button class="btn" id="cNext">다음</button></div>
@@ -837,6 +841,8 @@
       <label><i class="ico" data-ic="clock"></i><span>그 뒤로 쓴 햇수<small>예: 3</small></span><input data-sf="y" inputmode="numeric" placeholder="0"><em>년</em></label>
       <label><i class="ico" data-ic="coin"></i><span>한 달 순이익<small>가게에서 남는 돈 (사장님 생활비 빼기 전)</small></span><input data-sf="n" inputmode="numeric" placeholder="0"><em>만 원</em></label>
     </div>
+    <p class="wread" id="lRead" data-vw="q"></p>
+    <div class="wchips" id="lUnk" data-vw="q"><button type="button">아직 모르겠어요 · 넘어가기</button></div>
     <div id="sEst" class="vh"></div>
     <h3 style="margin-top:4px" data-vw="tl">순서대로 하면 돼요</h3>
     <div class="tl" id="sTl" data-vw="tl"></div>
@@ -2098,7 +2104,7 @@
   document.querySelectorAll('#sellq .chips').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SP[g.dataset.k] = b.dataset.v; renderSell(); }));
   $('sEnd').addEventListener('change', renderSell);
   // 가게 넘기기: 질문 한 장씩 → 결과 한 화면
-  const LQ = [['sEnd', '임대차 계약이<br>언제 끝나요?', '권리금 보호는 계약이 끝나기 6개월 전부터 시작돼요'],
+  const LQ = [['sEnd', '임대차 계약이<br>언제 끝나요?', '아래 칸을 눌러 날짜를 골라 주세요. 권리금 보호는 계약이 끝나기 6개월 전부터 시작돼요'],
     ['mall', '백화점·대형마트 안에<br>있는 매장인가요?', '그런 매장은 법의 권리금 보호를 받지 못해요'],
     ['arr', '밀린 월세가 석 달 치에<br>이른 적이 있나요?', '건물주가 새 임차인을 거절할 수 있는지 봐요'],
     ['f', '인테리어·설비에<br>얼마 들이셨어요?', '여기부터는 선택이에요. 넣으면 권리금을 어림잡아요'],
@@ -2111,11 +2117,13 @@
     document.querySelectorAll('#sellq .q, #sin label').forEach(x => x.classList.toggle('on', x === on));
     $('sellq').classList.toggle('vh', k >= 3); $('sin').classList.toggle('vh', k < 3);
     $('lqN').textContent = `${k + 1} / ${LQ.length}`; $('lqT').innerHTML = LQ[k][1]; $('lqP').textContent = LQ[k][2];
+    $('lUnk').classList.toggle('vh', k !== 0); $('lRead').textContent = '';
+    { const f = LQ[k][0], inp = f.length === 1 && f !== 'y' ? document.querySelector(`#sin input[data-sf="${f}"]`) : null; if (inp) readOut(Number((inp.value || '').replace(/[^0-9]/g, '')) || 0, $('lRead')); }
     $('lqSkip').classList.toggle('hidden', k < 3); $('lqNext').textContent = k === LQ.length - 1 ? '결과 보기' : '다음';
   }
   const sellDone = () => { VDONE.s7 = true; renderSell(); setView('s7', 'res', 0, 'replace'); };
   const sellNext = () => { const k = VIEW.s7.k; if (k >= LQ.length - 1) sellDone(); else setView('s7', 'q', k + 1, 'replace'); };
-  $('lqNext').addEventListener('click', sellNext); $('lqSkip').addEventListener('click', sellDone);
+  $('lqNext').addEventListener('click', sellNext); $('lUnk').querySelector('button').addEventListener('click', () => { $('sEnd').value = ''; renderSell(); sellNext(); }); $('lqSkip').addEventListener('click', sellDone);
   document.querySelectorAll('#sellq .chips').forEach(g => g.addEventListener('click', e => {
     if (!e.target.closest('button') || !$('s7').classList.contains('wiz')) return;
     const at = VIEW.s7.k; setTimeout(() => { if ($('s7').classList.contains('wiz') && VIEW.s7.k === at) sellNext(); }, 260);
@@ -2146,8 +2154,8 @@
     });
   }
   document.querySelectorAll('#sin input').forEach(i => i.addEventListener('input', () => {
-    const raw = i.value.replace(/[^0-9]/g, '').slice(0, i.dataset.sf === 'y' ? 2 : 7); SV[i.dataset.sf] = Number(raw) || 0;
-    i.value = raw ? Number(raw).toLocaleString() : ''; renderSell(true);
+    const yr = i.dataset.sf === 'y', raw = i.value.replace(/[^0-9]/g, '').slice(0, yr ? 2 : 11), n = Number(raw) || 0; SV[i.dataset.sf] = yr ? n : manOf(n);
+    i.value = raw ? n.toLocaleString() : ''; $('lRead').textContent = ''; if (!yr) readOut(n, $('lRead')); renderSell(true);
   }));
 
   const SIGNS = [
@@ -2257,7 +2265,7 @@
     if (cmp && (b || x || w)) SH.cmp = cmp.replace('<div class="cbox"><h3>', '<div class="cbox" style="border:0;padding:0;margin:0"><h3 style="font-size:22px">');
     const cNet = w - v - p, c12 = k + b - x + cNet * 12, k12 = k + net * 12;
     const other = level === 2 ? 'stay' : 'close';
-    box.innerHTML = `<div class="tbig"><span class="tk">지금처럼 하면</span><h2><span style="color:${SG[1]}">${h2[0]}</span><br>${h2[1]}</h2><p>${line}</p></div>` +
+    box.innerHTML = (CALC_EX ? `<div class="exband"><span>예시 숫자로 계산했어요</span><button type="button" id="exMine">내 숫자로 바꾸기</button></div>` : '') + `<div class="tbig"><span class="tk">지금처럼 하면</span><h2><span style="color:${SG[1]}">${h2[0]}</span><br>${h2[1]}</h2><p>${line}</p></div>` +
       (m0 !== null ? `<div class="ttime"><div class="a"><span>지금</span><span>${ymLater(m0)}</span></div><div class="bar"></div><div class="b"><span>${man(k)}</span><span style="color:var(--warn)">0원</span></div></div>` : '') +
       `<div class="tlist">` +
       (be ? rr('', '생활비까지 나오는 매출', man(be), be > s ? 'bad' : 'good', be > s ? `지금보다 ${Math.round((be / s - 1) * 100)}% 더` : '지금 매출로 충분해요') : '') +
@@ -2274,6 +2282,7 @@
       if (kk === 'sum') return openSum();
       if (SH[kk]) openInfo(SH[kk]);
     });
+    if ($('exMine')) $('exMine').onclick = () => { Object.keys(CV).forEach(k => CV[k] = 0); CALC_EX = false; renderCalc(); setView('s6', 'q', 0, 'replace'); };
     $('cMain').dataset.a = level === 2 ? 'close' : 'stay'; $('cMain').textContent = level === 2 ? '손해 없이 정리하는 방법' : '버티는 방법 보기';
     box.querySelectorAll('[data-a3]').forEach(b => b.onclick = () => goAct(b.dataset.a3));
     CALC = { text: `월 매출 ${man(s)} · 비용 ${man(cost)} · 생활비 뺀 월 ${man(net)}${net < 0 && k ? ` · 약 ${Math.floor(k / -net)}개월 버팀(${ymLater(k / -net)})` : ''}${ra ? ` · ${ra.where} ${ra.t} 평균의 ${Math.round(s * 12 / ra.avg * 100)}%` : ''}` };
@@ -2294,6 +2303,7 @@
     document.querySelectorAll('#cin label').forEach(l => l.classList.toggle('on', l.querySelector('input').dataset.f === f));
     const ra = f === 's' && typeof revAvg === 'function' ? revAvg() : null;
     $('cqNote').textContent = ra ? `${ra.where} ${ra.t} 평균은 한 달 약 ${man(ra.avg / 12)}이에요` : '';
+    { const inp = document.querySelector(`#cin input[data-f="${f}"]`); readOut(Number((inp.value || '').replace(/[^0-9]/g, '')) || 0, $('cRead')); }
     $('cSkip').classList.toggle('hidden', k < 8); $('cNext').textContent = k === CQ.length - 1 ? '결과 보기' : '다음';
     const inp = document.querySelector('#cin label.on input'); if (inp && matchMedia('(hover: hover)').matches) setTimeout(() => inp.focus(), 50);
   }
@@ -2303,11 +2313,15 @@
   $('cEdit').addEventListener('click', () => setView('s6', 'q', 0, 'replace'));
   $('cMain').addEventListener('click', () => goAct($('cMain').dataset.a || 'stay'));
   document.querySelectorAll('#cin input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('cNext').click(); } }));
+  // 단위는 만 원이지만, 원 단위(12000000)로 넣어도 알아듣는다: 10만 이상이면 원으로 보고 만 원으로 바꾼다
+  const manOf = n => n >= 100000 ? Math.round(n / 10000) : n;
+  const readOut = (n, el) => { const v = manOf(n); el.classList.toggle('warn', n >= 100000); el.textContent = !n ? '' : n >= 100000 ? `원 단위로 넣으셨네요. ${man(v)}으로 계산해요` : `= ${man(v)}`; };
+  let CALC_EX = false;
   document.querySelectorAll('#cin input').forEach(i => i.addEventListener('input', () => {
-    const raw = i.value.replace(/[^0-9]/g, '').slice(0, 7); CV[i.dataset.f] = Number(raw) || 0;
-    i.value = raw ? Number(raw).toLocaleString() : ''; calcOut();
+    const raw = i.value.replace(/[^0-9]/g, '').slice(0, 11), n = Number(raw) || 0; CV[i.dataset.f] = manOf(n); CALC_EX = false;
+    i.value = raw ? n.toLocaleString() : ''; readOut(n, $('cRead')); calcOut();
   }));
-  $('cEx').addEventListener('click', () => { Object.assign(CV, { s: 1200, r: 250, l: 250, c: 420, o: 120, p: 60, v: 300, k: 2000, b: 3000, x: 500, w: 230 }); $('cFold').open = true; renderCalc(); calcDone(); });
+  $('cEx').addEventListener('click', () => { CALC_EX = true; Object.assign(CV, { s: 1200, r: 250, l: 250, c: 420, o: 120, p: 60, v: 300, k: 2000, b: 3000, x: 500, w: 230 }); $('cFold').open = true; renderCalc(); calcDone(); });
 
   // ---------- 국세청 100대 생활업종: 우리 시 같은 업종 사업자 수와 1년 증감 ----------
   const NTSMAP = {
