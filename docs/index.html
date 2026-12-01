@@ -1434,6 +1434,12 @@
     if (v === 'q') ({ s4: stayStep, s5: planStep, s6: calcStep, s7: sellStep })[id](k || 0);
     if (v === 'res') ({ s4: stayRows, s5: planRows, s7: sellRows })[id]?.();
   }
+  // '근거 자세히 보기' 화면의 '접기'는 리포트 화면으로 돌아가기
+  $('deep').querySelector('summary').addEventListener('click', e => {
+    if ($('s2').dataset.view !== 'why') return;
+    e.preventDefault();
+    if (history.state && history.state.v === 'why') history.back(); else setView('s2', 'main', 0, 'replace');
+  });
   // 근거·비교는 눌렀을 때만 아래에서 올라오는 시트로
   function openInfo(html) {
     $('sumBox').innerHTML = `<div class="tsheet">${html}<button type="button" class="btn ok" id="infoOk">확인</button></div>`;
