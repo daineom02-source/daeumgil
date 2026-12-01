@@ -472,6 +472,29 @@
   #s5.wiz #plan .chips button { width: 100%; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--line); font-size: 18px; font-weight: 700; text-align: left; }
   #s5.wiz #plan .chips button.on { background: var(--accent-soft); color: var(--ink); border: 2px solid var(--accent); }
   #s5.wiz #plan .dateinp { width: 100%; font-size: 22px; font-weight: 700; padding: 12px 4px; border: 0; border-bottom: 2px solid var(--accent); border-radius: 0; background: none; }
+  #s4 #reco { display: none; }
+  #s4.wiz #quiz, #s7.wiz #sellq { border: 0; padding: 0; margin: 0; background: none; }
+  #s4.wiz #quiz > h3, #s4.wiz #quiz > p, #s4.wiz #qres { display: none; }
+  #s4.wiz #quiz .q:not(.on), #s7.wiz #sellq .q:not(.on) { display: none; }
+  #s4.wiz #quiz .q.on, #s7.wiz #sellq .q.on { margin: 0; } #s4.wiz #quiz .q.on > span, #s7.wiz #sellq .q.on > span { display: none; }
+  #s4.wiz #quiz .chips, #s7.wiz #sellq .chips { flex-direction: column; gap: 10px; }
+  #s4.wiz #quiz .chips button, #s7.wiz #sellq .chips button { width: 100%; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--line); font-size: 18px; font-weight: 700; text-align: left; }
+  #s4.wiz #quiz .chips button.on, #s7.wiz #sellq .chips button.on { background: var(--accent-soft); color: var(--ink); border: 2px solid var(--accent); }
+  #s7.wiz #sellq .dateinp { width: 100%; font-size: 22px; font-weight: 700; padding: 12px 4px; border: 0; border-bottom: 2px solid var(--accent); border-radius: 0; background: none; }
+  #s7.wiz #sin { display: block; margin: 0; }
+  #s7.wiz #sin label:not(.on), #s7.wiz #sin label > span, #s7.wiz #sin label > .ico { display: none; }
+  #s7.wiz #sin label.on { display: flex; align-items: baseline; gap: 8px; background: none; padding: 6px 0; border-radius: 0; border-bottom: 2px solid var(--accent); }
+  #s7.wiz #sin label.on input { flex: 1; width: 100%; min-width: 0; background: none; padding: 4px 0; font-size: 34px; font-weight: 800; text-align: left; border: 0; box-shadow: none; -webkit-appearance: none; appearance: none; outline: 0; }
+  #s7.wiz #sin input::placeholder { color: #c9cfd6; }
+  #s7.wiz #sin label.on em { width: auto; font-size: 22px; font-weight: 700; color: #4e5968; white-space: nowrap; }
+  .ttodo { background: #f9fafb; border-radius: 20px; padding: 8px 18px; margin: 0 0 8px; }
+  .ttodo .h { display: block; padding-top: 8px; font-size: 14px; font-weight: 700; color: var(--sub); }
+  .ttodo .i { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+  .ttodo .i > span { width: 26px; height: 26px; border-radius: 13px; background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ttodo .i b { flex: 1; font-size: 16px; word-break: keep-all; } .ttodo .i em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .tli small { display: block; font-size: 15px; color: #4e5968; line-height: 1.6; margin: 0 0 6px; word-break: keep-all; }
+  .tli .tag { display: inline-block; margin: 4px 0; }
+  #sWarn > div:first-child { margin-top: 0 !important; }
   .scr[data-view] .deep.vopen > summary, .scr[data-view] details.vopen > summary { display: none; }
   .scr[data-view] details.vopen { border: 0; margin-top: 0; }
 </style>
@@ -504,11 +527,11 @@
       <circle cx="292" cy="30" r="13" fill="#ffd43b" opacity=".85"/>
     </svg>
     <h1 class="hero">사장님,<br><span style="color:var(--accent)">다음 길을 같이 찾아요</span></h1>
-    <p class="lead">지금 상황을 고르시면, 그 상황에 맞는 것만 골라 보여 드려요.</p>
+    <p class="lead">상황에 맞는 것만 보여요.</p>
     <div class="sit" id="sit">
       <button data-p="think" disabled><span class="ic" style="background:#e8f3ff"><svg viewBox="0 0 24 24" fill="none" stroke="#3182f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17.2h.01"/></svg></span><span><b>장사를 계속할지 고민 중이에요</b><small>우리 가게 상권부터 같이 봐요</small></span><span class="arr">›</span></button>
       <button data-p="close" disabled><span class="ic" style="background:#fff4e0"><svg viewBox="0 0 24 24" fill="none" stroke="#e08a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M15 8h3a1 1 0 0 1 1 1v11M11.5 12.5h.01"/></svg></span><span><b>폐업하기로 마음먹었어요</b><small>손해 없이 정리하는 순서와 받을 돈</small></span><span class="arr">›</span></button>
-      <button data-p="restart" disabled><span class="ic" style="background:#efedff"><svg viewBox="0 0 24 24" fill="none" stroke="#6b5bd2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3"/></svg></span><span><b>업종을 바꾸거나 가게를 옮길래요</b><small>우리 동네에 맞는 업종·동네를 골라 드려요</small></span><span class="arr">›</span></button>
+      <button data-p="restart" disabled><span class="ic" style="background:#efedff"><svg viewBox="0 0 24 24" fill="none" stroke="#6b5bd2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3"/></svg></span><span><b>업종을 바꾸거나 가게를 옮길래요</b><small>주변에 적은 업종과 옮길 동네 추천</small></span><span class="arr">›</span></button>
       <button data-p="closed" disabled><span class="ic" style="background:#e6f8f1"><svg viewBox="0 0 24 24" fill="none" stroke="#0ca678" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/></svg></span><span><b>이미 폐업했어요</b><small>놓친 지원과 다시 일할 곳</small></span><span class="arr">›</span></button>
     </div>
     <p class="muted" id="loadMsg" style="text-align:center;margin:-6px 0 14px">불러오는 중…</p>
@@ -556,7 +579,7 @@
     <div class="vhead" data-vw="main"><div class="vart" id="vArt"></div><div><span class="vbadge" id="vBadge"></span><h2 id="s2title"></h2></div></div>
     <div class="signal hidden" id="sig"><span id="sigSmall">상권 신호</span><b id="sigWord">-</b><span id="sigNote"></span><p class="vline" id="vLine"></p></div>
     <div class="tcard" id="vTiles" data-vw="main"></div>
-    <p class="thint" data-vw="main">줄을 누르면 근거를 보여 드려요</p>
+    <p class="thint" data-vw="main">줄을 누르면 근거가 나와요</p>
     <div class="tlist" id="vAct" data-vw="main"></div>
     <details class="deep" id="deep" data-vw="why"><summary><span>근거 자세히 보기<small id="deepNote">지표별 설명과 숫자</small></span></summary>
     <ul class="why" id="vWhy"></ul>
@@ -615,12 +638,13 @@
   <!-- 다음 단계 -->
   <section id="s4" class="scr hidden">
     <div class="steps hidden" data-steps></div>
-    <div class="vhead"><div class="vart" style="background:#e8f3ff"><svg viewBox="0 0 64 64" role="img" aria-label="방패 아이콘"><path d="M32 5l22 8v16c0 13-9.4 24-22 28C19.4 53 10 42 10 29V13z" fill="#3182f6"/><path d="M21 31l8 8 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 style="--hlc:var(--accent)">버티는 방법을<br><span class="hl">모았어요</span></h2></div>
-    <p class="lead">계속 운영하는 사장님이 받을 수 있는 지원이에요. 2027년 공고에서 요건이 바뀔 수 있어요.</p>
-    <div class="reco" id="reco"></div>
-    <div class="quiz" id="quiz">
+    <div class="vhead vh"><div class="vart" style="background:#e8f3ff"><svg viewBox="0 0 64 64" role="img" aria-label="방패 아이콘"><path d="M32 5l22 8v16c0 13-9.4 24-22 28C19.4 53 10 42 10 29V13z" fill="#3182f6"/><path d="M21 31l8 8 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2 style="--hlc:var(--accent)">버티는 방법을<br><span class="hl">모았어요</span></h2></div>
+    <p class="lead vh">계속 운영하는 사장님이 받을 수 있는 지원이에요. 2027년 공고에서 요건이 바뀔 수 있어요.</p>
+    <div class="reco vh" id="reco"></div>
+    <div class="wq" data-vw="q"><span class="n" id="sqN"></span><h2 id="sqT"></h2><p id="sqP"></p></div>
+    <div class="quiz" id="quiz" data-vw="q">
       <h3>나는 얼마나 받을 수 있을까?</h3>
-      <p class="muted" style="margin:0">두 가지만 누르면 계산해 드려요.</p>
+      <p class="muted" style="margin:0">두 가지만 누르면 계산돼요.</p>
       <div class="q hidden" id="qSt"><span>가게 상황</span><div class="chips" data-k="st">
         <button data-v="run">계속 운영 중</button><button data-v="plan">폐업 예정</button><button data-v="closed">2023년 이후 폐업</button><button data-v="old">2022년 이전 폐업</button></div></div>
       <div class="q" data-show="plan,closed"><span>가게 건물</span><div class="chips" data-k="ls">
@@ -631,12 +655,14 @@
         <button data-v="before">2024년 이전</button><button data-v="after">2025년 이후</button></div></div>
       <div id="qres"></div>
     </div>
+    <div id="s4top" data-vw="res"></div>
+    <div class="tlist" id="s4rows" data-vw="res"></div>
     <div class="tabs hidden" id="tabs">
       <button data-t="stay" class="on">버티기</button>
       <button data-t="close">정리하기</button>
       <button data-t="work">다시 일하기</button>
     </div>
-    <div id="t-stay">
+    <div id="t-stay" class="vh">
       <ol class="check">
         <li id="supItem"></li>
         <li>희망리턴패키지 재기사업화(경영개선)<small>2025.1.1 이전에 개업했고 전년보다 매출이 10% 이상 줄었다면 대상이에요. 경영진단, 교육, 1:1 멘토링, 사업화자금 최대 2천만 원을 지원해요.</small><span class="tag w">2026년 접수 마감(11.12) · 다음 공고 대기</span><br><a class="go" href="https://www.sbiz.or.kr/nhrp/pblanc/pblancList.do" target="_blank" rel="noopener">희망리턴 공고 목록 보기 ›</a></li>
@@ -644,7 +670,7 @@
         <li>경영 상담부터 받아 보세요<small>소상공인 통합콜센터 1533-0100에서 상담 창구를 안내받을 수 있어요.</small><a class="go tel" href="tel:1533-0100">전화 1533-0100</a></li>
       </ol>
     </div>
-    <div class="acts" style="margin-top:18px"><h3>다른 길도 보고 싶다면</h3>
+    <div class="acts vh" id="s4acts" style="margin-top:18px"><h3>다른 길도 보고 싶다면</h3>
       <button type="button" data-a2="close"><i class="aic" data-ic="box"></i><span><b>손해 없이 정리하는 방법</b><small>받을 수 있는 돈 · 날짜별 할 일 · 다시 일할 곳</small></span><span class="arr">›</span></button>
       <button type="button" data-a2="calc"><i class="aic" data-ic="calc"></i><span><b>숫자로 따져 보기</b><small>언제까지 버틸 수 있는지 계산</small></span><span class="arr">›</span></button>
       <button type="button" data-a2="move"><i class="aic" data-ic="swap"></i><span><b>업종 바꾸기 · 가게 옮기기</b><small>바꿀 업종과 옮길 동네 3곳씩</small></span><span class="arr">›</span></button>
@@ -682,8 +708,9 @@
         <li class="jcItem"></li>
       </ol>
     </div>
-    <p class="src">신청: 희망리턴패키지(hope.sbiz.or.kr) · 소상공인24(sbiz24.kr) · 문의 1533-0100<br>출처: 소상공인시장진흥공단 상가(상권)정보(2026.9.30), 경기도 행정구역별 상권변화지표(2025년 3분기), 학교법인한국폴리텍 재취업과정(2025), 중소벤처기업부 지원사업 공고 목록(2026.10.19), 희망리턴패키지 누리집(2026.11.17 확인). 신청 전 공고 원문을 확인하세요.</p>
-    <div class="cta"><button class="btn sub" data-home>처음으로</button><button class="btn sumgo">상담용 요약</button></div>
+    <p class="src" data-vw="res">신청: 희망리턴패키지(hope.sbiz.or.kr) · 소상공인24(sbiz24.kr) · 문의 1533-0100<br>출처: 소상공인시장진흥공단 상가(상권)정보(2026.9.30), 경기도 행정구역별 상권변화지표(2025년 3분기), 학교법인한국폴리텍 재취업과정(2025), 중소벤처기업부 지원사업 공고 목록(2026.10.19), 희망리턴패키지 누리집(2026.11.17 확인). 신청 전 공고 원문을 확인하세요.</p>
+    <div class="cta" data-vw="q"><button class="btn" id="sqNext">다음</button></div>
+    <div class="cta" data-vw="res"><button class="btn sub" data-home>처음으로</button><button class="btn sumgo">상담용 요약</button></div>
   </section>
 
   <!-- 다시 시작 -->
@@ -694,7 +721,7 @@
     <div class="tabs" id="rtabs"><button data-t="biz" class="on">업종 바꾸기</button><button data-t="move">가게 옮기기</button></div>
     <div id="r-biz"></div>
     <div id="r-move" class="hidden"></div>
-    <p class="pathnote">임대료와 매출은 공공데이터에 없어서 반영하지 않았어요. 후보를 정했다면 현장을 꼭 둘러보고, 상담을 함께 받아 보세요.</p>
+    <p class="pathnote">임대료와 매출은 공공데이터에 없어서 반영하지 않았어요. 후보를 정했다면 현장을 직접 보고 상담도 받아 보세요.</p>
     <ol class="check">
       <li>희망리턴패키지 재기사업화<small>폐업 후 다시 창업하거나 업종을 바꾸는 소상공인에게 교육·컨설팅과 사업화 자금을 지원해요. 2026년 접수는 끝났고 2027년 1월에 공고돼요.</small><a class="go" href="https://www.sbiz.or.kr/nhrp/edc/stupAbout.do?pageGubun=1" target="_blank" rel="noopener">희망리턴패키지 보기 ›</a></li>
       <li>경기 재도전학교<small>경기도가 운영하는 재기 프로그램이에요. 합숙 교육과 전문가 컨설팅으로 재창업·재취업을 돕고, 수료생 절반 가까이가 재기에 성공했어요.</small><a class="go tel" href="https://www.gg.go.kr" target="_blank" rel="noopener">경기도 누리집에서 찾기 ›</a></li>
@@ -708,7 +735,7 @@
   <section id="s5" class="scr hidden">
     <div class="steps hidden" data-steps></div>
     <div class="vhead vh"><div class="vart" style="background:#e8f3ff"><svg viewBox="0 0 64 64" role="img" aria-label="체크리스트 아이콘"><rect x="12" y="10" width="40" height="48" rx="6" fill="#fff" stroke="#3182f6" stroke-width="3"/><rect x="24" y="5" width="16" height="10" rx="3" fill="#3182f6"/><path d="M20 26l4 4 7-8M20 38l4 4 7-8" stroke="#3182f6" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="51" r="4.5" fill="none" stroke="#3182f6" stroke-width="2.6"/><path d="M36 28h10M36 40h10M36 52h10" stroke="#8b95a1" stroke-width="3" stroke-linecap="round"/></svg></div><h2 id="s5t" style="--hlc:var(--accent)">손해 없이<br><span class="hl">정리하는 순서예요</span></h2></div>
-    <p class="lead vh" id="s5l">몇 가지만 알려 주시면 받을 돈, 대출 정리 방법, 날짜를 맞춰 드려요.</p>
+    <p class="lead vh" id="s5l">몇 가지에 답하면 받을 돈, 대출 정리, 날짜가 나와요.</p>
     <div class="wq" id="pq" data-vw="q"><span class="n" id="pqN"></span><h2 id="pqT"></h2><p id="pqP"></p></div>
     <div class="quiz" id="plan" data-vw="q">
       <div class="q"><span id="cdLab">폐업 예정일</span><input type="date" id="cdate" class="dateinp"></div>
@@ -726,7 +753,7 @@
     <div id="money" data-vw="money"></div>
     <div id="debtBox" class="hidden" data-vw="debt"><h3 style="margin-top:22px">대출 정리하는 법 <small class="muted" style="font-weight:500;font-size:13px">폐업 신고 전에 먼저 보세요</small></h3><div id="debt"></div></div>
     <h3 style="margin-top:22px" data-vw="life">폐업 뒤 생활비 챙기기 <small class="muted" style="font-weight:500;font-size:13px">신청해야 줄거나 받아요</small></h3>
-    <div id="life" data-vw="life"></div>
+    <div id="plife" data-vw="life"></div>
     <button type="button" class="btn line" data-vw="sched" id="icsBtn" style="width:100%;margin:6px 0 4px;display:flex;align-items:center;justify-content:center;gap:6px">휴대폰 캘린더에 일정 넣기</button>
     <p class="cnote" data-vw="sched res" id="icsNote" style="margin:0 0 6px;text-align:center">하루 전에 알림이 가요.</p>
     <details class="deep vopen" id="schedBox" data-vw="sched"><summary><span id="schedT">전체 일정 보기<small id="schedN"></small></span></summary><div class="tl" id="sched"></div></details>
@@ -738,7 +765,7 @@
       <li class="jcItem"></li>
     </ol>
     </details>
-    <p class="src" data-vw="res">날짜는 입력한 폐업일로 계산한 기준이에요. 세금·보험 신고 기한은 국세청·근로복지공단 안내를 함께 확인하세요.<br>출처: 희망리턴패키지 누리집(2026.11.17 확인), 노란우산공제·새출발기금·통합폐업신고 공개 안내, 학교법인한국폴리텍 재취업과정(2025).</p>
+    <p class="src" data-vw="res">날짜는 입력한 폐업일로 계산한 기준이에요. 세금·보험 신고 기한은 국세청·근로복지공단 안내도 확인하세요.<br>출처: 희망리턴패키지 누리집(2026.11.17 확인), 노란우산공제·새출발기금·통합폐업신고 공개 안내, 학교법인한국폴리텍 재취업과정(2025).</p>
     <div class="cta" data-vw="q"><button class="btn" id="pqNext">다음</button></div>
     <div class="cta" data-vw="res"><button class="btn sub" id="pCal">캘린더</button><button class="btn sumgo">상담용 요약</button></div>
   </section>
@@ -761,7 +788,7 @@
       <div class="grp">사장님 살림</div>
       <label><i class="ico" data-ic="home"></i><span>사장님 생활비<small>가게에서 가져가야 하는 돈</small></span><input data-f="v" inputmode="numeric" placeholder="0"><em>만 원</em></label>
       <label><i class="ico" data-ic="wallet"></i><span>지금 쓸 수 있는 돈<small>예금·비상금 (보증금 빼고)</small></span><input data-f="k" inputmode="numeric" placeholder="0"><em>만 원</em></label>
-      <details class="cfold" id="cFold"><summary><span><b>가게를 접는다면</b><small>보증금·철거비·접은 뒤 수입을 넣으면 '계속할 때 vs 지금 접을 때'를 비교해 드려요</small></span><em>선택</em></summary><div class="money-in">
+      <details class="cfold" id="cFold"><summary><span><b>가게를 접는다면</b><small>보증금·철거비·접은 뒤 수입을 넣으면 계속할 때와 지금 접을 때를 비교해요</small></span><em>선택</em></summary><div class="money-in">
       <label><i class="ico" data-ic="wallet"></i><span>돌려받을 보증금<small>계약서상 보증금 (밀린 월세 빼고)</small></span><input data-f="b" inputmode="numeric" placeholder="0"><em>만 원</em></label>
       <label><i class="ico" data-ic="hammer"></i><span>철거·원상복구 비용<small>모르면 견적 전 대략</small></span><input data-f="x" inputmode="numeric" placeholder="0"><em>만 원</em></label>
       <label><i class="ico" data-ic="brief"></i><span>접은 뒤 한 달 수입<small>취업 월급·실업급여 등 (모르면 0)</small></span><input data-f="w" inputmode="numeric" placeholder="0"><em>만 원</em></label>
@@ -777,29 +804,35 @@
   <!-- 가게 넘기기 (권리금) -->
   <section id="s7" class="scr hidden">
     <div class="steps hidden" data-steps></div>
-    <div class="vhead"><div class="vart" style="background:#e8f3ff"><svg viewBox="0 0 64 64" role="img" aria-label="가게 아이콘"><path d="M10 26h44v30H10z" fill="#fff" stroke="#3182f6" stroke-width="3" stroke-linejoin="round"/><path d="M6 26l6-16h40l6 16z" fill="#3182f6"/><path d="M14 26a4 4 0 0 0 8 0M22 26a4 4 0 0 0 8 0M30 26a4 4 0 0 0 8 0M38 26a4 4 0 0 0 8 0M46 26a4 4 0 0 0 8 0" fill="#e8f3ff"/><circle cx="26" cy="43" r="5" fill="none" stroke="#ffb020" stroke-width="3.2"/><path d="M31 43h13M40 43v5M44 43v4" stroke="#ffb020" stroke-width="3.2" stroke-linecap="round"/></svg></div><h2 style="--hlc:var(--accent)">권리금 받고<br><span class="hl">가게 넘기기</span></h2></div>
-    <p class="lead">철거하고 나가는 대신, 다음 사장님에게 가게를 넘기고 권리금을 받는 길이에요. 열쇠는 <b>계약이 끝나기 6개월 전</b>이에요.</p>
-    <div class="quiz" id="sellq">
+    <div class="vhead vh"><div class="vart" style="background:#e8f3ff"><svg viewBox="0 0 64 64" role="img" aria-label="가게 아이콘"><path d="M10 26h44v30H10z" fill="#fff" stroke="#3182f6" stroke-width="3" stroke-linejoin="round"/><path d="M6 26l6-16h40l6 16z" fill="#3182f6"/><path d="M14 26a4 4 0 0 0 8 0M22 26a4 4 0 0 0 8 0M30 26a4 4 0 0 0 8 0M38 26a4 4 0 0 0 8 0M46 26a4 4 0 0 0 8 0" fill="#e8f3ff"/><circle cx="26" cy="43" r="5" fill="none" stroke="#ffb020" stroke-width="3.2"/><path d="M31 43h13M40 43v5M44 43v4" stroke="#ffb020" stroke-width="3.2" stroke-linecap="round"/></svg></div><h2 style="--hlc:var(--accent)">권리금 받고<br><span class="hl">가게 넘기기</span></h2></div>
+    <p class="lead vh">철거하고 나가는 대신, 다음 사장님에게 가게를 넘기고 권리금을 받는 길이에요. 열쇠는 <b>계약이 끝나기 6개월 전</b>이에요.</p>
+    <div class="wq" data-vw="q"><span class="n" id="lqN"></span><h2 id="lqT"></h2><p id="lqP"></p></div>
+    <div class="quiz" id="sellq" data-vw="q">
       <div class="q"><span>임대차 계약이 끝나는 날</span><input type="date" id="sEnd" class="dateinp"></div>
       <div class="q"><span>백화점·대형마트 안에 있는 매장인가요?</span><div class="chips" data-k="mall"><button data-v="n">아니요</button><button data-v="y">네</button></div></div>
       <div class="q"><span>밀린 월세가 석 달 치에 이른 적이 있나요?</span><div class="chips" data-k="arr"><button data-v="n">아니요</button><button data-v="y">네</button></div></div>
     </div>
-    <div id="sWarn"></div>
-    <h3 style="margin-top:22px">권리금 어림잡기 <small class="muted" style="font-weight:500;font-size:13px">협상 전 참고용</small></h3>
-    <div class="money-in" id="sin">
+    <div id="s7top" data-vw="res"></div>
+    <div id="sWarn" data-vw="res"></div>
+    <div id="s7todo" data-vw="res"></div>
+    <div class="tlist" id="s7rows" data-vw="res"></div>
+    <h3 class="vh" style="margin-top:22px">권리금 어림잡기 <small class="muted" style="font-weight:500;font-size:13px">협상 전 참고용</small></h3>
+    <div class="money-in" id="sin" data-vw="q">
       <label><i class="ico" data-ic="hammer"></i><span>인테리어·설비에 들인 돈<small>처음 가게를 꾸밀 때 쓴 돈</small></span><input data-sf="f" inputmode="numeric" placeholder="0"><em>만 원</em></label>
       <label><i class="ico" data-ic="clock"></i><span>그 뒤로 쓴 햇수<small>예: 3</small></span><input data-sf="y" inputmode="numeric" placeholder="0"><em>년</em></label>
       <label><i class="ico" data-ic="coin"></i><span>한 달 순이익<small>가게에서 남는 돈 (사장님 생활비 빼기 전)</small></span><input data-sf="n" inputmode="numeric" placeholder="0"><em>만 원</em></label>
     </div>
-    <div id="sEst"></div>
-    <h3 style="margin-top:22px">순서대로 하면 돼요</h3>
-    <div class="tl" id="sTl"></div>
-    <button type="button" class="btn line" id="sIcs" style="width:100%;margin:2px 0 4px;display:flex;align-items:center;justify-content:center;gap:6px">휴대폰 캘린더에 일정 넣기</button>
-    <p class="cnote" id="sIcsNote" style="margin:0 0 6px;text-align:center">계약 끝나는 날을 넣으면 켜져요.</p>
-    <div id="sMore"></div>
-    <div class="acts" style="margin-top:18px"><h3>못 넘기게 되면</h3>
-      <button type="button" data-a2="close"><i class="aic" data-ic="box"></i><span><b>손해 없이 정리하는 방법</b><small>철거비 지원은 철거 전에 신청해야 해요 · 같이 준비해 두세요</small></span><span class="arr">›</span></button>
+    <div id="sEst" class="vh"></div>
+    <h3 style="margin-top:4px" data-vw="tl">순서대로 하면 돼요</h3>
+    <div class="tl" id="sTl" data-vw="tl"></div>
+    <button type="button" class="btn line" data-vw="tl" id="sIcs" style="width:100%;margin:2px 0 4px;display:flex;align-items:center;justify-content:center;gap:6px">휴대폰 캘린더에 일정 넣기</button>
+    <p class="cnote" data-vw="tl" id="sIcsNote" style="margin:0 0 6px;text-align:center">계약 끝나는 날을 넣으면 켜져요.</p>
+    <div id="sMore" class="vh"></div>
+    <div class="acts vh" style="margin-top:18px"><h3>못 넘기게 되면</h3>
+      <button type="button" data-a2="close"><i class="aic" data-ic="box"></i><span><b>손해 없이 정리하는 방법</b><small>철거비 지원은 철거 전에 신청해야 해요 · 같이 준비하세요</small></span><span class="arr">›</span></button>
     </div>
+    <div class="cta" data-vw="q"><button class="btn sub hidden" id="lqSkip">결과 보기</button><button class="btn" id="lqNext">다음</button></div>
+    <div class="cta" data-vw="res"><button class="btn sub" id="lCal">캘린더</button><button class="btn sumgo">상담용 요약</button></div>
   </section>
 
   <div class="sheet hidden" id="sheet"><div class="dim" id="sheetDim"></div><div class="body"><div class="grab"></div><div id="sumBox"></div></div></div>
@@ -1383,8 +1416,8 @@
   }
   // ---------- 화면 안의 보기 (토스식: 한 화면에 한 가지) ----------
   const VIEW = {}, VDONE = {};
-  const VDEF = { s2: () => 'main', s5: () => VDONE.s5 ? 'res' : 'q', s6: () => VDONE.s6 ? 'res' : 'q' };
-  const VTITLE = { map: '반경 500m 지도', why: '근거 자세히 보기', money: '받을 수 있는 돈', debt: '대출 정리하는 법', life: '폐업 뒤 생활비', sched: '전체 일정', docs: '챙길 서류', jobs: '다시 일할 곳' };
+  const VDEF = { s2: () => 'main', s4: () => VDONE.s4 ? 'res' : 'q', s5: () => VDONE.s5 ? 'res' : 'q', s6: () => VDONE.s6 ? 'res' : 'q', s7: () => VDONE.s7 ? 'res' : 'q' };
+  const VTITLE = { map: '반경 500m 지도', why: '근거 자세히 보기', money: '받을 수 있는 돈', debt: '대출 정리하는 법', life: '폐업 뒤 생활비', sched: '전체 일정', docs: '챙길 서류', jobs: '다시 일할 곳', tl: '넘기는 순서' };
   function setView(id, v, k, noPush) {
     const sc = $(id); VIEW[id] = { v, k: k || 0 };
     sc.dataset.view = v;
@@ -1398,8 +1431,8 @@
     else if (!noPush) { try { history.pushState({ scr: id, p: PATH, v, k: k || 0 }, ''); } catch (e) {} }
     window.scrollTo({ top: 0 });
     if (id === 's2' && v === 'map' && MODE !== 'svg') setTimeout(fitRad, 30);
-    if (v === 'q') (id === 's6' ? calcStep : planStep)(k || 0);
-    if (id === 's5' && v === 'res') planRows();
+    if (v === 'q') ({ s4: stayStep, s5: planStep, s6: calcStep, s7: sellStep })[id](k || 0);
+    if (v === 'res') ({ s4: stayRows, s5: planRows, s7: sellRows })[id]?.();
   }
   // 근거·비교는 눌렀을 때만 아래에서 올라오는 시트로
   function openInfo(html) {
@@ -1427,9 +1460,9 @@
   // 상황 고르기 → 상황에 맞게 입력 화면을 바꾼다
   const S1 = {
     think: ['우리 가게를<br><span class="hl">찾아 주세요</span>', '가게 이름만 찾으면 동네와 업종은 알아서 채워져요.', '내 상권 보기', 'find'],
-    close: ['정리할 가게를<br><span class="hl">찾아 주세요</span>', '가게 이름을 찾으면 가까운 상담 창구와 우리 시 지원을 맞춰 드려요.', '정리 플랜 보기', 'clip'],
-    restart: ['지금 하는 가게를<br><span class="hl">찾아 주세요</span>', '지금 자리와 비교해서 바꿀 업종과 옮길 동네를 골라 드려요.', '지금 상권부터 보기', 'swap'],
-    closed: ['어느 시·군에<br><span class="hl">계세요?</span>', '가까운 교육과 일자리센터, 우리 시 지원을 찾아 드려요.', '챙길 것 보기', 'pin']
+    close: ['정리할 가게를<br><span class="hl">찾아 주세요</span>', '가게를 찾으면 가까운 상담 창구와 우리 시 지원이 나와요.', '정리 플랜 보기', 'clip'],
+    restart: ['지금 하는 가게를<br><span class="hl">찾아 주세요</span>', '지금 자리와 비교해서 바꿀 업종과 옮길 동네를 추천해요.', '지금 상권부터 보기', 'swap'],
+    closed: ['어느 시·군에<br><span class="hl">계세요?</span>', '가까운 교육·일자리센터와 우리 시 지원이 나와요.', '챙길 것 보기', 'pin']
   };
   function setPath(p) {
     PATH = p; ORDER = PATHS[p];
@@ -1738,8 +1771,8 @@
 
     // 버티기 카드: 반경 안 점포가 적은 동종 업종 힌트
     $('stayTipText').textContent = dense
-      ? `주변에 ${name}${ga(name)} 많아요. 같은 ${cats[c][0]} 업종 안에서 주변 경쟁이 적은 업종을 상담 때 함께 살펴보세요.`
-      : `주변 경쟁은 평균 수준이에요. 비용 구조와 운영 방식을 먼저 점검해 보세요.`;
+      ? `주변에 ${name}${ga(name)} 많아요. 같은 ${cats[c][0]} 업종 안에서 주변 경쟁이 적은 업종을 상담 때 물어보세요.`
+      : `주변 경쟁은 평균 수준이에요. 비용과 운영 방식부터 점검해 보세요.`;
 
     // 업종 전환 힌트: 비슷한 업종 묶음 안에서 '반경 안 비중 ÷ 시 전체 비중'이 낮은 업종
     const big = HINT_KEY(c), inR = {}, inCity = {}; let rTot = 0, cTot = 0;
@@ -1751,7 +1784,7 @@
     const alts = Object.keys(inCity).map(Number).filter(k => k !== c && inCity[k] >= 30 && (inR[k] || 0) >= 1 && big !== '병원·약국')
       .map(k => ({ k, near: inR[k] || 0, idx: rTot ? ((inR[k] || 0) / rTot) / (inCity[k] / cTot) : 0 }))
       .filter(a => a.idx < 1).sort((a, b) => a.idx - b.idx || b.k - a.k).slice(0, 3);
-    $('altList').innerHTML = alts.length ? alts.map(a => `<li>${cats[a.k][2]} · 반경 안 ${a.near}곳 (시 평균 비중의 ${a.idx.toFixed(1)}배)</li>`).join('') : (big === '병원·약국' ? '<li>면허가 필요한 업종이라 업종 전환 대신 경영 상담을 먼저 권해요.</li>' : '<li>주변에서 비교할 만한 비슷한 업종이 적어요. 상담 때 함께 살펴보세요.</li>');
+    $('altList').innerHTML = alts.length ? alts.map(a => `<li>${cats[a.k][2]} · 반경 안 ${a.near}곳 (시 평균 비중의 ${a.idx.toFixed(1)}배)</li>`).join('') : (big === '병원·약국' ? '<li>면허가 필요한 업종이라 업종 전환 대신 경영 상담을 먼저 권해요.</li>' : '<li>주변에 비교할 만한 비슷한 업종이 적어요. 상담 때 물어보세요.</li>');
 
     // 가까운 폴리텍 캠퍼스 3곳
     const camps = POLY.map(p => ({ p, km: dist(me[0], me[1], p.lon, p.lat) / 1000 })).sort((a, b) => a.km - b.km).slice(0, 3);
@@ -1765,10 +1798,10 @@
     const RK = { stay: '버티기', close: '정리하기', work: '다시 일하기' };
     const rec = hits === 2 ? 'close' : 'stay';
     const why = hits === 2
-      ? `상권 신호가 <b>주의</b>예요. 버틸 방법도 있지만, 아래 <b>정리 방법</b>도 꼭 함께 보세요. 철거비 같은 지원은 정리하기 <b>전에</b> 신청해야 받아요.`
+      ? `상권 신호가 <b>주의</b>예요. 버틸 방법도 있지만, 아래 <b>정리 방법</b>도 보세요. 철거비 같은 지원은 정리하기 <b>전에</b> 신청해야 받아요.`
       : hits === 1
-        ? `상권 신호가 <b>보통</b>이에요. ${dense ? `주변 경쟁이 시 평균의 ${ratio.toFixed(1)}배로 많아요` : '동네 상권이 줄고 있어요'}. 아래 지원으로 버텨 보시고, 매출이 계속 줄면 정리 방법도 미리 알아 두세요.`
-        : `상권 신호가 <b>양호</b>예요. 우리 시 지원사업과 경영 상담부터 활용해 보세요.`;
+        ? `상권 신호가 <b>보통</b>이에요. ${dense ? `주변 경쟁이 시 평균의 ${ratio.toFixed(1)}배로 많아요` : '동네 상권이 줄고 있어요'}. 아래 지원으로 버티고, 매출이 계속 줄면 정리 방법을 보세요.`
+        : `상권 신호가 <b>양호</b>예요. 우리 시 지원사업과 경영 상담부터 받아 보세요.`;
     $('reco').className = 'reco' + (hits === 2 ? ' warn' : '');
     $('reco').innerHTML = why;
     document.querySelectorAll('#tabs button').forEach(x => { x.textContent = RK[x.dataset.t]; if (x.dataset.t === rec) x.insertAdjacentHTML('beforeend', '<span class="rk">추천</span>'); });
@@ -1847,7 +1880,7 @@
       const el = key === 'nts' ? $('ntsBox') : key === 'fr' ? $('frBox') : key === 'life' ? $('life') : $('chgText').closest('.ind');
       h = `<div class="${el.className.replace(/\bhidden\b/, '')}">${strip(el)}</div>`;
     }
-    openInfo(h + `<p class="cnote" style="margin-top:12px">이 신호 하나만으로 정하지 않아요. 지표 5가지를 함께 봐요 · 상가정보 2026.9.30 기준</p>`);
+    openInfo(h + `<p class="cnote" style="margin-top:12px">이 신호 하나만으로 정하지 않아요. 지표 5가지를 같이 봐요 · 상가정보 2026.9.30 기준</p>`);
   }
   function renderVerdict(o) {
     const { name, mine, ratio, dense, ch, shrink, hits, dn } = o;
@@ -1860,7 +1893,7 @@
     const level = hits === 2 || (hits === 1 && bad.length >= 3) ? 2 : (hits === 1 || bad.length >= 2) ? 1 : 0;
     const sub = ['', ' 다만', ''][level];
     const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    $('s2title').innerHTML = [`이 자리 ${esc(name)},<br><span class="hl">아직 해 볼 만해요</span>`, `버틸 수는 있지만,<br><span class="hl">대비가 필요해요</span>`, `위험 신호가 많아요,<br><span class="hl">다음 길을 함께 찾아봐요</span>`][level];
+    $('s2title').innerHTML = [`이 자리 ${esc(name)},<br><span class="hl">아직 해 볼 만해요</span>`, `버틸 수는 있지만,<br><span class="hl">대비가 필요해요</span>`, `위험 신호가 많아요,<br><span class="hl">다음 길을 정할 때예요</span>`][level];
     // 결과에 맞는 표지판: 초록 체크(해 볼 만) · 노란 마름모(대비) · 빨간 팔각형(어려움)
     const ART = [
       ['#e6f7ee', '#0a8a52', '초록 표지판: 아직 해 볼 만해요', '<circle cx="32" cy="32" r="26" fill="#1fb866" stroke="#0a8a52" stroke-width="3"/><path d="M20 33l8 8 16-17" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'],
@@ -1872,8 +1905,8 @@
     $('vArt').innerHTML = `<svg viewBox="0 0 64 64" role="img" aria-label="${ART[2]}">${ART[3]}</svg>`;
     $('s2lead').textContent = `${SIGUN} ${dn} · ${name} · 반경 500m`;
     $('vLine').textContent = [
-      `걱정할 신호가 많지 않아요. 지원사업으로 비용을 줄이고 경영 상담을 받아 보세요.`,
-      `위험 신호가 ${bad.length}가지 보여요. 버티는 방법과 함께, 매출이 계속 줄 때를 대비해 정리 방법도 미리 알아 두세요.`,
+      `나쁜 신호가 적어요. 지원사업으로 비용을 줄이고 경영 상담을 받아 보세요.`,
+      `위험 신호가 ${bad.length}가지 보여요. 버티는 방법과, 매출이 계속 줄 때 쓸 정리 방법을 같이 보세요.`,
       `위험 신호가 ${bad.length}가지예요. 정리하거나 업종·자리를 바꾸는 방법을 먼저 보시길 권해요. 철거비 같은 지원은 정리하기 전에 신청해야 받아요.`][level];
     // 핵심 숫자 3개
     let WK = 'den';
@@ -1916,9 +1949,9 @@
     const SG = SIGNS[level];
     const reason = dense ? `주변에 같은 업종이 시 평균의 ${ratio.toFixed(1)}배로 많아요` : shrink ? '동네 상권이 줄고 있어요' : (bad[0] || '').replace(/<[^>]+>/g, '');
     const recoTxt = [
-      `상권 리포트 결과 <b>아직 해 볼 만해요</b>. 우리 시 지원사업과 경영 상담부터 활용해 보세요.`,
-      `상권 리포트 결과 <b>대비가 필요해요</b>.${reason ? ' ' + reason + '.' : ''} 아래 지원으로 버텨 보시고, 매출이 계속 줄면 정리 방법도 미리 알아 두세요.`,
-      `상권 리포트 결과 <b>위험 신호가 많아요</b>. 버틸 방법도 있지만, 아래 <b>정리 방법</b>도 꼭 함께 보세요. 철거비 같은 지원은 정리하기 <b>전에</b> 신청해야 받아요.`][level];
+      `상권 리포트 결과 <b>아직 해 볼 만해요</b>. 우리 시 지원사업과 경영 상담부터 받아 보세요.`,
+      `상권 리포트 결과 <b>대비가 필요해요</b>.${reason ? ' ' + reason + '.' : ''} 아래 지원으로 버티고, 매출이 계속 줄면 정리 방법을 보세요.`,
+      `상권 리포트 결과 <b>위험 신호가 많아요</b>. 버틸 방법도 있지만, 아래 <b>정리 방법</b>도 보세요. 철거비 같은 지원은 정리하기 <b>전에</b> 신청해야 받아요.`][level];
     $('reco').className = 'reco sg'; $('reco').style.background = SG[0]; $('reco').style.setProperty('--rc', SG[1]);
     $('reco').innerHTML = `<svg viewBox="0 0 64 64" role="img" aria-label="${SG[2]}">${SG[3]}</svg><span>${recoTxt}</span>`;
     document.querySelectorAll('#tabs .rk').forEach(x => x.remove());
@@ -1996,7 +2029,7 @@
     // 어림셈
     const { f, y, n } = SV;
     const fac = f ? Math.max(0, f * (1 - Math.min(y, 5) / 5)) : 0, biz = n > 0 ? n * 12 : 0, tot = fac + biz;
-    $('sEst').innerHTML = !tot ? '<p class="cnote" style="margin-top:8px">숫자를 넣으면 권리금을 대략 계산해 드려요. 이 화면에서만 계산하고 저장하지 않아요.</p>' :
+    $('sEst').innerHTML = !tot ? '<p class="cnote" style="margin-top:8px">숫자를 넣으면 권리금을 대략 계산해요. 저장하지 않아요.</p>' :
       `<div class="crow"><span>시설 권리금 (남은 가치)</span><b>${man(fac)}</b></div>
        <div class="crow"><span>영업 권리금 (1년 치 순이익)</span><b>${man(biz)}</b></div>
        <div class="crow"><span>합계 (자리값 빼고)</span><b class="good">${man(tot)}</b></div>
@@ -2033,6 +2066,54 @@
   }
   document.querySelectorAll('#sellq .chips').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SP[g.dataset.k] = b.dataset.v; renderSell(); }));
   $('sEnd').addEventListener('change', renderSell);
+  // 가게 넘기기: 질문 한 장씩 → 결과 한 화면
+  const LQ = [['sEnd', '임대차 계약이<br>언제 끝나요?', '권리금 보호는 계약이 끝나기 6개월 전부터 시작돼요'],
+    ['mall', '백화점·대형마트 안에<br>있는 매장인가요?', '그런 매장은 법의 권리금 보호를 받지 못해요'],
+    ['arr', '밀린 월세가 석 달 치에<br>이른 적이 있나요?', '건물주가 새 임차인을 거절할 수 있는지 봐요'],
+    ['f', '인테리어·설비에<br>얼마 들이셨어요?', '여기부터는 선택이에요. 넣으면 권리금을 어림잡아요'],
+    ['y', '그 뒤로 몇 년<br>쓰셨어요?', '인테리어는 보통 5년 쓴다고 보고 깎아요'],
+    ['n', '한 달 순이익은<br>얼마쯤이에요?', '가게에서 남는 돈 (사장님 생활비 빼기 전). 저장하지 않아요']];
+  const lqEl = k => { const f = LQ[k][0]; return f === 'sEnd' ? $('sEnd').closest('.q') : f.length > 1 ? document.querySelector(`#sellq .chips[data-k="${f}"]`).closest('.q') : document.querySelector(`#sin input[data-sf="${f}"]`).closest('label'); };
+  function sellStep(k) {
+    k = Math.min(k, LQ.length - 1); VIEW.s7.k = k;
+    const on = lqEl(k);
+    document.querySelectorAll('#sellq .q, #sin label').forEach(x => x.classList.toggle('on', x === on));
+    $('sellq').classList.toggle('vh', k >= 3); $('sin').classList.toggle('vh', k < 3);
+    $('lqN').textContent = `${k + 1} / ${LQ.length}`; $('lqT').innerHTML = LQ[k][1]; $('lqP').textContent = LQ[k][2];
+    $('lqSkip').classList.toggle('hidden', k < 3); $('lqNext').textContent = k === LQ.length - 1 ? '결과 보기' : '다음';
+  }
+  const sellDone = () => { VDONE.s7 = true; renderSell(); setView('s7', 'res', 0, 'replace'); };
+  const sellNext = () => { const k = VIEW.s7.k; if (k >= LQ.length - 1) sellDone(); else setView('s7', 'q', k + 1, 'replace'); };
+  $('lqNext').addEventListener('click', sellNext); $('lqSkip').addEventListener('click', sellDone);
+  document.querySelectorAll('#sellq .chips').forEach(g => g.addEventListener('click', e => {
+    if (!e.target.closest('button') || !$('s7').classList.contains('wiz')) return;
+    const at = VIEW.s7.k; setTimeout(() => { if ($('s7').classList.contains('wiz') && VIEW.s7.k === at) sellNext(); }, 260);
+  }));
+  document.querySelectorAll('#sin input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter' && $('s7').classList.contains('wiz')) { e.preventDefault(); sellNext(); } }));
+  $('lCal').addEventListener('click', () => $('sIcs').click());
+  function sellRows() {
+    const { f, y, n } = SV, fac = f ? Math.max(0, f * (1 - Math.min(y, 5) / 5)) : 0, tot = fac + (n > 0 ? n * 12 : 0);
+    $('s7top').innerHTML = tot ? `<div class="tbig"><span class="tk">권리금 어림잡기 · 자리값 빼고</span><h2 style="color:var(--accent)">약 ${man(tot)}</h2><p>세금 8.8% 떼고 ${man(tot * 0.912)} · 협상 전 참고용이에요</p></div>`
+      : `<div class="tbig"><span class="tk">권리금 받고 가게 넘기기</span><h2>계약 끝나기 <span style="color:var(--accent)">6개월 전</span>이<br>열쇠예요</h2><p>숫자를 넣으면 권리금도 어림잡아요</p></div>`;
+    const L = [...$('sTl').querySelectorAll('li')].filter(li => !li.classList.contains('past')).slice(0, 3);
+    $('s7todo').innerHTML = `<div class="ttodo"><span class="h">지금 할 일</span>` + L.map((li, i) => `<div class="i"><span>${i + 1}</span><b>${li.querySelector('b').textContent}</b><em>${(li.querySelector('.when') || { textContent: '' }).textContent.replace(/^.* · /, '')}</em></div>`).join('') + '</div>';
+    const rr = (k, l, v, sm) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b>${v}</b>${sm ? `<small>${sm}</small>` : ''}</div><i class="ch" aria-hidden="true">›</i></button>`;
+    const M = [...$('sMore').querySelectorAll('details')];
+    $('s7rows').innerHTML = rr('tl', '넘기는 순서 전체', `${$('sTl').querySelectorAll('li').length}단계`, '내 캘린더에 넣기') +
+      (tot ? rr('est', '권리금 계산 자세히', '', '시설 · 영업 권리금') : rr('num', '권리금 어림잡기', '', '숫자 3개 넣기')) +
+      rr('m0', '건물주가 막으면', '', '하면 안 되는 4가지 · 손해배상 3년') + rr('m1', '권리금 세금', '', '8.8% 떼고 받아요') +
+      rr('close', '못 넘기게 되면', '', '손해 없이 정리하는 방법') + rr('edit', '답 고치기', '', '질문 다시 보기');
+    $('lCal').disabled = $('sIcs').disabled;
+    $('s7rows').querySelectorAll('button').forEach(b => b.onclick = () => {
+      const k = b.dataset.k;
+      if (k === 'tl') return setView('s7', 'tl');
+      if (k === 'est') return openInfo(`<h2>권리금 어림잡기</h2>${$('sEst').innerHTML}`);
+      if (k === 'num') return setView('s7', 'q', 3, 'replace');
+      if (k === 'm0' || k === 'm1') { const d = M[+k[1]]; return openInfo(`<h2>${d.querySelector('summary span').childNodes[0].nodeValue}</h2><div class="tli" style="font-size:15px;line-height:1.7">${d.querySelector('.bd').innerHTML}</div>`); }
+      if (k === 'close') return goAct('close');
+      if (k === 'edit') return setView('s7', 'q', 0, 'replace');
+    });
+  }
   document.querySelectorAll('#sin input').forEach(i => i.addEventListener('input', () => {
     const raw = i.value.replace(/[^0-9]/g, '').slice(0, i.dataset.sf === 'y' ? 2 : 7); SV[i.dataset.sf] = Number(raw) || 0;
     i.value = raw ? Number(raw).toLocaleString() : ''; renderSell(true);
@@ -2073,14 +2154,14 @@
     let level, head, line;
     let h2;
     if (net >= 0) { level = 0; head = '지금은 생활비까지 나와요'; h2 = ['지금은', '생활비까지 나와요']; line = `생활비를 빼고도 매달 ${man(net)}이 남아요.`; }
-    else if (!k) { level = 2; head = '매달 모자라요'; h2 = ['매달', `${man(-net)}씩 모자라요`]; line = `쓸 수 있는 돈(예금·비상금)을 넣으면 언제까지 버틸 수 있는지 계산해 드려요.`; }
+    else if (!k) { level = 2; head = '매달 모자라요'; h2 = ['매달', `${man(-net)}씩 모자라요`]; line = `쓸 수 있는 돈(예금·비상금)을 넣으면 언제까지 버틸 수 있는지 나와요.`; }
     else {
       const m = k / -net;
       level = m >= 6 ? 1 : 2;
       head = m >= 12 ? `약 ${Math.floor(m)}개월은 버틸 수 있어요` : m >= 6 ? `약 ${Math.floor(m)}개월 버틸 수 있어요` : `${m < 1 ? '한 달도' : '약 ' + Math.floor(m) + '개월밖에'} 못 버텨요`;
       h2 = m >= 6 ? [`약 ${Math.floor(m)}개월${m >= 12 ? '은' : ''}`, '버틸 수 있어요'] : m < 1 ? ['한 달도', '버티기 어려워요'] : [`약 ${Math.floor(m)}개월밖에`, '못 버텨요'];
       line = `매달 ${man(-net)}씩 모자라서 <b>${ymLater(m)}</b>쯤 돈이 바닥나요.` +
-        (m < 6 ? ' 정리 방법을 먼저 알아보세요. 철거비 같은 지원은 정리 <b>전에</b> 신청해야 받아요.' : m < 12 ? ' 버티는 방법과 정리 방법을 함께 준비해 두세요.' : ' 그동안 매출을 올리거나 비용을 줄일 방법부터 찾아보세요.');
+        (m < 6 ? ' 정리 방법부터 보세요. 철거비 같은 지원은 정리 <b>전에</b> 신청해야 받아요.' : m < 12 ? ' 버티는 방법과 정리 방법을 같이 준비하세요.' : ' 그동안 매출을 올리거나 비용을 줄일 방법부터 찾아보세요.');
     }
     // 비용 구성 막대
     const parts = [['임대료', r, '#3182f6'], ['인건비', l, '#6b5bd2'], ['재료비·원가', c, '#e08a00'], ['그 밖의 비용', o, '#8b95a1'], ['대출 갚는 돈', p, '#d6336c'], ['사장님 생활비', v, '#0ca678']].filter(p => p[1] > 0);
@@ -2132,7 +2213,7 @@
         · 접는 쪽은 철거비 지원(최대 600만 원)·경기도 재기장려금(200만 원) 같은 지원금을 받으면 더 늘어나요. 조건이 있어서 위 숫자에는 넣지 않았어요.<br>
         · 폐업하면 건강보험료는 공단에 조정 신청을 해야 줄고, 국민연금은 소득이 없으면 납부예외를 신청할 수 있어요.<br>
         </p></details></div>`;
-    } else if (net < 0) cmp = `<p class="cnote" style="margin-top:14px">위 <b>'가게를 접는다면'</b>을 펼쳐 채우면 계속할 때와 지금 접을 때를 1년 기준으로 나란히 비교해 드려요.</p>`;
+    } else if (net < 0) cmp = `<p class="cnote" style="margin-top:14px">위 <b>'가게를 접는다면'</b>을 펼쳐 채우면 계속할 때와 지금 접을 때를 1년 기준으로 비교해요.</p>`;
     const SG = SIGNS[level];
     const revSum = ra ? `평균의 ${Math.round(s * 12 / ra.avg * 100)}%` : kt >= 0 ? '평균 비공개' : '';
     const m0 = net < 0 && k ? k / -net : null;
@@ -2173,7 +2254,7 @@
     ['c', '재료비·원가는<br>한 달에 얼마예요?', '팔기 위해 사는 재료와 물건값이에요'], ['o', '그 밖의 비용은<br>한 달에 얼마예요?', '공과금·카드 수수료·배달 수수료 같은 것'],
     ['p', '가게 대출은<br>한 달에 얼마씩 갚아요?', '원금과 이자를 합쳐서요. 없으면 0'], ['v', '사장님 생활비로<br>한 달에 얼마가 필요해요?', '가게에서 가져가야 하는 돈이에요'],
     ['k', '지금 쓸 수 있는 돈은<br>얼마예요?', '예금·비상금이에요. 보증금은 빼고요'],
-    ['b', '가게를 접는다면,<br>돌려받을 보증금은요?', '여기부터는 선택이에요. 넣으면 계속할 때와 지금 접을 때를 비교해 드려요'],
+    ['b', '가게를 접는다면,<br>돌려받을 보증금은요?', '여기부터는 선택이에요. 넣으면 계속할 때와 지금 접을 때를 비교해요'],
     ['x', '철거·원상복구에<br>얼마쯤 들까요?', '모르면 대략 적거나 비워 두세요'], ['w', '접은 뒤 한 달 수입은<br>얼마쯤일까요?', '취업 월급·실업급여 등 (모르면 0)']];
   function calcStep(k) {
     const [f, t, p] = CQ[k];
@@ -2313,7 +2394,7 @@
         ${b.ny ? `<li>${SIGUN} ${NTS.types[ntsType(b.k)]} 사업자 1년 <b>${sgn(b.ny.r)}</b> (국세청)</li>` : ''}
         ${b.surv !== null && b.surv !== undefined ? `<li>${SIGUN}에서 3년 넘게 버틴 비율 <b>${pct(b.surv)}</b> (인허가 기록)</li>` : ''}
       </ul><button class="go" data-cat="${b.k}">이 업종으로 진단해 보기 ›</button></div>`).join('')
-      : `<p class="pathnote">${big === '병원·약국' ? '면허가 필요한 업종이라 업종 전환 대신 경영 상담과 이전을 먼저 권해요.' : '주변에서 비교할 만한 비슷한 업종이 적어요. 상담 때 함께 살펴보세요.'}</p>`;
+      : `<p class="pathnote">${big === '병원·약국' ? '면허가 필요한 업종이라 업종 전환 대신 경영 상담과 이전을 먼저 권해요.' : '주변에 비교할 만한 비슷한 업종이 적어요. 상담 때 물어보세요.'}</p>`;
     // 가게 옮기기: 같은 업종 비중이 낮고, 상권이 줄지 않고, 문 닫는 비율이 낮은 동네
     const tot = city.dongs.map(() => 0), same = city.dongs.map(() => 0), sfr = city.dongs.map(() => 0), lo = city.dongs.map(() => []), la = city.dongs.map(() => []);
     let sAll = 0, fAll = 0;
@@ -2353,7 +2434,7 @@
   function initPlan() {
     const closed = PATH === 'closed';
     $('s5t').innerHTML = closed ? '폐업 후<br><span class="hl">놓친 것부터 챙겨요</span>' : '손해 없이<br><span class="hl">정리하는 순서예요</span>';
-    $('s5l').textContent = closed ? '폐업한 날과 몇 가지를 알려 주시면, 아직 받을 수 있는 돈과 남은 기한을 맞춰 드려요.' : '몇 가지만 알려 주시면 받을 돈, 대출 정리 방법, 날짜를 맞춰 드려요.';
+    $('s5l').textContent = closed ? '폐업한 날과 몇 가지에 답하면 아직 받을 수 있는 돈과 남은 기한이 나와요.' : '몇 가지에 답하면 받을 돈, 대출 정리, 날짜가 나와요.';
     $('cdLab').textContent = closed ? '폐업한 날' : '폐업 예정일';
     if (!$('cdate').value || $('cdate').dataset.p !== PATH) {
       $('cdate').value = (closed ? addD(today, -45) : addD(today, 60)).toISOString().slice(0, 10); $('cdate').dataset.p = PATH;
@@ -2449,7 +2530,7 @@
           d: `고용센터에서 취업 상담과 훈련을 받으면서 <b>최대 6개월 동안 구직촉진수당</b>을 받을 수 있어요. 폐업한 자영업자도 신청할 수 있지만 가구 소득·재산 기준이 있어요. 실업급여를 받는 동안에는 함께 받을 수 없어요.`,
           go: [['https://www.work24.go.kr', '고용24'], ['tel:1350', '1350']] });
       const gl = g => g.map(([u, l]) => `<a class="go${u.startsWith('tel') ? ' tel' : ''}" href="${u}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l} ›</a>`).join(' ');
-      $('life').innerHTML = L.map(x => `<details class="mrow"><summary>${ic(x.ic)}<span style="flex:1">${x.n}<small class="muted" style="display:block;font-weight:500;font-size:13px">${x.t}</small></span></summary><div class="bd">${x.d}<br>${gl(x.go)}</div></details>`).join('');
+      $('plife').innerHTML = L.map(x => `<details class="mrow"><summary>${ic(x.ic)}<span style="flex:1">${x.n}<small class="muted" style="display:block;font-weight:500;font-size:13px">${x.t}</small></span></summary><div class="bd">${x.d}<br>${gl(x.go)}</div></details>`).join('');
     }
     // 내 일정표
     const vat = new Date(D.getFullYear(), D.getMonth() + 1, 25), inc = new Date(D.getFullYear() + 1, 4, 31);
@@ -2532,7 +2613,7 @@
   // 정리 플랜: 질문 한 장씩
   const PQT = { cdate: () => PATH === 'closed' ? ['언제 폐업하셨어요?', '폐업한 날로 남은 기한을 계산해요'] : ['언제쯤 가게를<br>닫을 예정이세요?', '대략이어도 괜찮아요. 날짜에 맞춰 할 일을 정리해요'],
     ls: () => ['가게는 빌려서<br>쓰고 계세요?', '철거비 지원과 보증금 정리가 달라져요'],
-    parea: () => ['가게 전용면적은<br>몇 ㎡예요?', '철거비 지원 금액을 계산할 때 써요. 모르면 비워 두세요 (최대 600만 원으로 보여 드려요)'],
+    parea: () => ['가게 전용면적은<br>몇 ㎡예요?', '철거비 지원 금액을 계산할 때 써요. 모르면 비워 두세요 (최대 600만 원으로 계산해요)'],
     yu: () => ['노란우산공제에<br>가입했나요?', '가입했다면 폐업 공제금을 받을 수 있어요'],
     ei: () => ['사장님 본인이 고용보험에<br>1년 넘게 가입했나요?', '자영업자 실업급여를 받을 수 있는지 봐요'],
     ln: () => ['가게 하면서 받은<br>대출이 있나요?', '여러 개 고를 수 있어요'],
@@ -2689,6 +2770,53 @@
   }));
   $('area').addEventListener('input', renderQuiz);
   renderQuiz();
+  // 버티는 방법: 질문 한 장씩 → 결과 한 화면
+  const SQT = { st: ['지금 가게는<br>어떤 상황이에요?', '상황에 따라 받을 수 있는 지원이 달라요'], ls: ['가게는 빌려서<br>쓰고 계세요?', '철거비 지원은 임차 점포만 받아요'],
+    dr: ['매출이 1년 전보다<br>10% 넘게 줄었나요?', '재기사업화 지원 대상인지 봐요'], op: ['언제 개업하셨어요?', '2024년 이전에 개업했다면 재기사업화 대상이에요'] };
+  const sqList = () => [...document.querySelectorAll('#quiz .q')].filter(q => !q.classList.contains('hidden'));
+  function stayStep(k) {
+    const L = sqList(); k = Math.min(k, L.length - 1); VIEW.s4.k = k;
+    document.querySelectorAll('#quiz .q').forEach(q => q.classList.toggle('on', q === L[k]));
+    const [t, p] = SQT[L[k].querySelector('.chips').dataset.k];
+    $('sqN').textContent = `${k + 1} / ${L.length}`; $('sqT').innerHTML = t; $('sqP').textContent = p;
+    $('sqNext').textContent = k === L.length - 1 ? '결과 보기' : '다음';
+  }
+  const stayNext = () => { const L = sqList(), k = VIEW.s4.k; if (k >= L.length - 1) { VDONE.s4 = true; renderQuiz(); setView('s4', 'res', 0, 'replace'); } else setView('s4', 'q', k + 1, 'replace'); };
+  $('sqNext').addEventListener('click', stayNext);
+  document.querySelectorAll('#quiz .chips').forEach(g => g.addEventListener('click', e => {
+    if (!e.target.closest('button') || !$('s4').classList.contains('wiz')) return;
+    const at = VIEW.s4.k; setTimeout(() => { if ($('s4').classList.contains('wiz') && VIEW.s4.k === at) stayNext(); }, 260);
+  }));
+  const liSheet = li => { const t = (li.childNodes[0] && li.childNodes[0].nodeType === 3 ? li.childNodes[0].nodeValue : '').trim(); return `<h2>${t}</h2><div class="tli">${li.innerHTML.replace(/^[^<]*/, '').replace(/ id="[^"]*"/g, '')}</div>`; };
+  function stayRows() {
+    const tot = $('qres').querySelector('.tot b'), lis = [...$('t-stay').querySelectorAll(':scope > ol > li')];
+    const free = ($('qres').querySelector('.tot') || { textContent: '' }).textContent.match(/무료 지원 (\d+)가지/);
+    const sup = SUP[SIGUN] || [];
+    $('s4top').innerHTML = tot ? `<div class="tbig"><span class="tk">받을 수 있는 지원금</span><h2 style="color:${/대상 아님/.test(tot.textContent) ? 'var(--ink)' : 'var(--accent)'}">${tot.textContent}</h2><p>${free ? `무료 지원 ${free[1]}가지도 받을 수 있어요. ` : ''}2026년 공고 기준 예상치예요.</p></div>`
+      : `<div class="tbig"><span class="tk">받을 수 있는 지원금</span><h2>두 가지에 답하면<br>계산돼요</h2></div>`;
+    const rr = (k, l, v, sm, cl) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b class="${cl || ''}">${v}</b>${sm ? `<small>${sm}</small>` : ''}</div><i class="ch" aria-hidden="true">›</i></button>`;
+    $('s4rows').innerHTML = (tot ? rr('qres', '받을 수 있는 지원 자세히', '', '항목별 금액') : rr('edit', '두 가지 답하기', '', '매출 감소 · 개업 시기')) +
+      rr('sup', `${SIGUN} 지원사업`, sup.length ? `${sup.length}건` : '공고 없음', '중기부 공고 목록') +
+      rr('hope', '희망리턴 재기사업화', '', '다음 공고 대기') +
+      rr('tip', '업종 전환 힌트', '', '주변에 적은 업종') +
+      `<a class="r" href="tel:1533-0100" style="text-decoration:none"><span>경영 상담</span><div><b>1533-0100</b><small>소상공인 통합콜센터</small></div><i class="ch" aria-hidden="true">›</i></a>` +
+      (SUM.word ? rr('sig', '상권 신호', SUM.word, '왜 그런지 보기', SUM.level === 0 ? 'good' : SUM.level === 2 ? 'bad' : '') : '') +
+      rr('alt', '다른 길 보기', '4가지', '정리 · 숫자 · 업종 · 넘기기') +
+      (tot ? rr('edit', '답 고치기', '', '질문 다시 보기') : '');
+    $('s4rows').querySelectorAll('button').forEach(b => b.onclick = () => {
+      const k = b.dataset.k;
+      if (k === 'edit') return setView('s4', 'q', 0, 'replace');
+      if (k === 'qres') return openInfo(`<h2>받을 수 있는 지원</h2>${$('qres').innerHTML}`);
+      if (k === 'sup') return openInfo(liSheet($('supItem')));
+      if (k === 'hope') return openInfo(liSheet(lis[1]));
+      if (k === 'tip') return openInfo(liSheet($('stayTip')));
+      if (k === 'sig') return openInfo(`<h2>상권 신호 · ${SUM.word}</h2><div class="${$('reco').className.replace(/\bvh\b/, '')}" style="${$('reco').getAttribute('style') || ''}">${$('reco').innerHTML}</div>`);
+      if (k === 'alt') {
+        openInfo('<h2>다른 길</h2><div class="acts" style="margin:8px 0 0">' + [...$('s4acts').querySelectorAll('button')].map(x => x.outerHTML).join('') + '</div>');
+        $('sumBox').querySelectorAll('[data-a2]').forEach(x => x.onclick = () => { $('sheet').classList.add('hidden'); goAct(x.dataset.a2); });
+      }
+    });
+  }
 
   // 결과 링크: 주소 뒤에 선택값을 담아 같은 결과를 다시 연다 (서버 저장 없음)
   function shareUrl() {
@@ -2708,7 +2836,7 @@
     $('catq').value = ''; fillCats(); $('cat').value = p.get('c'); curField = FIELD(Number(p.get('c'))); paintCats();
     if (p.get('d') !== null && Number(p.get('d')) < city.dongs.length) $('dong').value = p.get('d');
     me = [x, y]; drawPick();
-    MANUAL = true; VDONE.s5 = true; if (PATHS[p.get('p')]) setPath(p.get('p')); else setManual(true);
+    MANUAL = true; VDONE.s5 = true; VDONE.s4 = true; if (PATHS[p.get('p')]) setPath(p.get('p')); else setManual(true);
     const [pl, py, pe, pd] = (p.get('k') || '').split('.'); Object.assign(P, { ls: pl || '', yu: py || '', ei: pe || '', dt: pd || '' });
     if (p.get('t')) { $('cdate').value = p.get('t'); $('cdate').dataset.p = PATH; } if (p.get('m')) $('parea').value = p.get('m');
     const [st, ls, dr, op] = (p.get('q') || '').split('.');
