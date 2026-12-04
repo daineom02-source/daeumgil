@@ -439,6 +439,11 @@
   .tl .pt i { display: grid; place-items: center; width: 24px; height: 24px; margin: 0 auto; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-size: 12px; font-weight: 800; box-shadow: 0 0 0 3px var(--accent-soft); }
   .tl .pt small { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
   .tl .pt.end i { background: #fff; color: var(--accent); border: 2px solid var(--accent); width: 20px; height: 20px; }
+  .hb { margin: 12px 0 4px; } .hb div { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px; } .hb div span { color: #4e5968; } .hb div b { font-weight: 800; }
+  .hb > i { display: block; height: 12px; border-radius: 6px; background: var(--gray); overflow: hidden; } .hb > i > i { display: block; height: 12px; border-radius: 6px; }
+  .stk { display: flex; height: 16px; border-radius: 8px; overflow: hidden; margin: 14px 0 8px; gap: 2px; } .stk i { display: block; height: 100%; }
+  .stkl { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--sub); margin-bottom: 6px; } .stkl b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .lc { margin: 10px 0 2px; } .lc svg { display: block; width: 100%; height: auto; overflow: visible; } .lc text { font-family: inherit; }
   .mtot { background: var(--accent-soft); border-radius: 16px; padding: 16px; margin: 0 0 12px; font-size: 14px; color: var(--sub); }
   .mtot b { display: block; font-size: 26px; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; line-height: 1.3; }
   .tl .when { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 2px 8px; margin-top: 6px; }
@@ -2082,7 +2087,9 @@
     const { f, y, n } = SV;
     const fac = f ? Math.max(0, f * (1 - Math.min(y, 5) / 5)) : 0, biz = n > 0 ? n * 12 : 0, tot = fac + biz;
     $('sEst').innerHTML = !tot ? '<p class="cnote" style="margin-top:8px">숫자를 넣으면 권리금을 대략 계산해요. 저장하지 않아요.</p>' :
-      `<div class="crow"><span>시설 권리금 (남은 가치)</span><b>${man(fac)}</b></div>
+      `<div class="stk">${fac ? `<i style="width:${fac / tot * 100}%;background:#3182f6"></i>` : ''}${biz ? `<i style="width:${biz / tot * 100}%;background:#0ca678"></i>` : ''}</div>
+       <div class="stkl">${fac ? `<span><b style="background:#3182f6"></b>시설 ${Math.round(fac / tot * 100)}%</span>` : ''}${biz ? `<span><b style="background:#0ca678"></b>영업 ${Math.round(biz / tot * 100)}%</span>` : ''}</div>
+       <div class="crow"><span>시설 권리금 (남은 가치)</span><b>${man(fac)}</b></div>
        <div class="crow"><span>영업 권리금 (1년 치 순이익)</span><b>${man(biz)}</b></div>
        <div class="crow"><span>합계 (자리값 빼고)</span><b class="good">${man(tot)}</b></div>
        <div class="crow"><span>세금 8.8% 떼고 받는 돈</span><b>${man(tot * 0.912)}</b></div>
@@ -2243,8 +2250,9 @@
         <a class="go" href="https://tasis.nts.go.kr/websquare/websquare.html?w2xPath=/cm/index.xml" target="_blank" rel="noopener">국세통계포털에서 확인하기 ›</a>`;
     if (ra) {
       const ratio = s * 12 / ra.avg;
-      rev = `<div class="crow"><span>${ra.where} ${ra.t} 평균 연매출</span><b>${man(ra.avg)}</b></div>
-        <div class="crow"><span>사장님 가게 (월 매출 × 12)</span><b class="${ratio < 0.8 ? 'bad' : ratio >= 1 ? 'good' : ''}">${man(s * 12)}</b></div>
+      const rmx = Math.max(ra.avg, s * 12), rcol = ratio < 0.8 ? 'var(--warn)' : ratio >= 1 ? 'var(--ok)' : 'var(--accent)';
+      rev = `<div class="hb"><div><span>${ra.where} ${ra.t} 평균 연매출</span><b>${man(ra.avg)}</b></div><i><i style="width:${ra.avg / rmx * 100}%;background:#c9cfd6"></i></i></div>
+        <div class="hb"><div><span>사장님 가게 (월 매출 × 12)</span><b style="color:${rcol}">${man(s * 12)}</b></div><i><i style="width:${s * 12 / rmx * 100}%;background:${rcol}"></i></i></div>
         <p class="cnote">평균의 <b>${Math.round(ratio * 100)}%</b> 수준이에요.${ra.yoy !== null && ra.yoy !== undefined ? ` 이 업종 평균 매출은 전년보다 ${ra.yoy >= 0 ? ra.yoy + '% 늘었어요' : -ra.yoy + '% 줄었어요'}.` : ''}${ra.life ? ` 이 업종은 평균 ${ra.life} 영업해요.` : ''} 정확한 순위는 국세청 '통계로 보는 생활업종'에서 매출을 넣어 확인할 수 있어요.</p>
         <a class="go" href="https://tasis.nts.go.kr/websquare/websquare.html?w2xPath=/cm/index.xml" target="_blank" rel="noopener">국세통계포털에서 내 순위 보기 ›</a>`;
     }
@@ -2278,7 +2286,21 @@
     const SH = {};
     const rr = (key, l, v, cl, sm) => `<button type="button" class="r" data-sh="${key}"><span>${l}</span><div><b class="${cl || ''}">${v}</b>${sm ? `<small>${sm}</small>` : ''}</div>${key ? '<i class="ch" aria-hidden="true">›</i>' : ''}</button>`;
     SH.flow = `<h2>한 달 돈의 흐름</h2><p class="tk" style="margin:0">매출 ${man(s)} · 나가는 돈 ${man(cost + v)}</p>${bar}` + rows.map(([a, b, cl]) => `<div class="crow"><span>${a}</span><b class="${cl}">${b}</b></div>`).join('');
-    if (m0 !== null) SH.six = `<h2>6개월 더 버티면</h2><div class="crow"><span>지금 쓸 수 있는 돈</span><b>${man(k)}</b></div><div class="crow"><span>6개월 뒤</span><b class="${k6 < 0 ? 'bad' : ''}">${k6 < 0 ? man(k6) + ' (빚)' : man(k6)}</b></div>` +
+    const sixChart = (() => {
+      const M = net < 0 ? Math.min(Math.max(Math.ceil(k / -net) + 1, 7), 12) : 12, pts = []; for (let m = 0; m <= M; m++) pts.push(k + net * m);
+      const lo = Math.min(0, ...pts), hi = Math.max(...pts, 1), W = 320, H = 150, L = 6, R = 6, T = 22, B = 26;
+      const X = m => L + m / M * (W - L - R), Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+      const path = pts.map((v, m) => `${m ? 'L' : 'M'}${X(m).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+      const area = path + `L${X(M).toFixed(1)},${Y(Math.max(lo, 0)).toFixed(1)}L${X(0)},${Y(Math.max(lo, 0)).toFixed(1)}Z`;
+      const mk = DL.map(d => { const mm = ddayLeft(d[1]) / 30.4; return mm <= M ? `<line x1="${X(mm)}" x2="${X(mm)}" y1="${T - 6}" y2="${H - B}" stroke="#f04452" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${Math.min(X(mm) + 4, W - 70)}" y="${T - 10}" font-size="11" fill="#f04452" font-weight="700">${d[0].split('(')[0].replace(' 신청', '').replace(' 접수', '')} ${d[1].slice(5).replace('-', '.')}</text>` : ''; }).join('');
+      const z = lo < 0 ? `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#c9cfd6" stroke-width="1"/>` : '';
+      return `<div class="lc"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="달마다 쓸 수 있는 돈 그래프">${z}<path d="${area}" fill="${net < 0 ? '#fff0f0' : '#e6f8f1'}"/><path d="${path}" fill="none" stroke="${net < 0 ? '#e5484d' : '#0ca678'}" stroke-width="2.5" stroke-linejoin="round"/>
+        <line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#e5e8eb"/>${mk}
+        <circle cx="${X(0)}" cy="${Y(pts[0])}" r="4" fill="#191f28"/><circle cx="${X(6)}" cy="${Y(pts[6])}" r="5" fill="#3182f6" stroke="#fff" stroke-width="2"/>
+        <text x="${X(6)}" y="${Y(pts[6]) - 10}" font-size="12" font-weight="800" fill="#3182f6" text-anchor="middle">${man(pts[6])}</text>
+        ${net < 0 && k > 0 && k / -net <= M ? (() => { const zm = k / -net, zx = X(zm); return `<circle cx="${zx}" cy="${Y(0)}" r="4.5" fill="#e5484d" stroke="#fff" stroke-width="2"/><text x="${Math.min(zx, W - 40)}" y="${Y(0) - 10}" font-size="12" font-weight="800" fill="#e5484d" text-anchor="middle">0원</text>`; })() : ''}<text x="${X(0)}" y="${H - 8}" font-size="11" fill="#8b95a1">지금</text><text x="${X(6)}" y="${H - 8}" font-size="11" fill="#3182f6" font-weight="700" text-anchor="middle">6개월 뒤</text><text x="${X(M)}" y="${H - 8}" font-size="11" fill="#8b95a1" text-anchor="end">${M}개월</text></svg></div>`;
+    })();
+    if (m0 !== null) SH.six = `<h2>6개월 더 버티면</h2>${sixChart}<div class="crow"><span>지금 쓸 수 있는 돈</span><b>${man(k)}</b></div><div class="crow"><span>6개월 뒤</span><b class="${k6 < 0 ? 'bad' : ''}">${k6 < 0 ? man(k6) + ' (빚)' : man(k6)}</b></div>` +
       (DL.length ? `<p class="cnote">그 사이에 끝나는 지원도 있어요: ${DL.map(d => `${d[0]} ${d[1].slice(5).replace('-', '.')}`).join(' · ')}</p>` : '');
     if (rev) SH.rev = `<h2>같은 업종과 비교</h2>${rev}`;
     if (cmp && (b || x || w)) SH.cmp = cmp.replace('<div class="cbox"><h3>', '<div class="cbox" style="border:0;padding:0;margin:0"><h3 style="font-size:22px">');
