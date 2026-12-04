@@ -424,6 +424,21 @@
   .todo li { counter-increment: td; display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid rgba(49,130,246,.15); color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.45; }
   .todo li::before { content: counter(td); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; margin-top: 1px; }
   .todo li span { flex: 1; } .todo li em { flex: none; font-style: normal; font-size: 13px; font-weight: 700; color: var(--accent); background: #fff; border-radius: 8px; padding: 2px 8px; }
+  .bars { margin: 10px 0 6px; }
+  .bars .cap { font-size: 13px; color: var(--sub); margin-bottom: 8px; }
+  .bars .row { display: grid; grid-template-columns: 72px 1fr 112px; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; color: var(--sub); }
+  .bars .trk { position: relative; height: 34px; }
+  .bars .trk::before { content: ''; position: absolute; top: -4px; bottom: -4px; left: var(--z); width: 2px; background: var(--gray2); }
+  .bars .bar { position: absolute; top: 4px; height: 26px; border-radius: 6px; transition: width .7s ease; }
+  .bars .bar.bad { background: #ffd6d8; } .bars .bar.good { background: #c3f0df; }
+  .bars .v { text-align: right; font-size: 15px; font-weight: 800; white-space: nowrap; }
+  .bars .v.bad { color: #e5484d; } .bars .v.good { color: #0ca678; }
+  .tl { position: relative; height: 54px; margin: 16px 6px 2px; }
+  .tl .ln { position: absolute; left: 0; right: 0; top: 11px; height: 3px; border-radius: 2px; background: rgba(49,130,246,.2); }
+  .tl .pt { position: absolute; top: 0; transform: translateX(-50%); text-align: center; }
+  .tl .pt i { display: grid; place-items: center; width: 24px; height: 24px; margin: 0 auto; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-size: 12px; font-weight: 800; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .tl .pt small { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .tl .pt.end i { background: #fff; color: var(--accent); border: 2px solid var(--accent); width: 20px; height: 20px; }
   .mtot { background: var(--accent-soft); border-radius: 16px; padding: 16px; margin: 0 0 12px; font-size: 14px; color: var(--sub); }
   .mtot b { display: block; font-size: 26px; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; line-height: 1.3; }
   .tl .when { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 2px 8px; margin-top: 6px; }
@@ -2240,7 +2255,11 @@
       const out = (cash, m) => cash < 0 ? '이미 모자라요' : m >= 0 ? '1년 넘게 괜찮아요' : (cash / -m >= 12 ? '1년 넘게 괜찮아요' : ymLater(cash / -m) + '쯤');
       const k12 = k + net * 12, c12 = cCash + cNet * 12;
       const cls = n => n < 0 ? 'bad' : 'good';
+      const mx = Math.max(Math.abs(k12), Math.abs(c12), 1), neg = Math.min(k12, c12, 0), pos = Math.max(k12, c12, 0), span = pos - neg || 1, z = -neg / span * 100;
+      const bar = (lab, val) => { const w = Math.max(Math.abs(val) / span * 100, 1.5), l = val < 0 ? z - w : z, c = val < 0 ? 'bad' : 'good';
+        return `<div class="row"><span>${lab}</span><div class="trk" style="--z:${z}%"><div class="bar ${c}" style="left:${l}%;width:${w}%"></div></div><b class="v ${c}">${val < 0 ? man(val) + ' (빚)' : man(val)}</b></div>`; };
       cmp = `<div class="cbox"><h3>계속할까, 지금 접을까 <small class="muted" style="font-weight:500;font-size:13px">1년 기준</small></h3>
+        <div class="bars"><div class="cap">1년 뒤 남는 돈</div>${bar('계속하면', k12)}${bar('지금 접으면', c12)}</div>
         <div class="cmp"><span class="h l"></span><span class="h">계속하면</span><span class="h">지금 접으면</span>
           <span class="l">매달 손에 남는 돈</span><b class="${cls(net)}">${man(net)}</b><b class="${cls(cNet)}">${man(cNet)}</b>
           <span class="l">지금 쓸 수 있는 돈</span><b>${man(k)}</b><b>${man(cCash)}</b>
@@ -2633,7 +2652,11 @@
     // 맨 위 요약: 받을 돈 + 지금 할 일 3가지
     const up = ev.filter(e => left(e[0]) >= 0).slice(0, 3);
     $('mtot').innerHTML = `<div class="mtot">${ic('coin')}${closed ? '아직 받을 수 있는 지원금' : '받을 수 있는 지원금'}<b>${money ? '최대 ' + money.toLocaleString() + '만 원' : '확정 금액 없음'}</b>${others ? `+ 공제금·실업급여·채무 감면 등 ${others}가지` : ''}` +
+      (up.length ? (() => { const last = Math.max(left(up[up.length - 1][0]), 1);
+        return `<div class="tl"><div class="ln"></div>${up.map(([d], i) => `<div class="pt" style="left:${Math.min(left(d) / last * 100, 100)}%"><i>${i + 1}</i><small>${left(d) === 0 ? '오늘' : (d.getMonth() + 1) + '.' + d.getDate()}</small></div>`).join('')}</div>`; })() : '') +
       (up.length ? `<ol class="todo">${up.map(([d, t, , k]) => `<li><span>${t}</span><em>${left(d) === 0 ? '오늘' : dd(d)}</em></li>`).join('')}</ol>` : '') + `</div>`;
+    { const b = $('mtot').querySelector('.mtot b'); if (money && b && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const t0 = performance.now(), D = 800;
+        const step = t => { const p = Math.min((t - t0) / D, 1), e = 1 - Math.pow(1 - p, 3); b.textContent = '최대 ' + Math.round(money * e).toLocaleString() + '만 원'; if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); } }
     $('sched').innerHTML = `<ol>` +
       ev.map(([d, t, x, k], n) => { const past = left(d) < 0; return `<li data-n="${n + 1}" class="${past ? 'past' : k === 'now' ? 'now' : ''}"><b>${t}</b><small>${x}</small><span class="when">${left(d) === 0 && k ? '지금' : fmtD(d)} · ${past ? '지남' : dd(d)}</span></li>`; }).join('') + '</ol>';
     PLAN.ev = ev;
