@@ -407,6 +407,59 @@
   .docl input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--accent); }
   .docl small { display: block; font-size: 13px; font-weight: 400; color: var(--sub); }
   .docl input:checked + span { color: var(--mute); text-decoration: line-through; }
+  .ex { margin: -2px 0 10px 34px; }
+  .ex > summary { list-style: none; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .ex > summary::-webkit-details-marker { display: none; }
+  .ex > summary::after { content: '›'; transform: rotate(90deg); display: inline-block; margin-left: 2px; }
+  .ex[open] > summary::after { transform: rotate(-90deg); }
+  .exw { margin-top: 10px; }
+  .exf { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  .exf .h { background: var(--gray); font-size: 12.5px; font-weight: 700; padding: 8px 12px; display: flex; justify-content: space-between; }
+  .exf .h em { font-style: normal; font-weight: 600; color: var(--mute); }
+  .exf .r { display: grid; grid-template-columns: 108px 1fr; border-top: 1px solid var(--gray); font-size: 13px; }
+  .exf .r span { padding: 8px 10px; color: var(--sub); background: #fafbfc; }
+  .exf .r b { padding: 8px 10px; font-weight: 600; color: #1b64da; }
+  .exf .r b.mark { background: #fff8e1; }
+  .exf .r b i { font-style: normal; display: block; font-size: 11.5px; font-weight: 500; color: var(--mute); margin-top: 2px; }
+  .exk { margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; background: #fff8e1; font-size: 13px; line-height: 1.6; }
+  .exk b { display: block; font-size: 13.5px; margin-bottom: 4px; }
+  .exk ol { margin: 0; padding-left: 18px; }
+  .exk li { margin: 2px 0; }
+  .msg { background: var(--gray); border-radius: 4px 16px 16px 16px; padding: 13px 14px; font-size: 14px; line-height: 1.65; white-space: pre-line; }
+  .msg u { text-decoration: none; background: #fff3c4; border-radius: 4px; padding: 0 3px; }
+  .mcopy { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; }
+  .mcopy button { border: 1px solid var(--line); background: #fff; color: var(--accent); font: inherit; font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+  .mcopy span { font-size: 12px; color: var(--mute); }
+  .mtip { font-size: 13px; color: var(--sub); line-height: 1.6; margin: 6px 2px 0; }
+  .tk { margin: 0 0 22px; }
+  .tk h4 { font-size: 16px; margin: 0 0 4px; }
+  .tk .who { font-size: 12.5px; color: var(--mute); margin-bottom: 8px; }
+  .stepl { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: s; }
+  .stepl li { position: relative; padding: 9px 0 9px 32px; border-top: 1px solid var(--gray); font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .stepl li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 9px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .stepl small { display: block; font-size: 13px; font-weight: 400; color: var(--sub); }
+  .cutw { border-radius: 14px; padding: 14px; margin: 14px 0 0; background: #fff4e0; font-size: 13.5px; line-height: 1.65; }
+  .cutw b.t { display: block; font-size: 15px; margin-bottom: 4px; }
+  .pickh { font-size: 17px; margin: 22px 2px 10px; } .pickh small { font-size: 13px; font-weight: 500; color: var(--mute); margin-left: 4px; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pick button { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; border: 0; background: var(--gray); border-radius: 16px; padding: 14px; font: inherit; color: var(--ink); cursor: pointer; min-height: 112px; position: relative; }
+  .pick button .ico { width: 34px; height: 34px; padding: 7px; border-radius: 11px; background: #fff; color: var(--accent); }
+  .pick button b { font-size: 15px; line-height: 1.35; word-break: keep-all; }
+  .pick button small { font-size: 12.5px; color: var(--sub); line-height: 1.4; word-break: keep-all; margin-top: -4px; }
+  .pick button em { position: absolute; top: 14px; right: 12px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); background: #fff; border-radius: 999px; padding: 3px 8px; }
+  .pick button.new { background: #fff8e1; } .pick button.new .ico { color: #c26a00; }
+  .pick.sm button { min-height: 0; padding: 12px; gap: 6px; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .pick.sm button .ico { width: 30px; height: 30px; padding: 6px; }
+  .pick.sm button b { font-size: 14.5px; flex: 1; }
+  .pick.sm button small { flex-basis: 100%; margin-top: 0; order: 2; }
+  .pick.sm button em { position: static; order: 1; }
+  .qa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 6px; }
+  .qa button { border: 0; background: none; font: inherit; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; padding: 4px 0; }
+  .qa .ico { width: 52px; height: 52px; padding: 14px; border-radius: 18px; background: var(--gray); color: var(--accent); }
+  .qa b { font-size: 13px; font-weight: 600; line-height: 1.3; text-align: center; word-break: keep-all; }
+  .qa small { font-size: 11.5px; color: var(--accent); font-weight: 700; margin-top: -4px; }
+  .pedit { display: block; margin: 12px auto 0; border: 0; background: none; color: var(--sub); font: inherit; font-size: 13.5px; text-decoration: underline; cursor: pointer; }
+  .exn { font-size: 11.5px; color: var(--mute); margin: 6px 2px 0; }
   /* 아이콘 */
   .ico { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; box-sizing: border-box; }
   .ico svg { width: 100%; height: 100%; }
@@ -630,7 +683,7 @@
     <div class="vhead" data-vw="main"><div class="vart" id="vArt"></div><div><span class="vbadge" id="vBadge"></span><h2 id="s2title"></h2></div></div>
     <div class="signal hidden" id="sig"><span id="sigSmall">상권 신호</span><b id="sigWord">-</b><span id="sigNote"></span><p class="vline" id="vLine"></p></div>
     <div class="tcard" id="vTiles" data-vw="main"></div>
-    <div class="thint" data-vw="main"><span>줄을 누르면 근거가 나와요</span><button type="button" class="say hidden" id="sayBtn" aria-pressed="false">결과 읽어 주기</button></div>
+    <div class="thint" data-vw="main"><span>줄을 누르면 이유가 나와요</span><button type="button" class="say hidden" id="sayBtn" aria-pressed="false">결과 읽어 주기</button></div>
     <div class="tlist" id="vAct" data-vw="main"></div>
     <p class="cnote" id="reNote" data-vw="main" style="margin:2px 0 10px;text-align:center"></p>
     <details class="deep" id="deep" data-vw="why"><summary><span>근거 자세히 보기<small id="deepNote">지표별 설명과 숫자</small></span></summary>
@@ -708,6 +761,7 @@
       <div id="qres"></div>
     </div>
     <div id="s4top" data-vw="res"></div>
+    <div id="s4todo" data-vw="res"></div>
     <div class="tlist" id="s4rows" data-vw="res"></div>
     <div class="tabs hidden" id="tabs">
       <button data-t="stay" class="on">버티기</button>
@@ -762,7 +816,7 @@
     </div>
     <p class="src" data-vw="res">신청: 희망리턴패키지(hope.sbiz.or.kr) · 소상공인24(sbiz24.kr) · 문의 1533-0100<br>출처: 소상공인시장진흥공단 상가(상권)정보(2026.9.30), 경기도 행정구역별 상권변화지표(2025년 3분기), 학교법인한국폴리텍 재취업과정(2025), 소상공인시장진흥공단 외부지원사업 공고 현황(2026.10.19), 희망리턴패키지 누리집(2026.11.17 확인). 신청 전 공고 원문을 확인하세요.</p>
     <div class="cta" data-vw="q"><button class="btn" id="sqNext">다음</button></div>
-    <div class="cta" data-vw="res"><button class="btn sub" data-home>처음으로</button><button class="btn sumgo">상담용 요약</button></div>
+    <div class="cta" data-vw="res"><button class="btn sub altgo">다른 길 보기</button><button class="btn sumgo">상담용 요약</button></div>
   </section>
 
   <!-- 다시 시작 -->
@@ -782,7 +836,7 @@
       <li>경영 상담부터 받아 보세요<small>소상공인 통합콜센터 1533-0100에서 업종 전환·이전 상담 창구를 안내받을 수 있어요.</small><a class="go tel" href="tel:1533-0100">전화 1533-0100</a></li>
     </ol>
     <p class="src">출처: 소상공인시장진흥공단 상가(상권)정보(2026.9.30), 경기도 행정구역별 상권변화지표(2025년 3분기), 경기도 일반음식점 인허가 기록(2019~2026). 신청 전 공고 원문을 확인하세요.</p>
-    <div class="cta"><button class="btn sub" data-home>처음으로</button><button class="btn sumgo">상담용 요약</button></div>
+    <div class="cta"><button class="btn sub altgo">다른 길 보기</button><button class="btn sumgo">상담용 요약</button></div>
   </section>
 
   <!-- 폐업 플랜 -->
@@ -812,6 +866,8 @@
     <p class="cnote" data-vw="sched res" id="icsNote" style="margin:0 0 6px;text-align:center">하루 전에 알림이 가요.</p>
     <details class="deep vopen" id="schedBox" data-vw="sched"><summary><span id="schedT">전체 일정 보기<small id="schedN"></small></span></summary><div class="tl" id="sched"></div></details>
     <details class="deep vopen" id="docBox" data-vw="docs"><summary><span>챙길 서류<small id="docN"></small></span></summary><div id="docs"></div></details>
+    <div data-vw="talk" id="talk"></div>
+    <div data-vw="cut" id="cut"></div>
     <details class="deep vopen" data-vw="jobs"><summary><span>다시 일할 곳<small>취업 교육 · 폴리텍 · 일자리센터</small></span></summary>
     <ol class="check" style="margin-top:0">
       <li>희망리턴패키지 특화취업지원<small>온라인 기초교육 → 심화교육(1:1 상담 포함)을 마치면 전직장려수당 60만 원, 취업해 60일 이상 다니면 40만 원을 더 받아요. 2023.1.1 이후 폐업자가 대상이에요.</small><span class="dday" data-end="2026-12-10" data-label="교육 신청"></span><br><a class="go" href="https://www.sbiz24.kr/#/pbanc" target="_blank" rel="noopener">소상공인24에서 교육 신청 ›</a><a class="go tel" href="https://www.sbiz.or.kr/nhrp/edc/edcCgjbAbout.do" target="_blank" rel="noopener">수당 자세히 ›</a></li>
@@ -821,7 +877,7 @@
     </details>
     <p class="src" data-vw="res">날짜는 입력한 폐업일로 계산한 기준이에요. 세금·보험 신고 기한은 국세청·근로복지공단 안내도 확인하세요.<br>출처: 희망리턴패키지 누리집(2026.11.17 확인), 노란우산공제·새출발기금·통합폐업신고 공개 안내, 학교법인한국폴리텍 재취업과정(2025).</p>
     <div class="cta" data-vw="q"><button class="btn" id="pqNext">다음</button></div>
-    <div class="cta" data-vw="res"><button class="btn sub" id="pCal">캘린더</button><button class="btn sumgo">상담용 요약</button></div>
+    <div class="cta" data-vw="res"><button class="btn sub hidden" id="pCal">캘린더</button><button class="btn sub altgo">다른 길 보기</button><button class="btn sumgo">상담용 요약</button></div>
   </section>
 
   <!-- 숫자로 따져 보기 -->
@@ -889,7 +945,7 @@
       <button type="button" data-a2="close"><i class="aic" data-ic="box"></i><span><b>손해 없이 정리하는 방법</b><small>철거비 지원은 철거 전에 신청해야 해요 · 같이 준비하세요</small></span><span class="arr">›</span></button>
     </div>
     <div class="cta" data-vw="q"><button class="btn sub hidden" id="lqSkip">결과 보기</button><button class="btn" id="lqNext">다음</button></div>
-    <div class="cta" data-vw="res"><button class="btn sub" id="lCal">캘린더</button><button class="btn sumgo">상담용 요약</button></div>
+    <div class="cta" data-vw="res"><button class="btn sub hidden" id="lCal">캘린더</button><button class="btn sub altgo">다른 길 보기</button><button class="btn sumgo">상담용 요약</button></div>
   </section>
 
   <div class="sheet hidden" id="sheet"><div class="dim" id="sheetDim"></div><div class="body"><div class="grab"></div><div id="sumBox"></div></div></div>
@@ -1477,7 +1533,7 @@
   // ---------- 화면 안의 보기 (토스식: 한 화면에 한 가지) ----------
   const VIEW = {}, VDONE = {};
   const VDEF = { s2: () => 'main', s4: () => VDONE.s4 ? 'res' : 'q', s5: () => VDONE.s5 ? 'res' : 'q', s6: () => VDONE.s6 ? 'res' : 'q', s7: () => VDONE.s7 ? 'res' : 'q' };
-  const VTITLE = { map: '반경 500m 지도', why: '근거 자세히 보기', money: '받을 수 있는 돈', debt: '대출 정리하는 법', life: '폐업 뒤 생활비', sched: '전체 일정', docs: '챙길 서류', jobs: '다시 일할 곳', tl: '넘기는 순서' };
+  const VTITLE = { map: '주변 가게 지도', why: '왜 이런 결과인지', money: '받을 수 있는 돈', debt: '대출 정리하는 법', life: '폐업 뒤 생활비', sched: '전체 일정', docs: '챙길 서류', jobs: '다시 일할 곳', tl: '넘기는 순서', talk: '건물주 · 직원에게 알리기', cut: '해지할 것' };
   function setView(id, v, k, noPush) {
     const sc = $(id); VIEW[id] = { v, k: k || 0 };
     sc.dataset.view = v;
@@ -2031,7 +2087,8 @@
     const alts = ['stay', 'move', 'close', 'sell', 'calc'].filter(k => k !== ord[0] && (k !== 'sell' || PATH !== 'restart'));
     const rr = (k, l, v) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b>${v}</b></div><i class="ch" aria-hidden="true">›</i></button>`;
     const reD = new Date(today); reD.setDate(reD.getDate() + 91);
-    $('vAct').innerHTML = rr('map', '반경 500m 지도', `같은 업종 ${mine}곳`) + rr('alt', '다른 길 보기', `${alts.length}가지`) + rr('why', '근거 자세히 보기', `지표 ${2 + (VN ? 1 : 0) + (VL ? 1 : 0) + (VF ? 1 : 0)}가지`) + rr('re', '3개월 뒤 다시 점검', `${reD.getMonth() + 1}월 ${reD.getDate()}일`);
+        const qa = (k, i, l, v) => `<button type="button" data-k="${k}" aria-label="${l} ${v}">${ic(i)}<b>${l}</b><small>${v}</small></button>`;
+    $('vAct').innerHTML = `<div class="qa">` + qa('map', 'map', '주변 지도', `${mine}곳`) + qa('why', 'shield', '왜 이런 결과', `숫자 ${2 + (VN ? 1 : 0) + (VL ? 1 : 0) + (VF ? 1 : 0)}가지`) + qa('alt', 'swap', '다른 길', `${alts.length}가지`) + qa('re', 'cal', '3개월 뒤 다시', `${reD.getMonth() + 1}.${reD.getDate()}`) + `</div>`;
     $('reNote').textContent = '';
     $('vAct').querySelectorAll('button').forEach(b => b.onclick = () => {
       // 3개월 뒤 같은 가게로 다시 보도록 휴대폰 캘린더에 일정 하나를 넣는다 (결과 링크에는 매출 숫자가 없음)
@@ -2070,6 +2127,26 @@
   // 아이폰에서 사파리가 아닌 앱(크롬·카카오톡·네이버 등) 안에서는 캘린더 화면이 뜨지 않는다
   const IOS_INAPP = CAL_OS === 'ios' && /CriOS|FxiOS|EdgiOS|KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|whale/i.test(navigator.userAgent);
   const calLabel = () => '내 캘린더에 넣기';
+  // 작성 예시 · 꼭 볼 곳: 실제 양식의 칸 이름에 맞춘 견본(가게 이름은 ○○로) — 사장님 정보는 넣지도 저장하지도 않는다
+  const EX = {
+    close: { t: '폐업신고서 작성 예시', s: '홈택스 · 세무서', rows: [['상호', '○○카페'], ['사업자등록번호', '123-45-67890', 'demo'], ['폐업 연월일', '2027년 1월 31일'], ['폐업 사유', '사업 부진', 'mark', '양도면 양도·양수, 계약 끝이면 계약기간 만료'], ['통합 폐업신고', '함께 신청 (영업신고도 같이 폐업)', 'mark']],
+      k: ['폐업신고를 해야 폐업사실증명원이 나와요 · 증명원은 홈택스에서 바로 발급', '영업 허가·신고 업종은 \'통합 폐업신고\'로 시·군청 신고까지 한 번에', '폐업한 달의 다음 달 25일까지 부가세 확정신고도 해야 해요'] },
+    lease: { t: '임대차계약서에서 꼭 볼 곳', s: '내 계약서와 같이 보세요', rows: [['계약 기간', '2023.2.1 ~ 2027.1.31'], ['원상복구', '"임차인은 원상으로 회복하여 반환한다"', 'mark', '어디까지 되돌릴지 범위가 적혀 있는지 봐요'], ['특약', '"계약 중도 해지 시 3개월 전 통보"', 'mark', '중간에 나가면 몇 달 전에 알려야 하는지'], ['보증금', '2,000만 원 · 반환일 계약 종료일', '', '예시 숫자예요']],
+      k: ['원상복구 범위: 들어올 때 상태(사진)와 비교해 어디까지 되돌릴지 건물주와 글로 정해요', '계약 끝나기 전에 나가면 남은 월세를 어떻게 하는지 특약을 확인해요', '보증금은 원상복구 확인 뒤 돌려받는 경우가 많아요 · 날짜를 미리 맞춰요', '"권리금 포기" 같은 특약이 있으면 효력이 없을 수도 있어요 · 법률구조공단 132에 물어보세요'] },
+    demol: { t: '철거 견적서 작성 예시', s: '철거 업체에 이렇게 받아요', rows: [['업체', '○○철거 · 사업자등록번호 있음', 'mark', '세금계산서를 끊을 수 있는 업체'], ['공사 장소', '경기도 수원시 ○○로 12, 1층'], ['전용면적', '57㎡', 'mark', '지원금은 면적으로 계산해요'], ['공사 내용', '내부 철거 · 간판 · 폐기물 처리'], ['공사 예정일', '지원 결정 뒤', 'mark']],
+      k: ['공사 전에 소상공인24에서 철거비 지원부터 신청해요 · 공사 뒤 신청은 못 받아요', '공사가 끝나면 세금계산서를 받고, 같은 위치에서 찍은 전·후 사진을 남겨요', '건물주와 정한 원상복구 범위와 견적서 공사 내용이 맞는지 확인해요'] },
+    yu: { t: '노란우산 공제금 청구 예시', s: '노란우산 누리집 · 전화 1666-9988', rows: [['청구 구분', '공제금 지급 청구', 'mark', '\'해약\'이 아니에요'], ['청구 사유', '폐업 (개인사업자)', 'mark'], ['폐업일', '2027년 1월 31일'], ['받을 계좌', '본인 명의 통장']],
+      k: ['\'해약\'으로 하면 받는 돈이 줄고 세금이 더 붙을 수 있어요 · 꼭 \'폐업\' 사유로', '폐업사실증명원을 같이 내요', '공제금은 압류가 금지돼 있어 대출이 있어도 지킬 수 있어요'] },
+    sell: { t: '권리금 계약서 작성 예시', s: '국토교통부 표준권리금계약서', rows: [['양도인', '○○카페 사장님'], ['양수인', '새 임차인 이름 · 연락처'], ['양도 대상', '시설 · 집기 목록 붙임', 'mark', '목록과 사진을 붙여 다툼을 막아요'], ['대금 지급', '계약금 10% · 잔금은 건물주와 임대차계약 뒤', 'mark'], ['특약', '"임대인과 양수인의 임대차계약이 체결되지 않으면 이 계약은 무효로 하고, 받은 돈은 돌려준다"', 'mark']],
+      k: ['특약 문장이 없으면 건물주가 거절했을 때 돈 문제로 다툴 수 있어요', '잔금은 새 임차인이 건물주와 계약한 뒤에 받아요', '권리금 받을 때 8.8%를 떼고 받고, 원천징수영수증을 챙겨요'] }
+  };
+  function exBox(k) { return EX[k] ? `<details class="ex"><summary>작성 예시 · 꼭 볼 곳</summary>${exIn(k)}</details>` : ''; }
+  function exIn(k) {
+    const e = EX[k];
+    return `<div class="exw"><div class="exf"><div class="h">${e.t}<em>${e.s}</em></div>` +
+      e.rows.map(([a, b, m, n]) => `<div class="r"><span>${a}</span><b class="${m === 'mark' ? 'mark' : ''}">${b}${n ? `<i>${n}</i>` : ''}</b></div>`).join('') +
+      `</div><div class="exk"><b>꼭 볼 곳</b><ol>${e.k.map(x => `<li>${x}</li>`).join('')}</ol></div><p class="exn">예시 견본이에요. 노란 칸이 실수하기 쉬운 곳이에요. 실제 양식은 기관 누리집에서 받아요.</p></div>`;
+  }
   function icsSave(evAll, calName, fileName, note, tag) {
     const t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     const ev = evAll.filter(e => e[0] && e[0] >= t0);
@@ -2161,7 +2238,9 @@
         영업 권리금은 <b>기타소득</b>이에요. 받은 돈의 60%를 경비로 인정해서 나머지 40%에만 세금이 붙어요. 새 임차인이 <b>8.8%를 떼고</b> 주고, 그 돈을 세무서에 내요. <b>원천징수영수증</b>을 꼭 받아 두세요.<br><br>
         다음 해 5월 종합소득세 때 다른 소득과 합쳐서 더 내거나 돌려받아요.<br><br>
         사업을 통째로 넘기는 <b>포괄양도</b>면 부가가치세가 붙지 않아요. 시설·집기 값을 따로 받으면 세금계산서를 끊어야 할 수 있어요. 금액이 크면 넘기기 전에 세무 상담을 받으세요.<br>
-        <a class="go tel" href="tel:126">국세청 126 ›</a></div></details>`;
+        <a class="go tel" href="tel:126">국세청 126 ›</a></div></details>
+      <details class="mrow"><summary>${ic('receipt')}<span style="flex:1">권리금 계약서 작성 예시<small class="muted" style="display:block;font-weight:500;font-size:13px">꼭 넣을 특약 · 국토교통부 표준계약서</small></span></summary><div class="bd">${exIn('sell')}</div></details>
+      <details class="mrow"><summary>${ic('chat')}<span style="flex:1">건물주에게 새 임차인 소개하기<small class="muted" style="display:block;font-weight:500;font-size:13px">문자 견본</small></span></summary><div class="bd"><div class="msg">안녕하세요, 사장님. ${($('shopq').value || '').trim() || '[가게 이름]'} 운영하는 <u>[이름]</u>입니다.\n계약이 끝나기 전에 가게를 이어받을 분을 소개드립니다.\n성함 <u>[ ]</u>, 연락처 <u>[ ]</u>, 하실 업종 <u>[ ]</u>입니다.\n이분과 임대차계약을 맺어 주실 수 있는지 <u>[날짜]</u>까지 답을 부탁드립니다.</div><p class="mtip">계약이 끝나기 6개월 전부터 보낼 수 있어요. 건물주가 거절하면 이유를 문자나 글로 받아 두세요. 권리금 손해배상을 청구할 때 근거가 돼요.</p></div></details>`;
   }
   document.querySelectorAll('#sellq .chips').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; SP[g.dataset.k] = b.dataset.v; renderSell(); }));
   $('sEnd').addEventListener('change', renderSell);
@@ -2200,17 +2279,18 @@
     $('s7todo').innerHTML = `<div class="ttodo"><span class="h">지금 할 일</span>` + L.map((li, i) => `<div class="i"><span>${i + 1}</span><b>${li.querySelector('b').textContent}</b><em>${(li.querySelector('.when') || { textContent: '' }).textContent.replace(/^.* · /, '')}</em></div>`).join('') + '</div>';
     const rr = (k, l, v, sm) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b>${v}</b>${sm ? `<small>${sm}</small>` : ''}</div><i class="ch" aria-hidden="true">›</i></button>`;
     const M = [...$('sMore').querySelectorAll('details')];
-    $('s7rows').innerHTML = rr('tl', '넘기는 순서 전체', `${$('sTl').querySelectorAll('li').length}단계`, '내 캘린더에 넣기') +
-      (tot ? rr('est', '권리금 계산 자세히', '', '시설 · 영업 권리금') : rr('num', '권리금 어림잡기', '', '숫자 3개 넣기')) +
-      rr('m0', '건물주가 막으면', '', '하면 안 되는 4가지 · 손해배상 3년') + rr('m1', '권리금 세금', '', '8.8% 떼고 받아요') +
-      rr('close', '못 넘기게 되면', '', '손해 없이 정리하는 방법') + rr('edit', '답 고치기', '', '질문 다시 보기');
+    $('s7rows').innerHTML = pkH('더 보고 싶은 것을 골라 보세요') + `<div class="pick">` + pkC('tl', 'cal', '넘기는 순서 전체', '캘린더에 넣기', `${$('sTl').querySelectorAll('li').length}단계`) +
+      (tot ? pkC('est', 'calc', '권리금 계산 자세히', '시설 · 영업 권리금') : pkC('num', 'calc', '권리금 어림잡기', '숫자 3개 넣기')) +
+      pkC('m2', 'idcard', '권리금 계약서 작성 예시', '꼭 넣을 특약', '', 'new') + pkC('m3', 'chat', '건물주에게 새 임차인 소개', '보낼 문자 견본', '', 'new') +
+      pkC('m0', 'scale', '건물주가 막으면', '하면 안 되는 4가지') + pkC('m1', 'receipt', '권리금 세금', '8.8% 떼고 받아요') +
+      pkC('close', 'box', '못 넘기게 되면', '손해 없이 정리하기') + `</div><button type="button" class="pedit" data-k="edit">답 고치기</button>`;
     $('lCal').disabled = $('sIcs').disabled;
     $('s7rows').querySelectorAll('button').forEach(b => b.onclick = () => {
       const k = b.dataset.k;
       if (k === 'tl') return setView('s7', 'tl');
       if (k === 'est') return openInfo(`<h2>권리금 어림잡기</h2>${$('sEst').innerHTML}`);
       if (k === 'num') return setView('s7', 'q', 3, 'replace');
-      if (k === 'm0' || k === 'm1') { const d = M[+k[1]]; return openInfo(`<h2>${d.querySelector('summary span').childNodes[0].nodeValue}</h2><div class="tli" style="font-size:15px;line-height:1.7">${d.querySelector('.bd').innerHTML}</div>`); }
+      if (/^m\d$/.test(k)) { const d = M[+k[1]]; return openInfo(`<h2>${d.querySelector('summary span').childNodes[0].nodeValue}</h2><div class="tli" style="font-size:15px;line-height:1.7">${d.querySelector('.bd').innerHTML}</div>`); }
       if (k === 'close') return goAct('close');
       if (k === 'edit') return setView('s7', 'q', 0, 'replace');
     });
@@ -2724,13 +2804,13 @@
     PLAN.ev = ev;
     // 챙길 서류 (상황에 맞는 것만)
     const DOCS = [
-      [1, '폐업사실증명원', '폐업신고 후 홈택스나 세무서에서 발급 · 거의 모든 지원 신청에 필요해요'],
+      [1, '폐업사실증명원', '폐업신고 후 홈택스나 세무서에서 발급 · 거의 모든 지원 신청에 필요해요', 'close'],
       [1, '부가가치세 신고서 (최근 1년)', '홈택스 → 전자신고결과조회 · 지원 대상 업종 확인과 매출 감소 증빙에 써요'],
       [1, '본인 명의 통장 사본', '지원금·공제금 받을 계좌'],
-      [P.ls === 'rent', '임대차계약서', '철거비 지원과 원상복구 범위 확인에 필요해요'],
-      [P.ls === 'rent' && !closed, '철거 견적서 · 세금계산서', '철거 공사 전에 지원부터 신청하고, 공사 후 세금계산서를 받아 두세요'],
+      [P.ls === 'rent', '임대차계약서', '철거비 지원과 원상복구 범위 확인에 필요해요', 'lease'],
+      [P.ls === 'rent' && !closed, '철거 견적서 · 세금계산서', '철거 공사 전에 지원부터 신청하고, 공사 후 세금계산서를 받아 두세요', 'demol'],
       [P.ls === 'rent' && !closed, '철거 전·후 사진', '같은 위치에서 찍어 두세요 · 철거비 지원 정산에 써요'],
-      [P.yu !== 'n', '노란우산 공제금 청구서 · 신분증', '\'폐업\' 사유로 청구해요 (해지 아님)'],
+      [P.yu !== 'n', '노란우산 공제금 청구서 · 신분증', '\'폐업\' 사유로 청구해요 (해지 아님)', 'yu'],
       [P.ei !== 'n', '매출 감소 자료 (카드 매출 내역 등)', '자영업자 실업급여는 불가피한 폐업 사유를 증빙해야 해요'],
       [P.dt === 'y' || (P.ln && P.ln !== 'no'), '대출 내역 (기관·잔액·금리·만기)', '은행 앱이나 대출 약정서에서 확인 · 상환 방법을 바꾸거나 채무조정 상담할 때 기관별로 정리해 가요'],
       [1, '사실증명 (총사업자등록내역)', '전직장려수당 신청 때 내요 · 홈택스 발급']
@@ -2739,12 +2819,28 @@
     if (!PLAN.done) { PLAN.done = {}; try { Object.assign(PLAN.done, JSON.parse(localStorage.getItem('dg_docs') || '{}')); } catch (e) {} }
     const done = PLAN.done;
     const saveDocs = () => { try { const o = {}; Object.keys(done).forEach(k => { if (done[k]) o[k] = 1; }); localStorage.setItem('dg_docs', JSON.stringify(o)); } catch (e) {} };
-    $('docs').innerHTML = `<ul class="docl">${DOCS.map(([, n, t]) => `<li><label><input type="checkbox" data-d="${n}"${done[n] ? ' checked' : ''}><span>${n}<small>${t}</small></span></label></li>`).join('')}</ul>`;
+    $('docs').innerHTML = `<ul class="docl">${DOCS.map(([, n, t, g]) => `<li><label><input type="checkbox" data-d="${n}"${done[n] ? ' checked' : ''}><span>${n}<small>${t}</small></span></label>${g ? exBox(g) : ''}</li>`).join('')}</ul>`;
     $('docs').insertAdjacentHTML('beforeend', `<p class="docsave">체크한 서류는 이 휴대폰에 기억돼서, 나갔다 와도 그대로 남아 있어요. <button type="button" id="docClear">체크 모두 지우기</button></p>`);
     $('docs').querySelectorAll('input').forEach(i => i.onchange = () => { done[i.dataset.d] = i.checked; saveDocs(); docCount(); });
     $('docClear').onclick = () => { Object.keys(done).forEach(k => delete done[k]); saveDocs(); $('docs').querySelectorAll('input').forEach(i => i.checked = false); docCount(); };
     const docCount = () => { const n = DOCS.filter(d => done[d[1]]).length; $('docN').textContent = `${DOCS.length}가지 중 ${n}가지 준비`; $('docClear').classList.toggle('hidden', !n); };
     docCount();
+    // 건물주 · 직원에게 알리기 (가게 이름 · 날짜만 채우고, 노란 칸은 사장님이 고쳐 써요)
+    const shopN = ($('shopq').value || '').trim() || '[가게 이름]', dTxt = `${D.getMonth() + 1}월 ${D.getDate()}일`, n30 = addD(D, -30);
+    const msgs = [];
+    if (P.ls === 'rent') msgs.push(['건물주에게 정리 알리기', `늦어도 ${n30.getMonth() + 1}월 ${n30.getDate()}일까지 · 문자로 보내면 날짜가 남아요`, `안녕하세요, 사장님. ${shopN} 운영하는 <u>[이름]</u>입니다.\n사정이 생겨 ${dTxt}에 가게를 정리하려고 합니다.\n원상복구를 어디까지 할지와 보증금 돌려받는 날을 미리 상의드리고 싶습니다. 편하신 날에 가게에서 같이 봐 주실 수 있을까요?`, '답장도 문자로 받아 두세요. 원상복구 범위를 말로만 정하면 나중에 다투기 쉬워요.']);
+    msgs.push(['직원이 있다면: 알리기', closed ? '' : `늦어도 ${n30.getMonth() + 1}월 ${n30.getDate()}일(30일 전)까지`, `<u>[이름]</u> 씨, 그동안 정말 고마웠어요.\n가게 사정이 어려워 ${dTxt}까지만 영업하게 됐어요.\n마지막 월급(퇴직금이 있으면 함께)은 ${dTxt}부터 14일 안에 정리해 드릴게요. 실업급여 받을 수 있게 서류도 제가 챙길게요.`, '말로 먼저 전하고, 같은 내용을 문자로 한 번 더 남겨 주세요.']);
+    $('talk').innerHTML = msgs.map(([h, w, m, tip], i) => `<div class="tk"><h4>${h}</h4>${w ? `<div class="who">${w}</div>` : ''}<div class="msg" id="msg${i}">${m}</div><div class="mcopy"><button type="button" data-m="${i}">문자 복사하기</button><span>노란 칸은 고쳐 쓰세요</span></div><p class="mtip">${tip}</p></div>`).join('') +
+      `<div class="tk"><h4>직원이 있다면: 정리 순서</h4><ol class="stepl"><li>30일 전에 알리기<small>미리 알리지 않으면 30일분 임금(해고예고수당)을 줘야 해요. 일한 지 3개월이 안 된 직원은 예외예요.</small></li><li>마지막 월급 · 퇴직금 주기<small>1년 넘게 일했다면 퇴직금이 있어요. 그만둔 날부터 14일 안에 줘요.</small></li><li>4대보험 상실신고 · 이직확인서<small>직원이 실업급여를 받을 수 있게 고용센터에 이직확인서를 내요. 고용보험 조건이 맞으면 받을 수 있어요.</small></li></ol><p class="mtip">헷갈리면 고용노동부 1350에 물어보세요.</p></div>`;
+    $('talk').querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+      const el = $('msg' + b.dataset.m), t = el.innerText;
+      const ok = () => { b.textContent = '복사했어요'; setTimeout(() => b.textContent = '문자 복사하기', 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, () => {}); else { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) {} }
+    });
+    // 해지할 것 (이 화면에서만 체크, 저장하지 않음) + 남은 재고 · 집기 부가세
+    const CUT = [['카드단말기 (VAN)', '해지 안 하면 월 관리비가 계속 나가요'], ['포스(POS) · 키오스크', '렌탈이면 남은 기간 위약금을 먼저 확인'], ['정수기 · 커피머신 · 제빙기 렌탈', '반납 날짜를 폐업일에 맞춰요'], ['인터넷 · 전화 · TV', '폐업사실증명원을 내면 위약금을 줄여 주는지 물어보세요'], ['보안업체 · CCTV', '약정 기간이 길어 위약금이 큰 편이에요'], ['배달앱 · 예약 · 음원 서비스', '앱에서 입점 해지 · 정기 결제 끄기'], ['소모품 정기 배송 · 광고', '카드 명세서에서 매달 빠지는 돈을 찾아보세요']];
+    $('cut').innerHTML = `<div class="tk"><h4>폐업 뒤에도 돈이 빠지는 것</h4><div class="who">하나씩 확인하고 체크해 보세요</div><ul class="docl">${CUT.map(([n, t]) => `<li><label><input type="checkbox"><span>${n}<small>${t}</small></span></label></li>`).join('')}</ul></div>` +
+      `<div class="cutw"><b class="t">남은 재고 · 집기에도 부가세가 붙을 수 있어요</b>폐업할 때 남아 있는 재고와 집기 중 살 때 부가세를 돌려받은(매입세액 공제) 것은, 사장님이 스스로에게 판 것으로 보고 부가세를 내요.<br>· 폐업 전에 팔거나 넘기면 줄일 수 있어요<br>· 집기는 산 지 2년이 지나면 거의 붙지 않아요<br>· 가게를 통째로 넘기는 포괄양도면 해당하지 않아요<br><a class="go tel" href="tel:126">국세청 126에 확인 ›</a></div>`;
     const upN = ev.filter(e => left(e[0]) >= 0).length;
     $('icsBtn').disabled = !upN; $('icsNote').textContent = upN ? `일정 ${upN}가지 · 하루 전에 알림` : '남은 일정이 없어요.';
     PLAN.text = {
@@ -2791,16 +2887,29 @@
     const at = VIEW.s5.k; setTimeout(() => { if ($('s5').classList.contains('wiz') && VIEW.s5.k === at) planNext(); }, 260);
   }));
   $('pCal').addEventListener('click', () => $('icsBtn').click());
+  // 모든 결과 화면 아래 버튼: '다른 길 보기'는 리포트의 다른 길 시트를 연다
+  document.querySelectorAll('.altgo').forEach(b => b.addEventListener('click', () => { const a = document.querySelector('#vAct [data-k=alt]'); if (a) a.click(); else { const h = document.querySelector('[data-home]'); if (h) h.click(); } }));
+  // 결과 화면 공통: '보고 싶은 것 고르기' 카드 (카드 한 장 = 화면 하나)
+  function pkC(k, i, l, sm, v, cls) {
+    const short = v && String(v).length <= 6;
+    return `<button type="button" data-k="${k}" class="${cls || ''}">${ic(i)}<b>${l}</b><small>${!short && v ? v + (sm ? ' · ' + sm : '') : sm || ''}</small>${short ? `<em>${v}</em>` : ''}</button>`;
+  }
+  const pkH = () => `<h3 class="pickh">더 보기</h3>`;
   function planRows() {
     const closed = PATH === 'closed';
     const rr = (k, l, v, sm) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b>${v}</b>${sm ? `<small>${sm}</small>` : ''}</div><i class="ch" aria-hidden="true">›</i></button>`;
-    $('s5rows').innerHTML = rr('money', '받을 수 있는 돈 자세히', '', '신청 방법까지') +
-      ($('debtBox').classList.contains('hidden') ? '' : rr('debt', '대출 정리하는 법', '', '폐업 신고 전에 보세요')) +
-      rr('life', '폐업 뒤 생활비', '', '건강보험·연금 줄이기') +
-      rr('sched', closed ? '남은 일정' : '전체 일정', ($('schedN').textContent.split('·')[0] || '').trim(), '내 캘린더에 넣기') +
-      rr('docs', '챙길 서류', $('docN').textContent.replace(/(\d+)가지 중 (\d+)가지 준비/, '$2 / $1 준비'), '체크하면 기억해 둬요') +
-      rr('jobs', '다시 일할 곳', '', '취업 교육 · 폴리텍 · 일자리센터') +
-      rr('edit', '답 고치기', '', '질문 다시 보기');
+    // 보고 싶은 것만 골라 보기: 카드 한 장 = 화면 하나
+    const pk = pkC;
+    $('s5rows').innerHTML = pkH('더 보고 싶은 것을 골라 보세요') + `<div class="pick">` +
+      pk('money', 'coin', '받을 수 있는 돈', '신청 방법까지') +
+      ($('debtBox').classList.contains('hidden') ? '' : pk('debt', 'wallet', '대출 정리', '폐업 신고 전에')) +
+      pk('life', 'umbrella', '폐업 뒤 생활비', '건강보험 · 연금') +
+      pk('sched', 'cal', closed ? '남은 일정' : '전체 일정', '캘린더에 넣기', ($('schedN').textContent.split('·')[0] || '').trim()) +
+      pk('docs', 'receipt', '챙길 서류', '작성 예시까지', $('docN').textContent.replace(/(\d+)가지 중 (\d+)가지 준비/, '$2/$1')) +
+      pk('talk', 'chat', '건물주 · 직원에게 알리기', '보낼 문자 견본', '', 'new') +
+      pk('cut', 'box', '해지할 것', '렌탈 · 남은 재고 세금', '', 'new') +
+      pk('jobs', 'brief', '다시 일할 곳', '교육 · 폴리텍') +
+      `</div><button type="button" class="pedit" data-k="edit">답 고치기</button>`;
     $('s5rows').querySelectorAll('button').forEach(b => b.onclick = () => b.dataset.k === 'edit' ? setView('s5', 'q', 0, 'replace') : setView('s5', b.dataset.k));
   }
 
@@ -2950,17 +3059,20 @@
     $('s4top').innerHTML = tot ? `<div class="tbig"><span class="tk">받을 수 있는 지원금</span><h2 style="color:${/대상 아님/.test(tot.textContent) ? 'var(--ink)' : 'var(--accent)'}">${tot.textContent}</h2><p>${free ? `무료 지원 ${free[1]}가지도 받을 수 있어요. ` : ''}2026년 공고 기준 예상치예요.</p></div>`
       : `<div class="tbig"><span class="tk">받을 수 있는 지원금</span><h2>두 가지에 답하면<br>계산돼요</h2></div>`;
     const rr = (k, l, v, sm, cl) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b class="${cl || ''}">${v}</b>${sm ? `<small>${sm}</small>` : ''}</div><i class="ch" aria-hidden="true">›</i></button>`;
-    $('s4rows').innerHTML = (tot ? rr('qres', '받을 수 있는 지원 자세히', '', '항목별 금액') : rr('edit', '두 가지 답하기', '', '매출 감소 · 개업 시기')) +
-      rr('sup', `${SIGUN} 지원사업`, sup.length ? `${sup.length}건` : '공고 없음', '소진공 공고 현황') +
-      rr('hope', '희망리턴 재기사업화', '', '다음 공고 대기') +
-      rr('tip', '업종 전환 힌트', '', '주변에 적은 업종') +
-      `<a class="r" href="tel:1533-0100" style="text-decoration:none"><span>경영 상담</span><div><b>1533-0100</b><small>소상공인 통합콜센터</small></div><i class="ch" aria-hidden="true">›</i></a>` +
-      (SUM.word ? rr('sig', '상권 신호', SUM.word, '왜 그런지 보기', SUM.level === 0 ? 'good' : SUM.level === 2 ? 'bad' : '') : '') +
-      rr('alt', '다른 길 보기', '4가지', '정리 · 숫자 · 업종 · 넘기기') +
-      (tot ? rr('edit', '답 고치기', '', '질문 다시 보기') : '');
+    $('s4todo').innerHTML = `<div class="ttodo"><span class="h">지금 할 일</span>` + [[tot ? '받을 지원 신청 준비하기' : '두 가지 답하고 지원금 확인', '지금'], [`${SIGUN} 지원사업 공고 보기`, sup.length ? `${sup.length}건` : '수시'], ['경영 상담 받기', '1533-0100']].map(([b, e], i) => `<div class="i"><span>${i + 1}</span><b>${b}</b><em>${e}</em></div>`).join('') + '</div>';
+    $('s4rows').innerHTML = pkH('더 보고 싶은 것을 골라 보세요') + `<div class="pick">` +
+      (tot ? pkC('qres', 'coin', '받을 수 있는 지원', '항목별 금액') : pkC('edit', 'calc', '두 가지 답하기', '매출 감소 · 개업 시기', '', 'new')) +
+      pkC('sup', 'building', `${SIGUN} 지원사업`, '소진공 공고', sup.length ? `${sup.length}건` : '공고 없음') +
+      pkC('hope', 'renew', '희망리턴 재기사업화', '다음 공고 대기') +
+      pkC('tip', 'store', '업종 전환 힌트', '주변에 적은 업종') +
+      (SUM.word ? pkC('sig', 'shield', '동네 장사 분위기', '왜 그런지 보기', SUM.word) : '') +
+      pkC('tel', 'chat', '경영 상담', '1533-0100 · 통합콜센터') +
+      pkC('alt', 'swap', '다른 길 보기', '정리 · 숫자 · 업종 · 넘기기', '4가지') +
+      `</div>` + (tot ? `<button type="button" class="pedit" data-k="edit">답 고치기</button>` : '');
     $('s4rows').querySelectorAll('button').forEach(b => b.onclick = () => {
       const k = b.dataset.k;
       if (k === 'edit') return setView('s4', 'q', 0, 'replace');
+      if (k === 'tel') return (location.href = 'tel:1533-0100');
       if (k === 'qres') return openInfo(`<h2>받을 수 있는 지원</h2>${$('qres').innerHTML}`);
       if (k === 'sup') return openInfo(liSheet($('supItem')));
       if (k === 'hope') return openInfo(liSheet(lis[1]));
