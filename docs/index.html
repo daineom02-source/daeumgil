@@ -260,6 +260,13 @@
   .qres li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(49,130,246,.15); }
   .qres li em { font-style: normal; font-weight: 700; color: var(--accent); flex: none; }
   .qres li.no { color: var(--mute); } .qres li.no em { color: var(--mute); font-weight: 500; }
+  .qres li.ok { display: block; }
+  .qres li.ok .top { display: flex; justify-content: space-between; gap: 10px; }
+  .qres .how { margin-top: 6px; padding: 9px 11px; background: #fff; border-radius: 10px; font-size: 13px; color: var(--sub); line-height: 1.55; }
+  .qres .how b { color: var(--ink); font-weight: 700; }
+  .qres .how a { display: inline-block; margin-top: 5px; font-weight: 700; color: var(--accent); text-decoration: none; }
+  .ttodo button.i { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .ttodo button.i::after { content: '›'; color: var(--mute); font-size: 18px; margin-left: 2px; }
   .qres small { display: block; margin-top: 10px; font-size: 12px; color: var(--sub); }
   .tl { border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 6px; margin: 0 0 14px; }
   .tl h3 { margin: 0 0 4px; } .tl > p { margin: 0 0 12px; font-size: 13px; color: var(--sub); }
@@ -3019,10 +3026,20 @@
       { n: '무료 법률·세무·노무 상담', a: 0, ok: ddayLeft('2026-11-30') >= 0, no: '2026년 접수 마감' },
       { n: '폴리텍 재취업 과정(교육비 무료)', a: 0, ok: true, no: '' }
     ];
+    // 어디서 · 언제 · 무엇을 준비하는지 (2026년 공고 기준)
+    const HOW = {
+      '점포 철거비': ['소상공인24 · 희망리턴패키지', '2027년 1월 공고 · 철거 공사 전에 신청', '임대차계약서 · 철거 견적서', 'https://www.sbiz24.kr/#/pbanc', '소상공인24에서 공고 보기'],
+      '재기사업화 사업화자금(2027년 공고)': ['소상공인24 · 희망리턴패키지 재기사업화', '2027년 공고 예정 (2026년은 11.12 마감)', '부가세 신고서 등 매출 감소 자료 · 사업자등록증', 'https://www.sbiz.or.kr/nhrp/pblanc/pblancList.do', '희망리턴 공고 목록 보기'],
+      '전직장려수당': ['소상공인24 · 희망리턴 특화취업 교육', '교육을 마치면 받아요 · 2027년 1월 공고', '폐업사실증명원 · 교육 수료', 'https://www.sbiz24.kr/#/pbanc', '소상공인24에서 교육 신청'],
+      '사업정리 컨설팅·법률·채무 조정': ['소상공인24 · 원스톱 폐업지원', '2027년 1월 공고', '사업자등록증 · 대출 내역', 'https://www.sbiz24.kr/#/pbanc', '소상공인24에서 공고 보기'],
+      '무료 법률·세무·노무 상담': ['소상공인 통합콜센터', '2026년 11.30까지 접수', '궁금한 계약서 · 서류', 'tel:1533-0100', '1533-0100 전화하기'],
+      '폴리텍 재취업 과정(교육비 무료)': ['가까운 한국폴리텍대학', '2027학년도 2026.11.1 ~ 2027.3월 중순 모집', '신분증 · 희망 과정 고르기', 'https://www.kopo.ac.kr', '폴리텍 모집 과정 보기']
+    };
+    const howHtml = i => { const h = HOW[i.n]; if (!h) return ''; return `<div class="how"><b>어디서</b> ${h[0]}<br><b>언제</b> ${h[1]}<br><b>준비</b> ${h[2]}<br><a href="${h[3]}"${h[3].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${h[4]} ›</a></div>`; };
     const yes = items.filter(i => i.ok), money = yes.reduce((t, i) => t + i.a, 0), free = yes.filter(i => !i.a).length;
     const fmt = v => v.toLocaleString() + '만 원';
     box.innerHTML = `<div class="qres"><div class="tot">받을 수 있는 지원금<b>${money ? '최대 ' + fmt(money) : '지원금 대상 아님'}</b>무료 지원 ${free}가지 함께</div>
-      <ul>${items.filter(i => Q.st !== 'run' || i.ok || i.a === 2000 || i.n.startsWith('재기사업화')).map(i => `<li class="${i.ok ? '' : 'no'}"><span>${i.n}</span><em>${i.ok ? (i.a ? fmt(i.a) : '무료') : i.no}</em></li>`).join('')}</ul>
+      <ul>${items.filter(i => Q.st !== 'run' || i.ok || i.a === 2000 || i.n.startsWith('재기사업화')).map(i => i.ok ? `<li class="ok"><div class="top"><span>${i.n}</span><em>${i.a ? fmt(i.a) : '무료'}</em></div>${howHtml(i)}</li>` : `<li class="no"><span>${i.n}</span><em>${i.no}</em></li>`).join('')}</ul>
       <small>${Q.st === 'run' ? '' : m2 > 0 ? `철거비는 입력한 ${m2}㎡ 기준이에요.` : '철거비는 한도 600만 원 기준이에요.'} 2026년 공고 기준 예상치이며, 실제 지원은 심사로 정해져요.</small></div>`;
     QRES = { text: `${money ? '최대 ' + fmt(money) : '지원금 대상 아님'} + 무료 지원 ${free}가지 (${yes.map(i => i.n + (i.a ? ' ' + fmt(i.a) : '')).join(', ')})` };
   }
@@ -3059,7 +3076,8 @@
     $('s4top').innerHTML = tot ? `<div class="tbig"><span class="tk">받을 수 있는 지원금</span><h2 style="color:${/대상 아님/.test(tot.textContent) ? 'var(--ink)' : 'var(--accent)'}">${tot.textContent}</h2><p>${free ? `무료 지원 ${free[1]}가지도 받을 수 있어요. ` : ''}2026년 공고 기준 예상치예요.</p></div>`
       : `<div class="tbig"><span class="tk">받을 수 있는 지원금</span><h2>두 가지에 답하면<br>계산돼요</h2></div>`;
     const rr = (k, l, v, sm, cl) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b class="${cl || ''}">${v}</b>${sm ? `<small>${sm}</small>` : ''}</div><i class="ch" aria-hidden="true">›</i></button>`;
-    $('s4todo').innerHTML = `<div class="ttodo"><span class="h">지금 할 일</span>` + [[tot ? '받을 지원 신청 준비하기' : '두 가지 답하고 지원금 확인', '지금'], [`${SIGUN} 지원사업 공고 보기`, sup.length ? `${sup.length}건` : '수시'], ['경영 상담 받기', '1533-0100']].map(([b, e], i) => `<div class="i"><span>${i + 1}</span><b>${b}</b><em>${e}</em></div>`).join('') + '</div>';
+    $('s4todo').innerHTML = `<div class="ttodo"><span class="h">지금 할 일</span>` + [[tot ? '받을 지원 신청 준비하기' : '두 가지 답하고 지원금 확인', '지금'], [`${SIGUN} 지원사업 공고 보기`, sup.length ? `${sup.length}건` : '수시'], ['경영 상담 받기', '1533-0100']].map(([b, e], i) => `<button type="button" class="i" data-t="${i}"><span>${i + 1}</span><b>${b}</b><em>${e}</em></button>`).join('') + '</div>';
+    $('s4todo').querySelectorAll('button.i').forEach(b => b.onclick = () => { const k = b.dataset.t; const r = $('s4rows').querySelector(`[data-k="${k === '0' ? (tot ? 'qres' : 'edit') : k === '1' ? 'sup' : 'tel'}"]`); if (r) r.click(); });
     $('s4rows').innerHTML = pkH('더 보고 싶은 것을 골라 보세요') + `<div class="pick">` +
       (tot ? pkC('qres', 'coin', '받을 수 있는 지원', '항목별 금액') : pkC('edit', 'calc', '두 가지 답하기', '매출 감소 · 개업 시기', '', 'new')) +
       pkC('sup', 'building', `${SIGUN} 지원사업`, '소진공 공고', sup.length ? `${sup.length}건` : '공고 없음') +
