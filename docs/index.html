@@ -315,11 +315,22 @@
   .sit .ic svg { width: 24px; height: 24px; }
   .sit b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.4px; }
   .sit small { display: block; color: var(--sub); font-size: 13px; margin-top: 2px; }
+  .sit b, .sit small { word-break: keep-all; }
   .sit .arr { margin-left: auto; color: var(--mute); font-size: 22px; }
   /* 시작 화면 상황 고르기: 2×2 타일 */
   .sit { grid-template-columns: 1fr 1fr; }
   .sit button { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; min-height: 150px; }
   .sit .arr { display: none; }
+  /* 타일: 아이콘 옆 짧은 굵은 글귀 + 아래 작은 설명 + 오른쪽 아래 화살표 */
+  .sit button { display: grid; grid-template-columns: 34px 1fr; grid-template-areas: "ic t" "s s"; align-items: center; column-gap: 8px; row-gap: 6px; padding: 14px 14px 16px; min-height: 0; border: none; position: relative; }
+  .sit button > span:not(.ic):not(.arr) { display: contents; }
+  .sit .ic { grid-area: ic; width: 34px; height: 34px; border-radius: 11px; background: #fff !important; }
+  .sit .ic svg { width: 20px; height: 20px; }
+  .sit b { grid-area: t; font-size: 18px; letter-spacing: -0.6px; }
+  .sit small { grid-area: s; font-size: 13.5px; margin: 0; padding-right: 14px; }
+  .sit .arr { display: block; position: absolute; right: 12px; bottom: 10px; font-size: 22px; }
+  .sit button[data-p="think"] { background: #eaf3ff; } .sit button[data-p="close"] { background: #fff4e0; } .sit button[data-p="restart"] { background: #f1efff; } .sit button[data-p="closed"] { background: #e6f8f1; }
+  .sit button:active { filter: brightness(.96); }
   .sit b { line-height: 1.35; word-break: keep-all; }
   .sit small { word-break: keep-all; line-height: 1.45; margin-top: 6px; }
   @media (max-width: 350px) { .sit button { padding: 14px 12px; min-height: 140px; } .sit b { font-size: 15px; } .sit small { font-size: 12px; } }
@@ -467,7 +478,11 @@
   .tcard .r small, .tlist .r small { font-size: 13px; color: var(--sub); white-space: nowrap; }
   .tcard .r i.ch, .tlist .r i.ch { font-style: normal; color: #b0b8c1; font-size: 20px; margin-left: 4px; }
   .tlist { margin: 4px 0 8px; }
-  .thint { font-size: 13px; color: var(--mute); margin: 2px 2px 14px; }
+  .thint { font-size: 13px; color: var(--mute); margin: 2px 2px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .say { display: inline-flex; align-items: center; gap: 5px; flex: none; border: 1px solid var(--line); background: #fff; color: var(--accent); font: inherit; font-size: 13px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+  .say .ico { width: 16px; height: 16px; } .say .ico svg { width: 16px; height: 16px; }
+  .say[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tlist .r .ico { width: 18px; height: 18px; } .tlist .r b .ico svg { width: 16px; height: 16px; vertical-align: -2px; margin-right: 3px; }
   .tbig { margin: 8px 0 18px; } .tbig .tk { font-size: 15px; color: var(--sub); }
   .tbig h2 { margin: 4px 0 0; font-size: 28px; line-height: 1.35; font-weight: 800; word-break: keep-all; }
   .tbig p { margin: 8px 0 0; font-size: 15px; color: #4e5968; line-height: 1.55; word-break: keep-all; }
@@ -565,10 +580,10 @@
     <h1 class="hero">사장님,<br><span style="color:var(--accent)">다음 길을 같이 찾아요</span></h1>
     <p class="lead">상황에 맞는 것만 보여요.</p>
     <div class="sit" id="sit">
-      <button data-p="think" disabled><span class="ic" style="background:#e8f3ff"><svg viewBox="0 0 24 24" fill="none" stroke="#3182f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17.2h.01"/></svg></span><span><b>장사를 계속할지 고민 중이에요</b><small>우리 가게 상권부터 같이 봐요</small></span><span class="arr">›</span></button>
-      <button data-p="close" disabled><span class="ic" style="background:#fff4e0"><svg viewBox="0 0 24 24" fill="none" stroke="#e08a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M15 8h3a1 1 0 0 1 1 1v11M11.5 12.5h.01"/></svg></span><span><b>폐업하기로 마음먹었어요</b><small>손해 없이 정리하는 순서와 받을 돈</small></span><span class="arr">›</span></button>
-      <button data-p="restart" disabled><span class="ic" style="background:#efedff"><svg viewBox="0 0 24 24" fill="none" stroke="#6b5bd2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3"/></svg></span><span><b>업종을 바꾸거나 가게를 옮길래요</b><small>주변에 적은 업종과 옮길 동네 추천</small></span><span class="arr">›</span></button>
-      <button data-p="closed" disabled><span class="ic" style="background:#e6f8f1"><svg viewBox="0 0 24 24" fill="none" stroke="#0ca678" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/></svg></span><span><b>이미 폐업했어요</b><small>놓친 지원과 다시 일할 곳</small></span><span class="arr">›</span></button>
+      <button data-p="think" disabled><span class="ic" style="background:#e8f3ff"><svg viewBox="0 0 24 24" fill="none" stroke="#3182f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17.2h.01"/></svg></span><span><b>계속 고민</b><small>장사를 계속할지<br>고민 중이에요</small></span><span class="arr">›</span></button>
+      <button data-p="close" disabled><span class="ic" style="background:#fff4e0"><svg viewBox="0 0 24 24" fill="none" stroke="#e08a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M15 8h3a1 1 0 0 1 1 1v11M11.5 12.5h.01"/></svg></span><span><b>폐업 결심</b><small>폐업하기로<br>마음먹었어요</small></span><span class="arr">›</span></button>
+      <button data-p="restart" disabled><span class="ic" style="background:#efedff"><svg viewBox="0 0 24 24" fill="none" stroke="#6b5bd2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3"/></svg></span><span><b>업종 변경</b><small>업종을 바꾸거나<br>가게를 옮길래요</small></span><span class="arr">›</span></button>
+      <button data-p="closed" disabled><span class="ic" style="background:#e6f8f1"><svg viewBox="0 0 24 24" fill="none" stroke="#0ca678" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/></svg></span><span><b>폐업 완료</b><small>놓친 지원과<br>다시 일할 곳</small></span><span class="arr">›</span></button>
     </div>
     <p class="muted" id="loadMsg" style="text-align:center;margin:-6px 0 14px">불러오는 중…</p>
     <div class="soon" id="soonBox"><b>지금 신청할 수 있어요</b>
@@ -576,7 +591,7 @@
       <div><span>폐업 후 취업 교육 신청 (수당 최대 100만 원)</span><span class="dday" data-end="2026-12-10"></span></div>
       <div><span>빚 부담 줄이는 새출발기금 신청</span><span class="dday" data-end="2026-12-31"></span></div>
     </div>
-    <div class="stats3"><div><b>31개</b><span>경기도 시·군</span></div><div><b>66.6만</b><span>점포 데이터</span></div><div><b>8종</b><span>공공데이터</span></div></div>
+    <div class="stats3"><div><b>31개</b><span>경기도 시·군</span></div><div><b>66.6만</b><span>점포 데이터</span></div><div><b>7종</b><span>공공데이터</span></div></div>
     <p class="muted">로그인 없이 써요. 입력한 내용은 저장하지 않아요.<br>상가(상권)정보 2026.9.30 · 경기도 일반음식점 인허가 기록 기준</p>
   </section>
 
@@ -615,8 +630,9 @@
     <div class="vhead" data-vw="main"><div class="vart" id="vArt"></div><div><span class="vbadge" id="vBadge"></span><h2 id="s2title"></h2></div></div>
     <div class="signal hidden" id="sig"><span id="sigSmall">상권 신호</span><b id="sigWord">-</b><span id="sigNote"></span><p class="vline" id="vLine"></p></div>
     <div class="tcard" id="vTiles" data-vw="main"></div>
-    <p class="thint" data-vw="main">줄을 누르면 근거가 나와요</p>
+    <div class="thint" data-vw="main"><span>줄을 누르면 근거가 나와요</span><button type="button" class="say hidden" id="sayBtn" aria-pressed="false">결과 읽어 주기</button></div>
     <div class="tlist" id="vAct" data-vw="main"></div>
+    <p class="cnote" id="reNote" data-vw="main" style="margin:2px 0 10px;text-align:center"></p>
     <details class="deep" id="deep" data-vw="why"><summary><span>근거 자세히 보기<small id="deepNote">지표별 설명과 숫자</small></span></summary>
     <ul class="why" id="vWhy"></ul>
     <div class="ind">
@@ -1421,7 +1437,8 @@
     chat: '<path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/>',
     scale: '<path d="M12 4v16M6 20h12M5 7h14"/><path d="M5 7l-2.5 5.5h5z"/><path d="M19 7l-2.5 5.5h5z"/>',
     star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/>',
-    cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    vol: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'
   };
   const ic = (n, cls = 'ico') => `<i class="${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ''}</svg></i>`;
   const fillIcons = (root = document) => root.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic, el.className || 'ico'); });
@@ -1434,6 +1451,7 @@
   let cur = 's0';
   // 폰의 뒤로가기(제스처·버튼)도 앱 안에서 이전 화면으로 가게 기록을 남긴다
   function show(id, fromPop) {
+    try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
     if (!fromPop && id !== cur) { try { history.pushState({ scr: id, p: PATH }, ''); } catch (e) {} }
     SCR.forEach(s => $(s).classList.toggle('hidden', s !== id));
     cur = id; const k = ORDER.indexOf(id);
@@ -1493,6 +1511,24 @@
   const setBig = on => { document.body.classList.toggle('bigtxt', on); $('bigBtn').setAttribute('aria-pressed', on ? 'true' : 'false'); $('bigBtn').setAttribute('aria-label', on ? '글씨 원래대로' : '글씨 크게 보기'); };
   try { setBig(localStorage.getItem('dg_big') === '1'); } catch (e) {}
   $('bigBtn').addEventListener('click', () => { const on = !document.body.classList.contains('bigtxt'); setBig(on); try { localStorage.setItem('dg_big', on ? '1' : '0'); } catch (e) {} });
+  // 결과 읽어 주기: 휴대폰에 내장된 음성으로 리포트 결론만 읽는다 (음성을 지원하지 않는 브라우저에서는 버튼을 숨김)
+  const SAY = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  const sayOff = () => { $('sayBtn').setAttribute('aria-pressed', 'false'); $('sayBtn').innerHTML = `${ic('vol')} 결과 읽어 주기`; };
+  if (SAY) {
+    $('sayBtn').classList.remove('hidden'); sayOff();
+    $('sayBtn').addEventListener('click', () => {
+      const ss = window.speechSynthesis;
+      if (ss.speaking || ss.pending) { ss.cancel(); return sayOff(); }
+      const tx = el => ($(el) ? $(el).textContent : '').replace(/\s+/g, ' ').trim();
+      const w = tx('vBadge'), jo = /[가-힣]/.test(w.slice(-1)) && (w.slice(-1).charCodeAt(0) - 0xAC00) % 28 ? '이에요' : '예요';
+      const msg = `${tx('s2title').replace(/,(?=\S)/g, ', ')}. 상권 신호는 ${w}${jo}. ${tx('vLine')} 다음으로 ${tx('s2next')}를 추천해요.`;
+      const u = new SpeechSynthesisUtterance(msg); u.lang = 'ko-KR'; u.rate = 0.95;
+      const v = ss.getVoices().find(x => /^ko/i.test(x.lang)); if (v) u.voice = v;
+      u.onend = u.onerror = sayOff;
+      ss.cancel(); ss.speak(u);
+      $('sayBtn').setAttribute('aria-pressed', 'true'); $('sayBtn').innerHTML = `${ic('vol')} 멈추기`;
+    });
+  }
   $('backBtn').addEventListener('click', () => {
     if (VIEW[cur] && VIEW[cur].v === 'q' && VIEW[cur].k > 0) return setView(cur, 'q', VIEW[cur].k - 1, 'replace');
     if (history.state && history.state.scr && history.length > 1) history.back();
@@ -1534,7 +1570,7 @@
   }
   document.querySelectorAll('#sit button').forEach(b => { b.disabled = false; b.addEventListener('click', () => { VIA = false; START = b.dataset.p; setPath(b.dataset.p); show('s1'); }); });
   // 맨 처음 고른 상황을 위에 색깔 표시로 계속 보여 준다 (시작 화면 타일과 같은 색)
-  const PCHIP = { think: ['폐업 고민 중', '#e8f3ff', '#1b64da'], close: ['가게 정리', '#fff4e0', '#b25e00'], restart: ['다시 시작', '#efedff', '#5b45c9'], closed: ['이미 폐업', '#e6f8f1', '#0a7d4a'] };
+  const PCHIP = { think: ['계속 고민', '#e8f3ff', '#1b64da'], close: ['폐업 결심', '#fff4e0', '#b25e00'], restart: ['업종 변경', '#efedff', '#5b45c9'], closed: ['폐업 완료', '#e6f8f1', '#0a7d4a'] };
   function pchip(id) {
     const k = START || PATH, c = PCHIP[k], el = $('pchip');
     el.classList.toggle('hidden', id === 's0' || !c); if (!c) return;
@@ -1994,8 +2030,12 @@
     const AS = { stay: '버티는 방법 (지원사업)', move: '업종이나 자리 바꾸기', close: '손해 없이 정리하는 방법', calc: '숫자로 따져 보기', sell: '권리금 받고 넘기기' };
     const alts = ['stay', 'move', 'close', 'sell', 'calc'].filter(k => k !== ord[0] && (k !== 'sell' || PATH !== 'restart'));
     const rr = (k, l, v) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b>${v}</b></div><i class="ch" aria-hidden="true">›</i></button>`;
-    $('vAct').innerHTML = rr('map', '반경 500m 지도', `같은 업종 ${mine}곳`) + rr('alt', '다른 길 보기', `${alts.length}가지`) + rr('why', '근거 자세히 보기', `지표 ${2 + (VN ? 1 : 0) + (VL ? 1 : 0) + (VF ? 1 : 0)}가지`);
+    const reD = new Date(today); reD.setDate(reD.getDate() + 91);
+    $('vAct').innerHTML = rr('map', '반경 500m 지도', `같은 업종 ${mine}곳`) + rr('alt', '다른 길 보기', `${alts.length}가지`) + rr('why', '근거 자세히 보기', `지표 ${2 + (VN ? 1 : 0) + (VL ? 1 : 0) + (VF ? 1 : 0)}가지`) + rr('re', '3개월 뒤 다시 점검', `${reD.getMonth() + 1}월 ${reD.getDate()}일`);
+    $('reNote').textContent = '';
     $('vAct').querySelectorAll('button').forEach(b => b.onclick = () => {
+      // 3개월 뒤 같은 가게로 다시 보도록 휴대폰 캘린더에 일정 하나를 넣는다 (결과 링크에는 매출 숫자가 없음)
+      if (b.dataset.k === 're') return icsSave([[reD, '상권 다시 점검하기', `${today.getMonth() + 1}월 ${today.getDate()}일 결과는 ${['양호였어요', '주의였어요', '위험이었어요'][level]}. 같은 가게로 다시 보면 그사이 상권이 어떻게 바뀌었는지 알 수 있어요. 매출이 평소보다 많이 줄었다면 숫자로 따져 보기도 다시 해 보세요. 결과 다시 보기: ${shareUrl()}`]], '다음길 다시 점검', '다음길_다시점검', $('reNote'), '다음길 상권 리포트');
       if (b.dataset.k !== 'alt') return setView('s2', b.dataset.k);
       openInfo(`<h2>다른 길</h2><p class="tk" style="margin:0 0 6px">${A[ord[0]][0]} 말고도 이런 길이 있어요</p><div class="vgo" style="margin:0">` + alts.map(k => `<button type="button" class="alt" data-a="${k}">${ic(A[k][2])}<span>${AS[k]}</span><em>›</em></button>`).join('') + '</div>');
       $('sumBox').querySelectorAll('[data-a]').forEach(x => x.onclick = () => { $('sheet').classList.add('hidden'); goAct(x.dataset.a); });
