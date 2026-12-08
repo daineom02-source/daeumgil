@@ -317,6 +317,39 @@
   .sit { display: grid; gap: 10px; margin: 18px 0 16px; }
   .sit button { display: flex; gap: 14px; align-items: center; text-align: left; width: 100%; border: 1.5px solid var(--line); background: #fff; border-radius: 18px; padding: 15px 16px; font: inherit; color: var(--ink); cursor: pointer; }
   .sit button:disabled { opacity: .45; }
+  .hidgo { display: flex; align-items: center; gap: 14px; width: 100%; border: 0; border-radius: 20px; padding: 18px; margin: 4px 0 6px; background: linear-gradient(135deg, #3182f6, #1b64da); color: #fff; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 8px 20px rgba(49,130,246,.28); }
+  .hidgo .hic { flex: none; width: 46px; height: 46px; border-radius: 15px; background: rgba(255,255,255,.18); display: grid; place-items: center; }
+  .hidgo .hic svg { width: 26px; height: 26px; }
+  .hidgo .ht { flex: 1; } .hidgo b { display: block; font-size: 18px; font-weight: 800; } .hidgo small { display: block; font-size: 13px; opacity: .92; margin-top: 3px; }
+  .hidgo .harr { font-size: 24px; opacity: .9; }
+  .hidhd { display: flex; gap: 12px; align-items: center; margin: 6px 0 10px; }
+  .hidhd .hic { flex: none; width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #3182f6, #1b64da); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(49,130,246,.3); }
+  .hidhd .hic svg { width: 24px; height: 24px; } .hidhd b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.5px; } .hidhd small { display: block; font-size: 13.5px; color: var(--sub); margin-top: 2px; word-break: keep-all; }
+  .hidtag { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 4px; padding: 0 20px 2px; } .hidtag::-webkit-scrollbar { display: none; }
+  .hidtag button { flex: none; border: 0; font: inherit; cursor: pointer; background: var(--accent-soft); color: #1b64da; border-radius: 999px; padding: 7px 11px; font-size: 13px; font-weight: 600; } .hidtag button:active { filter: brightness(.95); }
+  .hinfo { margin: 12px 0 0; padding: 0; list-style: none; } .hinfo li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; } .hinfo li span { flex: none; width: 62px; color: var(--sub); } .hinfo li b { font-weight: 700; }
+  .hwarn { background: #fff4e6; color: #d9480f; border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin: 12px 0 4px; }
+  .sit.pulse button { animation: pls 1s ease 2; } @keyframes pls { 50% { box-shadow: 0 0 0 4px rgba(49,130,246,.35); } } .hidtag b { font-weight: 800; } .hidtag b.r { color: #f03e3e; }
+  .sitcap { margin: 14px 2px 8px; font-size: 14px; color: var(--sub); font-weight: 600; }
+  #s8 .hq .chips { display: flex; flex-direction: column; gap: 10px; }
+  #s8 .hq .chips button { width: 100%; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--line); font-size: 18px; font-weight: 700; text-align: left; }
+  #s8 .hq .chips button small { display: block; font-size: 13px; font-weight: 500; color: var(--sub); margin-top: 3px; }
+  .hbar { height: 6px; background: var(--gray); border-radius: 3px; margin: 6px 0 0; overflow: hidden; } .hbar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s; }
+  .hhero { background: linear-gradient(160deg, #eaf3ff, #f6faff); border-radius: 22px; padding: 20px 18px 16px; margin: 14px 0 14px; }
+  .hhero .lb { font-size: 14px; color: var(--sub); font-weight: 600; }
+  .hhero .big { font-size: 30px; font-weight: 800; color: var(--accent); letter-spacing: -0.6px; margin: 2px 0 12px; }
+  .hhero .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hhero .two div { background: #fff; border-radius: 14px; padding: 12px; } .hhero .two span { display: block; font-size: 13px; color: var(--sub); }
+  .hhero .two b { display: block; white-space: nowrap; font-size: 18px; font-weight: 800; margin-top: 2px; } .hhero .two small { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .hhero .two .k b { color: #1b64da; } .hhero .two .c b { color: #e8590c; }
+  .hgrp { margin: 18px 0 6px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; } .hgrp i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .hrow { display: flex; align-items: center; gap: 10px; padding: 13px 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 8px; }
+  .hrow .t { flex: 1; } .hrow .t b { display: block; font-size: 16px; } .hrow .t small { display: block; font-size: 13px; color: var(--sub); margin-top: 2px; word-break: keep-all; }
+  .hrow .a { text-align: right; font-weight: 800; font-size: 15px; white-space: nowrap; } .hrow .a .dday { display: inline-block; margin-top: 4px; }
+  .hgo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 6px; }
+  .hgo button { border: 0; border-radius: 16px; padding: 15px 12px; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; text-align: left; }
+  .hgo button small { display: block; font-weight: 500; font-size: 12px; margin-top: 3px; opacity: .85; }
+  .hgo .k { background: #e8f3ff; color: #1b64da; } .hgo .c { background: #fff4e6; color: #d9480f; }
   .sit button:active { background: var(--accent-soft); border-color: var(--accent); }
   .sit .ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
   .sit .ic svg { width: 24px; height: 24px; }
@@ -638,7 +671,9 @@
       <circle cx="292" cy="30" r="13" fill="#ffd43b" opacity=".85"/>
     </svg>
     <h1 class="hero">사장님,<br><span style="color:var(--accent)">다음 길을 같이 찾아요</span></h1>
-    <p class="lead">상황에 맞는 것만 보여요.</p>
+    <p class="lead">폐업에도 골든타임이 있어요.<br>놓치면 못 받는 날짜부터 알려 드려요.</p>
+    <div class="hidhd"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/><path d="M11 7.5v7M13 9h-2.5a1.3 1.3 0 0 0 0 2.6h1a1.3 1.3 0 0 1 0 2.6H9"/></svg></span><span><b>1분 만에 숨은 돈 찾기</b><small>상황을 고르면 받을 돈과 마감일부터 알려 드려요</small></span></div>
+    <div class="hidtag" id="hidTag"><button type="button" data-h="demol">철거비 <b>최대 600만</b></button><button type="button" data-h="biz">재기사업화 <b>최대 2,000만</b></button><button type="button" data-h="job">전직장려수당 <b>100만</b></button><button type="button" data-h="yu">노란우산 공제금</button><button type="button" data-h="nsf">새출발기금 <b class="r" id="hidDd"></b></button></div>
     <div class="sit" id="sit">
       <button data-p="think" disabled><span class="ic" style="background:#e8f3ff"><svg viewBox="0 0 24 24" fill="none" stroke="#3182f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17.2h.01"/></svg></span><span><b>계속 고민</b><small>장사를 계속할지<br>고민 중이에요</small></span><span class="arr">›</span></button>
       <button data-p="close" disabled><span class="ic" style="background:#fff4e0"><svg viewBox="0 0 24 24" fill="none" stroke="#e08a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M15 8h3a1 1 0 0 1 1 1v11M11.5 12.5h.01"/></svg></span><span><b>폐업 결심</b><small>폐업하기로<br>마음먹었어요</small></span><span class="arr">›</span></button>
@@ -920,6 +955,14 @@
     <div class="cta" data-vw="res"><button class="btn sub" id="cEdit">숫자 고치기</button><button class="btn" id="cMain">다음</button></div>
   </section>
   <!-- 가게 넘기기 (권리금) -->
+  <section id="s8" class="scr hidden">
+    <div id="hq" class="hq">
+      <div class="hbar"><i id="hBar"></i></div>
+      <div class="wq"><span class="n" id="hN"></span><h2 id="hT"></h2><p id="hP"></p></div>
+      <div class="chips" id="hC"></div>
+    </div>
+    <div id="hres" class="hidden"></div>
+  </section>
   <section id="s7" class="scr hidden">
     <div class="steps hidden" data-steps></div>
     <div class="vhead vh"><div class="vart" style="background:#e8f3ff"><svg viewBox="0 0 64 64" role="img" aria-label="가게 아이콘"><path d="M10 26h44v30H10z" fill="#fff" stroke="#3182f6" stroke-width="3" stroke-linejoin="round"/><path d="M6 26l6-16h40l6 16z" fill="#3182f6"/><path d="M14 26a4 4 0 0 0 8 0M22 26a4 4 0 0 0 8 0M30 26a4 4 0 0 0 8 0M38 26a4 4 0 0 0 8 0M46 26a4 4 0 0 0 8 0" fill="#e8f3ff"/><circle cx="26" cy="43" r="5" fill="none" stroke="#ffb020" stroke-width="3.2"/><path d="M31 43h13M40 43v5M44 43v4" stroke="#ffb020" stroke-width="3.2" stroke-linecap="round"/></svg></div><h2 style="--hlc:var(--accent)">권리금 받고<br><span class="hl">가게 넘기기</span></h2></div>
@@ -1506,11 +1549,11 @@
   const ic = (n, cls = 'ico') => `<i class="${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ''}</svg></i>`;
   const fillIcons = (root = document) => root.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic, el.className || 'ico'); });
   fillIcons();
-  const SCR = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7'];
+  const SCR = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
   const PATHS = { think: ['s0', 's1', 's2', 's4'], close: ['s0', 's1', 's5'], restart: ['s0', 's1', 's2', 's3'], closed: ['s0', 's1', 's5'] };
   let ORDER = PATHS.think;
   let VIA = false; // 리포트에서 이어 온 흐름인지 (진행 표시용)
-  const TITLE = { s0: '', s1: '가게 정보', s2: '내 상권 리포트', s3: '다시 시작하기', s4: '버티는 방법', s5: '폐업 정리 플랜', s6: '숫자로 따져 보기', s7: '가게 넘기기' };
+  const TITLE = { s0: '', s1: '가게 정보', s2: '내 상권 리포트', s3: '다시 시작하기', s4: '버티는 방법', s5: '폐업 정리 플랜', s6: '숫자로 따져 보기', s7: '가게 넘기기', s8: '숨은 돈 찾기' };
   let cur = 's0';
   // 폰의 뒤로가기(제스처·버튼)도 앱 안에서 이전 화면으로 가게 기록을 남긴다
   function show(id, fromPop) {
@@ -1631,12 +1674,12 @@
     updGo();
     $('s2next').textContent = p === 'restart' ? '바꿀 업종·옮길 동네 보기' : '다음 단계 보기';
   }
-  document.querySelectorAll('#sit button').forEach(b => { b.disabled = false; b.addEventListener('click', () => { VIA = false; START = b.dataset.p; setPath(b.dataset.p); show('s1'); }); });
+  document.querySelectorAll('#sit button').forEach(b => { b.disabled = false; b.addEventListener('click', () => { VIA = false; START = b.dataset.p; hStart(b.dataset.p); }); });
   // 맨 처음 고른 상황을 위에 색깔 표시로 계속 보여 준다 (시작 화면 타일과 같은 색)
   const PCHIP = { think: ['계속 고민', '#e8f3ff', '#1b64da'], close: ['폐업 결심', '#fff4e0', '#b25e00'], restart: ['업종 변경', '#efedff', '#5b45c9'], closed: ['폐업 완료', '#e6f8f1', '#0a7d4a'] };
   function pchip(id) {
     const k = START || PATH, c = PCHIP[k], el = $('pchip');
-    el.classList.toggle('hidden', id === 's0' || !c); if (!c) return;
+    el.classList.toggle('hidden', id === 's0' || id === 's8' || !c); if (!c) return;
     const svg = (document.querySelector(`#sit [data-p="${k}"] .ic svg`) || { outerHTML: '' }).outerHTML;
     el.style.background = c[1]; el.style.color = c[2];
     el.innerHTML = `${svg}${c[0]}`; el.setAttribute('aria-label', '처음 고른 상황: ' + c[0]);
@@ -1644,6 +1687,69 @@
   $('loadMsg').remove();
   $('s2next').addEventListener('click', () => goAct($('s2next').dataset.a || (PATH === 'restart' ? 'move' : 'stay')));
   document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', () => show('s0')));
+  // ---------- 1분 숨은 돈 찾기: 길을 고르기 전에, 계속할 때와 접을 때 받을 돈을 한 번에 (답은 저장하지 않음) ----------
+  const H = {};
+  const HQ = [
+    { k: 'sd', t: '작년보다 매출이<br>10% 넘게 줄었나요?', p: '가게를 살리는 지원은 매출이 줄었을 때 받아요.', skip: () => H.st === 'closed', o: [['y', '네, 줄었어요'], ['n', '아니요'], ['u', '잘 모르겠어요']] },
+    { k: 'ls', t: '가게 건물은<br>빌린 건가요?', p: '빌린 가게면 철거비를 지원받을 수 있어요.', o: [['rent', '빌렸어요', '월세·전세'], ['own', '내 건물이에요']] },
+    { k: 'sz', t: '가게 크기는<br>대략 어느 정도예요?', p: '철거비는 크기에 따라 달라져요. 대략이면 돼요.', skip: () => H.ls !== 'rent', o: [['10', '10평 안 돼요', '33㎡ 미만'], ['20', '10~20평', '33~66㎡'], ['30', '20평이 넘어요', '66㎡ 이상']] },
+    { k: 'yu', t: '노란우산공제에<br>가입했나요?', p: '가입했다면 폐업할 때 낸 돈과 이자를 한 번에 받아요.', o: [['y', '네'], ['n', '아니요'], ['u', '잘 모르겠어요']] },
+    { k: 'ln', t: '가게 대출은<br>어떤가요?', p: '빚을 줄이는 제도는 마감이 가까워요.', o: [['no', '대출이 없어요'], ['ok', '밀리지 않고 갚고 있어요'], ['hard', '갚기 힘들거나 밀렸어요']] }];
+  let hK = 0;
+  // 첫 화면 상황 타일 → 숨은 돈 질문 → 결과 → 각 길
+  // 첫 화면 칩: 누르면 짧은 설명 → '내 상황으로 찾아보기'
+  const HINFO = {
+    demol: ['점포 철거비 지원', '최대 600만 원', [['누가', '빌린 가게를 정리하는 사장님'], ['얼마', '3.3㎡(1평)당 20만 원, 최대 600만 원'], ['어디서', '소상공인24'], ['언제', '2027년 1월 공고 예정']], '철거 공사를 시작하기 <b>전에</b> 신청해야 받아요. 공사 뒤에는 못 받아요.'],
+    biz: ['희망리턴 재기사업화 (경영개선)', '최대 2,000만 원', [['누가', '2025.1.1 이전 개업, 작년보다 매출 10% 넘게 준 사장님'], ['무엇', '경영진단·교육·1:1 멘토링 + 사업화자금'], ['어디서', '희망리턴패키지'], ['언제', '2026년 마감 · 다음 공고 대기']], '가게를 계속할 때 받는 지원이에요. 공고가 나면 선착순으로 마감될 수 있어요.'],
+    job: ['전직장려수당', '최대 100만 원', [['누가', '2023년 이후 폐업한 만 15~69세'], ['얼마', '교육 마치면 60만 원 + 취업해 60일 다니면 40만 원'], ['어디서', '소상공인24 (희망리턴 취업교육)'], ['언제', '2027년 1월 공고 예정']], '교육을 먼저 신청해야 수당이 나와요.'],
+    yu: ['노란우산 폐업 공제금', '낸 돈 + 이자', [['누가', '노란우산공제에 가입한 사장님'], ['무엇', '그동안 낸 돈과 이자를 한 번에'], ['어디서', '노란우산 누리집 · 1666-9988'], ['언제', '폐업한 뒤 바로']], "'해지'가 아니라 <b>'폐업'</b>을 이유로 청구하세요. 해지로 처리하면 세금이 붙을 수 있어요."],
+    nsf: ['새출발기금 채무조정', '이자·기간 조정, 원금 감면', [['누가', '2020.4~2025.6에 사업한 소상공인'], ['무엇', '3개월 넘게 밀렸으면 원금 일부 감면'], ['어디서', '새출발기금 누리집'], ['언제', '2026년 12월 31일 마감']], '폐업했어도 신청할 수 있어요. 마감이 가장 가까워요.']};
+  document.querySelectorAll('#hidTag button').forEach(b => b.addEventListener('click', () => {
+    const h = HINFO[b.dataset.h];
+    openInfo(`<h2>${h[0]}</h2><span class="big" style="color:var(--accent)">${h[1]}</span><ul class="hinfo">${h[2].map(r => `<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}</ul><div class="hwarn">${h[3]}</div>`);
+    $('infoOk').textContent = '내 상황으로 찾아보기';
+    $('infoOk').onclick = () => { closeSheet(); setTimeout(() => { $('sit').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('sit').classList.remove('pulse'); void $('sit').offsetWidth; $('sit').classList.add('pulse'); }, 150); };
+  }));
+  function hStart(p) { Object.keys(H).forEach(k => delete H[k]); H.p0 = p; H.st = { think: 'run', restart: 'run', close: 'close', closed: 'closed' }[p]; hK = 0; show('s8'); hStep(); }
+  const hList = () => HQ.filter(q => !q.skip || !q.skip());
+  function hStep() {
+    const L = hList(), q = L[hK];
+    $('hq').classList.remove('hidden'); $('hres').classList.add('hidden');
+    $('hBar').style.width = (hK / L.length * 100) + '%';
+    $('hN').textContent = `질문 ${hK + 1}`; $('hT').innerHTML = q.t; $('hP').textContent = q.p;
+    $('hC').className = q.sit ? 'sit' : 'chips';
+    $('hC').innerHTML = q.sit ? $('sit').innerHTML.replace(/ disabled/g, '') : q.o.map(o => `<button type="button" data-v="${o[0]}">${o[1]}${o[2] ? `<small>${o[2]}</small>` : ''}</button>`).join('');
+    $('hC').querySelectorAll('button').forEach(b => b.onclick = () => { if (q.sit) { H.p0 = b.dataset.p; H.st = { think: 'run', restart: 'run', close: 'close', closed: 'closed' }[b.dataset.p]; } else H[q.k] = b.dataset.v; const L2 = hList(); hK = L2.indexOf(q) + 1; if (hK >= L2.length) hRes(); else hStep(); });
+  }
+  function hRes() {
+    $('hq').classList.add('hidden'); $('hres').classList.remove('hidden'); $('ttl').textContent = '숨은 돈 찾기 결과';
+    const left = e => Math.round((new Date(e + 'T00:00:00') - today) / 864e5);
+    const dd = e => { const n = left(e); return n < 0 ? '' : `<span class="dday">${n === 0 ? 'D-DAY' : 'D-' + n}</span>`; };
+    const closed = H.st === 'closed', demol = { 10: 200, 20: 400, 30: 600 }[H.sz] || 0;
+    const K = [], C = [];
+    if (!closed && H.sd !== 'n') K.push({ n: '희망리턴 재기사업화(경영개선)', s: '경영진단·컨설팅 + 사업화자금', a: 2000, w: '2027년 공고 대기' });
+    if (!closed && H.ln === 'ok') K.push({ n: '대출 상환 기간 늘리기', s: '밀리기 전에 신청해야 받아요', amt: '매달 갚는 돈 ↓' });
+    if (H.ln === 'hard') { K.push({ n: '새출발기금 채무조정', s: '이자·기간 조정, 밀렸으면 원금 감면', amt: '원금 감면', e: '2026-12-31' }); }
+    if (H.ls === 'rent') C.push({ n: '점포 철거비', s: closed ? '철거 공사 전이라면 받아요' : '철거 공사 전에 신청해야 받아요', a: demol, w: '2027년 1월 공고' });
+    C.push({ n: '전직장려수당', s: '취업 교육 마치면 60만 + 취업 후 40만', a: 100, w: '2027년 1월 공고' });
+    if (H.yu !== 'n') C.push({ n: '노란우산 폐업 공제금', s: H.yu === 'u' ? '가입했는지 먼저 확인해 보세요' : "'해지' 말고 '폐업'으로 청구", amt: '낸 돈 + 이자' });
+    C.push({ n: '사업정리 컨설팅·세금 신고 대행', s: '세무·부동산·법률 1:1', amt: '무료' });
+    if (H.ln === 'hard' && closed) C.push({ n: '새출발기금', s: '폐업했어도 신청할 수 있어요', amt: '원금 감면', e: '2026-12-31' });
+    const sum = a => a.reduce((t, i) => t + (i.a || 0), 0), kS = sum(K), cS = sum(C);
+    const cnt = new Set([...K, ...C].map(i => i.n.replace(/ 채무조정/, ''))).size;
+    const row = i => `<div class="hrow"><div class="t"><b>${i.n}</b><small>${i.s}</small></div><div class="a">${i.a ? '최대 ' + man(i.a) : i.amt}<br>${i.e ? dd(i.e) : `<small style="font-weight:500;color:var(--sub);font-size:12px">${i.w || ''}</small>`}</div></div>`;
+    $('hres').innerHTML = `<div class="hhero"><div class="lb">사장님이 아직 안 받은 숨은 돈</div><div class="big">${cnt}가지 찾았어요</div>
+      <div class="two">${closed ? '' : `<div class="k"><span>계속한다면</span><b>최대 ${man(kS)}</b><small>${K.length}가지</small></div>`}<div class="c"${closed ? ' style="grid-column:1/-1"' : ''}><span>${closed ? '폐업 후 챙길 돈' : '정리한다면'}</span><b>최대 ${man(cS)}</b><small>${C.length}가지 · 정리 전에 신청</small></div></div></div>
+      ${K.length ? `<div class="hgrp"><i style="background:#3182f6"></i>계속한다면 받을 수 있어요</div>${K.map(row).join('')}` : ''}
+      <div class="hgrp"><i style="background:#f76707"></i>${closed ? '폐업 후 아직 받을 수 있어요' : '정리한다면 받을 수 있어요'}</div>${C.map(row).join('')}
+      <div class="hgo">${closed ? '' : `<button type="button" class="k" id="hGoK">${H.p0 === 'restart' ? '업종 바꾸는 쪽 자세히' : '계속하는 쪽 자세히'}<small>${H.p0 === 'restart' ? '바꿀 업종·옮길 동네 →' : '우리 가게 상권부터 →'}</small></button>`}<button type="button" class="c" id="hGoC"${closed ? ' style="grid-column:1/-1"' : ''}>${closed ? '폐업 후 챙길 것 자세히' : '정리하는 쪽 자세히'}<small>가게 찾고 할 일까지 →</small></button></div>
+      <p class="src">금액은 공고 기준 최대치예요. 실제로는 조건 확인 뒤 정해져요. 답한 내용은 저장하지 않아요.</p>`;
+    if ($('hGoK')) $('hGoK').onclick = () => { setPath(H.p0 === 'restart' ? 'restart' : 'think'); show('s1'); };
+    $('hGoC').onclick = () => { setPath(closed ? 'closed' : 'close'); P.ls = H.ls; P.yu = H.yu; P.ln = H.ln === 'no' ? 'no' : H.ln ? 'sb' : ''; P.od = H.ln === 'hard' ? 'hard' : H.ln === 'ok' ? 'ok' : '';
+      if (demol) $('parea').value = demol / 20 * 3.3; VDONE.s5 = true; show('s1'); };
+    window.scrollTo({ top: 0 });
+  }
+  setTimeout(() => { const n = Math.round((new Date('2026-12-31T00:00:00') - today) / 864e5); $('hidDd').textContent = n < 0 ? '마감' : n === 0 ? 'D-DAY' : 'D-' + n; }, 0);
   const closeSheet = () => { const open = !$('sheet').classList.contains('hidden'); $('sheet').classList.add('hidden'); if (open && history.state && history.state.sheet) history.back(); };
   $('sheetDim').addEventListener('click', closeSheet);
   // 아래로 끌어내려 닫기 (아이폰·안드로이드의 시트처럼). 맨 위까지 올린 상태에서 끌 때만 닫히고, 그 밖엔 평소처럼 스크롤
