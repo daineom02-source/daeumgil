@@ -511,12 +511,12 @@
   .bars .bar.bad { background: #ffd6d8; } .bars .bar.good { background: #c3f0df; }
   .bars .v { text-align: right; font-size: 15px; font-weight: 800; white-space: nowrap; }
   .bars .v.bad { color: #e5484d; } .bars .v.good { color: #0ca678; }
-  .tl { position: relative; height: 54px; margin: 16px 6px 2px; }
-  .tl .ln { position: absolute; left: 0; right: 0; top: 11px; height: 3px; border-radius: 2px; background: rgba(49,130,246,.2); }
-  .tl .pt { position: absolute; top: 0; transform: translateX(-50%); text-align: center; }
-  .tl .pt i { display: grid; place-items: center; width: 24px; height: 24px; margin: 0 auto; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-size: 12px; font-weight: 800; box-shadow: 0 0 0 3px var(--accent-soft); }
-  .tl .pt small { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
-  .tl .pt.end i { background: #fff; color: var(--accent); border: 2px solid var(--accent); width: 20px; height: 20px; }
+  .mtot .tl { position: relative; height: 54px; margin: 16px 6px 2px; }
+  .mtot .tl .ln { position: absolute; left: 0; right: 0; top: 11px; height: 3px; border-radius: 2px; background: rgba(49,130,246,.2); }
+  .mtot .tl .pt { position: absolute; top: 0; transform: translateX(-50%); text-align: center; }
+  .mtot .tl .pt i { display: grid; place-items: center; width: 24px; height: 24px; margin: 0 auto; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-size: 12px; font-weight: 800; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .mtot .tl .pt small { display: block; margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .mtot .tl .pt.end i { background: #fff; color: var(--accent); border: 2px solid var(--accent); width: 20px; height: 20px; }
   .hb { margin: 12px 0 4px; } .hb div { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 6px; } .hb div span { color: #4e5968; } .hb div b { font-weight: 800; }
   .hb > i { display: block; height: 12px; border-radius: 6px; background: var(--gray); overflow: hidden; } .hb > i > i { display: block; height: 12px; border-radius: 6px; }
   .stk { display: flex; height: 16px; border-radius: 8px; overflow: hidden; margin: 14px 0 8px; gap: 2px; } .stk i { display: block; height: 100%; }
@@ -1039,9 +1039,9 @@
     <div class="wchips" id="lUnk" data-vw="q"><button type="button">아직 모르겠어요 · 넘어가기</button></div>
     <div id="sEst" class="vh"></div>
     <h3 style="margin-top:4px" data-vw="tl">순서대로 하면 돼요</h3>
-    <div class="tl" id="sTl" data-vw="tl"></div>
     <button type="button" class="btn line" data-vw="tl" id="sIcs" style="width:100%;margin:2px 0 4px;display:flex;align-items:center;justify-content:center;gap:6px">휴대폰 캘린더에 일정 넣기</button>
-    <p class="cnote" data-vw="tl" id="sIcsNote" style="margin:0 0 6px;text-align:center">계약 끝나는 날을 넣으면 켜져요.</p>
+    <p class="cnote" data-vw="tl" id="sIcsNote" style="margin:0 0 12px;text-align:center">계약 끝나는 날을 넣으면 켜져요.</p>
+    <div class="tl" id="sTl" data-vw="tl"></div>
     <div id="sMore" class="vh"></div>
     <div class="acts vh" style="margin-top:18px"><h3>못 넘기게 되면</h3>
       <button type="button" data-a2="close"><i class="aic" data-ic="box"></i><span><b>폐업 정리 플랜</b><small>철거비 지원은 철거 전에 신청해야 해요 · 같이 준비하세요</small></span><span class="arr">›</span></button>
@@ -2391,7 +2391,8 @@
       else if (nS > 0) W.push(['mid', `권리금 보호는 <b>${fD(S6)}</b>부터 시작돼요 (D-${nS}). 새 임차인을 건물주에게 소개하는 건 이날 이후에 해야 법의 보호를 받아요. 그 전에는 자료를 모으고 새 임차인을 알아봐 두세요. 계약 기간 중간에 나가려면 법 보호 밖이라 건물주와 합의가 필요해요.`]);
       else W.push(['good', `지금 <b>권리금 보호 기간</b>이에요. 계약 종료(${fD(E)})까지 ${nE}일 남았어요. 이 안에 새 임차인을 찾아 건물주에게 소개해야 해요.`]);
     }
-    $('sWarn').innerHTML = W.map(([k, t]) => `<div class="cnote" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:${k === 'bad' ? '#fff0f0' : k === 'good' ? '#ebfbf3' : 'var(--accent-soft)'}">${t}</div>`).join('');
+    if (SP.arr !== 'y') W.push(['info', '월세가 석 달 치 밀린 적이 있거나 계약을 크게 어긴 경우처럼 <b>법이 정한 예외</b>에 해당하면 보호받지 못할 수 있어요. 내 경우가 해당하는지는 상가건물임대차분쟁조정위원회나 법률 상담으로 확인하세요.']);
+    $('sWarn').innerHTML = W.map(([k, t]) => `<div class="cnote" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:${k === 'bad' ? '#fff0f0' : k === 'good' ? '#ebfbf3' : k === 'info' ? '#f6f7f9' : 'var(--accent-soft)'}">${t}</div>`).join('');
     // 어림셈
     const { f, y, n } = SV;
     const fac = f ? Math.max(0, f * (1 - Math.min(y, 5) / 5)) : 0, biz = n > 0 ? n * 12 : 0, tot = fac + biz;
@@ -2406,7 +2407,7 @@
     // 순서
     const steps = [
       ['지금', '권리금 근거 자료 모으기', '최근 1년 카드 매출·부가세 신고서, 시설·집기 목록과 영수증, 가게 사진을 정리해요. 권리금을 인정받는 근거예요.', null],
-      [S6 ? (left(S6) > 0 ? fD(S6) : '지금') : '계약 종료 6개월 전', '권리금 보호 시작 · 새 임차인 찾기', '공인중개사나 점포 거래 서비스에 내놓아요. 이때부터 건물주는 권리금 회수를 방해할 수 없어요.', S6 && left(S6) > 0 ? S6 : null],
+      [S6 ? (left(S6) > 0 ? fD(S6) : '지금') : '계약 종료 6개월 전', '권리금 보호 시작 · 새 임차인 찾기', '새 임차인 찾기는 미리 시작해도 돼요. 다만 건물주의 방해를 법이 막아 주는 건 <b>이날부터 계약 종료 때까지</b>예요. 새 임차인을 건물주에게 소개하는 것도 이 기간 안에 해요.', S6 && left(S6) > 0 ? S6 : null],
       ['보호 기간 안', '새 임차인과 권리금 계약', '국토교통부 표준권리금계약서를 쓰고, "건물주와 임대차계약이 안 되면 계약금을 돌려준다"는 조건을 꼭 넣어요.', null],
       ['계약 직후', '건물주에게 새 임차인 소개', '새 임차인의 이름·연락처·업종을 문자나 내용증명으로 보내 날짜를 남겨요. 건물주가 거절하면 이유를 글로 받아 두세요.', null],
       [E ? fD(E) : '계약 종료일', '계약 종료 · 보증금 돌려받기', '사업을 통째로 넘기면 사업양도, 아니면 폐업 신고를 해요. 원상복구 범위는 새 임차인이 그대로 쓰기로 했다면 건물주와 글로 정리해요.', E],
