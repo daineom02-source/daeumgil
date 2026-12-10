@@ -662,6 +662,8 @@
   .dex { border: 0; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: 13px; font-weight: 700; border-radius: 8px; padding: 5px 10px; margin: -2px 0 8px 34px; cursor: pointer; }
   .exg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .exc { display: flex; flex-direction: column; align-items: flex-start; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 12px; font: inherit; color: var(--ink); cursor: pointer; }
   .exc i { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 8px; } .exc i svg { width: 20px; height: 20px; } .exc b { font-size: 14.5px; line-height: 1.35; } .exc small { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .pgo { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 12px; border: 1.5px solid var(--accent); background: #fff; border-radius: 16px; padding: 14px 16px; font: inherit; font-size: 16.5px; font-weight: 800; color: var(--accent); text-align: left; cursor: pointer; } .pgo small { display: block; font-size: 13px; font-weight: 600; color: var(--sub); margin-bottom: 2px; } .pgo em { font-style: normal; font-size: 22px; }
+  .nvb { color: var(--accent); font-size: 14.5px; margin-left: 4px; } .nvgo { display: block; width: 100%; margin-top: 8px; border: 0; background: var(--accent); color: #fff; border-radius: 14px; padding: 15px; font: inherit; font-size: 16.5px; font-weight: 800; cursor: pointer; }
   .tip1 { border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 8px; } .tip1 b { display: block; font-size: 16px; } .tip1 p { margin: 4px 0 0; font-size: 14px; color: var(--sub); } .tip1 small { display: block; margin-top: 6px; font-size: 12px; color: var(--mute); }
 </style>
 </head>
@@ -1555,6 +1557,7 @@
     coin: '<circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.6 2.8 2 2.8.9 2.8 2.1-1.2 1.9-2.8 1.9c-1.3 0-2.4-.5-2.9-1.4"/><path d="M12 6.5v1.5M12 16v1.5"/>',
     building: '<path d="M4 21V5.5L12 3v18"/><path d="M12 9h8v12"/><path d="M7.5 8h1.5M7.5 12h1.5M7.5 16h1.5M15 13h2M15 17h2M2.5 21h19"/>',
     receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    clip: '<path d="M9 3.5h6v3H9z"/><path d="M15 5h2.5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1H9"/><path d="M9 13.5l2 2 4-4"/>',
     home: '<path d="M3 11l9-7 9 7"/><path d="M5 9.8V20h14V9.8"/><path d="M10 20v-5.5h4V20"/>',
     wallet: '<rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M16 11.5h5v4h-5a2 2 0 010-4z"/><path d="M3 9.5h13"/>',
     hammer: '<path d="M13.5 4.5l6 6-2.8 2.8-6-6z"/><path d="M11 7l-7.6 7.6a1.8 1.8 0 000 2.5l.5.5a1.8 1.8 0 002.5 0L14 10"/>',
@@ -2273,6 +2276,7 @@
     if (SUM) { SUM.level = level; SUM.sig = ['아직 해 볼 만해요', '대비가 필요해요', '위험 신호가 많아요'][level]; SUM.word = ['양호', '주의', '위험'][level]; SUM.sigFull = `${SUM.word} (${SUM.sig})`; SUM.rec = recT === 'close' ? '정리하기' : '버티기'; }
     document.querySelectorAll('#tabs button').forEach(x => { if (x.dataset.t === recT) x.insertAdjacentHTML('beforeend', '<span class="rk">추천</span>'); });
   }
+  const NV = 1;
   function goAct(a) {
     if (cur === 's2' || cur === 's6' || cur === 's4' || VIA) VIA = true;
     if (a === 'calc') { renderCalc(); show('s6'); return; }
@@ -2443,7 +2447,7 @@
       (tot ? pkC('est', 'calc', '권리금 계산 자세히', '시설 · 영업 권리금') : pkC('num', 'calc', '권리금 어림잡기', '숫자 3개 넣기')) +
       pkC('m2', 'idcard', '권리금 계약서 작성 예시', '꼭 넣을 특약', '', 'new') + pkC('m3', 'chat', '건물주에게 새 임차인 소개', '보낼 문자 견본', '', 'new') +
       pkC('m0', 'scale', '건물주가 막으면', '하면 안 되는 4가지') + pkC('m1', 'receipt', '권리금 세금', '8.8% 떼고 받아요') +
-      pkC('close', 'box', '못 넘기게 되면', '폐업 정리 플랜') + `</div><button type="button" class="pedit" data-k="edit">답 고치기</button>`;
+      (NV === 2 ? '' : pkC('close', 'box', '못 넘기게 되면', NV === 1 ? '정리할 때 챙길 것' : '폐업 정리 플랜')) + `</div>` + (NV === 2 ? `<button type="button" class="pgo" data-k="close"><span><small>못 넘기게 되면</small>폐업 정리 플랜으로 가기</span><em>→</em></button>` : '') + `<button type="button" class="pedit" data-k="edit">답 고치기</button>`;
     $('lCal').disabled = $('sIcs').disabled;
     $('s7rows').querySelectorAll('button').forEach(b => b.onclick = () => {
       const k = b.dataset.k;
@@ -2451,6 +2455,7 @@
       if (k === 'est') return openInfo(`<h2>권리금 어림잡기</h2>${$('sEst').innerHTML}`);
       if (k === 'num') return setView('s7', 'q', 3, 'replace');
       if (/^m\d$/.test(k)) { const d = M[+k[1]]; return openInfo(`<h2>${d.querySelector('summary span').childNodes[0].nodeValue}</h2><div class="tli" style="font-size:15px;line-height:1.7">${d.querySelector('.bd').innerHTML}</div>`); }
+      if (k === 'close' && NV === 1) { openInfo(`<h2>못 넘기게 되면</h2><p class="cnote">넘길 분을 못 찾아도, 정리하면서 챙길 수 있는 돈이 있어요.</p>` + [['점포 철거비', 'hammer', '최대 600만 원', '철거 공사 전에 신청'], ['노란우산 폐업 공제금', 'umbrella', '낸 돈 + 이자', '폐업 사유로 청구'], ['전직장려수당', 'brief', '최대 100만 원', '취업 교육 먼저']].map(x => `<button type="button" class="mor" data-sup="${x[0]}"><i>${ic(x[1])}</i><span>${x[0]} <b class="nvb">${x[2]}</b><small>${x[3]}</small></span><em>›</em></button>`).join('') + `<p class="cnote" style="margin-top:12px">폐업 예정일 · 면적 같은 질문 몇 개에 답하면, 날짜별 할 일과 받을 수 있는 돈을 정리해 드려요.</p><button type="button" class="nvgo" id="nvGo">내 정리 플랜 만들기 ›</button>`); $('nvGo').onclick = () => { $('sheet').classList.add('hidden'); goAct('close'); }; return; }
       if (k === 'close') return goAct('close');
       if (k === 'edit') return setView('s7', 'q', 0, 'replace');
     });
