@@ -615,8 +615,56 @@
   .scck div { display: flex; gap: 8px; align-items: center; font-size: 14.5px; padding: 4px 0; } .scck i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: #0ca678; position: relative; }
   .scck i::after { content: ''; position: absolute; left: 5px; top: 5px; width: 7px; height: 3.5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg); }
   .scw { background: #fff4e6; color: #d9480f; border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 8px; } .scn { font-size: 13.5px; color: var(--sub); margin: 4px 0 8px; }
-  .scl { margin-top: 6px; }
+  .scl { margin-top: 6px; } .scf { font-size: 13.5px; color: var(--sub); background: #f7f9fb; border-radius: 10px; padding: 8px 11px; margin: 6px 0 0; } .scf b { color: var(--ink); }
   .qmore { display: block; margin-top: 6px; border: 0; background: #fff; color: var(--accent); font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 10px; padding: 8px 11px; cursor: pointer; }
+  .tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(255,255,255,.97); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 6; }
+  .tabbar.hidden { display: none; }
+  .tabbar button { border: 0; background: none; font: inherit; font-size: 12px; font-weight: 600; color: var(--mute); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; cursor: pointer; }
+  .tabbar button i { width: 24px; height: 24px; display: grid; place-items: center; } .tabbar button i svg { width: 24px; height: 24px; }
+  .tabbar button.on { color: var(--accent); }
+  body.tabs-on .scr { padding-bottom: 96px; }
+  .tbh { font-size: 24px; font-weight: 800; margin: 18px 0 4px; } .tbl { color: var(--sub); font-size: 14.5px; margin: 0 0 16px; }
+  .mpc { border: 1.5px solid var(--accent); background: var(--accent-soft); border-radius: 20px; padding: 18px; margin-bottom: 12px; }
+  .mpc .k { font-size: 13px; font-weight: 700; color: var(--accent); } .mpc b { display: block; font-size: 20px; font-weight: 800; margin: 4px 0 2px; } .mpc small { color: var(--sub); font-size: 13.5px; }
+  .mpc .go2 { display: block; width: 100%; margin-top: 12px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font: inherit; font-weight: 800; font-size: 16px; padding: 14px; cursor: pointer; }
+  .mpe { text-align: center; background: var(--gray); border-radius: 20px; padding: 28px 18px; color: var(--sub); } .mpe b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
+  .mpx { display: block; margin: 14px auto 0; border: 0; background: none; color: var(--sub); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
+  .alr { display: flex; align-items: center; gap: 12px; width: 100%; border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 8px; font: inherit; text-align: left; color: inherit; cursor: pointer; }
+  .alr .t { flex: 1; } .alr .t b { display: block; font-size: 16px; } .alr .t small { display: block; font-size: 13px; color: var(--sub); margin-top: 2px; }
+  .alr .pill { flex: none; font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 4px 10px; background: var(--warn); color: #fff; } .alr .pill.g { background: var(--gray2); color: var(--sub); } .alr .pill.b { background: var(--accent-soft); color: var(--accent); }
+  .alh { font-size: 14px; font-weight: 800; color: var(--sub); margin: 18px 2px 8px; }
+  .mor { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 15px 2px; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer; }
+  .mor i { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; } .mor i svg { width: 20px; height: 20px; }
+  .mor span { flex: 1; } .mor small { display: block; font-size: 13px; font-weight: 500; color: var(--sub); } .mor em { font-style: normal; color: var(--mute); }
+  .xbad { display: inline-block; background: #fff4e5; color: #b35c00; font-size: 12.5px; font-weight: 700; border-radius: 8px; padding: 4px 9px; margin: 2px 0 6px; }
+  .xst { display: flex; gap: 12px; position: relative; padding-bottom: 6px; } .xst:not(:last-of-type)::before { content: ''; position: absolute; left: 15px; top: 34px; bottom: 0; width: 2px; background: var(--line); }
+  .xsn { width: 32px; height: 32px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; display: grid; place-items: center; flex: none; } .xsb { flex: 1; padding-bottom: 8px; } .xsh { display: block; font-size: 16.5px; margin: 5px 0 8px; }
+  .xid { display: flex; gap: 10px; align-items: center; background: #f6f7f9; border-radius: 14px; padding: 10px 12px; margin-bottom: 6px; } .xid i { flex: none; display: grid; } .xid i svg { width: 22px; height: 22px; } .xid b { display: block; font-size: 14.5px; } .xid small { display: block; font-size: 13px; color: var(--sub); }
+  .tchs { display: flex; gap: 6px; overflow-x: auto; margin: 4px 0 6px; padding-bottom: 4px; } .tch { flex: none; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 13px; font: inherit; font-size: 14px; font-weight: 700; color: var(--sub); cursor: pointer; } .tch.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tgh { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: var(--c); margin: 16px 0 8px; } .tgh i { width: 28px; height: 28px; border-radius: 9px; background: color-mix(in srgb, var(--c) 14%, #fff); display: grid; place-items: center; } .tgh i svg { width: 17px; height: 17px; }
+  .tip2 { border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 14px; padding: 12px 14px 10px; margin-bottom: 8px; } .tip2 .tt { display: block; font-size: 17px; line-height: 1.35; } .tip2 mark { background: none; color: var(--c); }
+  .tip2 ul { list-style: none; margin: 6px 0 0; padding: 0; } .tip2 li { position: relative; padding-left: 20px; font-size: 14.5px; color: #4e5968; margin-top: 3px; } .tip2 li::before { content: '✓'; position: absolute; left: 2px; color: var(--c); font-weight: 800; }
+  .tip2 .tf { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; } .tip2 .tf small { font-size: 12px; color: var(--mute); } .tmore { flex: none; border: 0; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); font: inherit; font-size: 13px; font-weight: 700; border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+  .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  .tcard { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 150px; border: 0; border-radius: 18px; padding: 14px; background: color-mix(in srgb, var(--c) 9%, #fff); font: inherit; color: var(--ink); cursor: pointer; }
+  .tcard .tcat { font-size: 12px; font-weight: 800; color: var(--c); } .tcard i { margin: 10px 0 8px; width: 38px; height: 38px; border-radius: 12px; background: #fff; color: var(--c); display: grid; place-items: center; } .tcard i svg { width: 22px; height: 22px; }
+  .tcard b { font-size: 15.5px; line-height: 1.35; } .tcard mark, .tone mark { background: none; color: var(--c); } .tcard em { margin-top: auto; padding-top: 8px; font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--c); }
+  .tone .tbig { width: 56px; height: 56px; border-radius: 18px; background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c); display: grid; place-items: center; margin: 6px 0 10px; } .tone .tbig svg { width: 30px; height: 30px; }
+  .tone .tcat { font-size: 13px; font-weight: 800; color: var(--c); } .tone h2 { margin: 4px 0 10px; font-size: 22px; line-height: 1.35; }
+  .tone ul { list-style: none; margin: 0; padding: 0; } .tone li { position: relative; background: #f6f7f9; border-radius: 12px; padding: 11px 12px 11px 36px; font-size: 15.5px; margin-bottom: 6px; } .tone li::before { content: '✓'; position: absolute; left: 13px; color: var(--c); font-weight: 800; }
+  .tone small { display: block; font-size: 12.5px; color: var(--mute); margin: 8px 0 12px; } .tone .tbtn { display: flex; flex-direction: column; gap: 8px; } .tone .tmore { padding: 12px; font-size: 15px; border-radius: 12px; } .tback { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 11px; font: inherit; font-size: 15px; font-weight: 700; color: var(--sub); cursor: pointer; }
+ 
+  .hlinks { text-align: center; margin: 2px 0 8px; font-size: 13px; color: var(--mute); } .hlinks button { border: 0; background: none; font: inherit; color: var(--sub); text-decoration: underline; padding: 4px 6px; cursor: pointer; }
+  .dbox { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: #fff; cursor: pointer; border: 1px solid var(--line); border-radius: 18px; padding: 16px; } .dbh b { display: flex; align-items: center; gap: 8px; } .dbh b svg { width: 22px; height: 22px; color: var(--accent); }
+  .dnx { font-size: 14.5px; color: var(--sub); margin-top: 4px; } .dnx b { color: var(--ink); } .dsub { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--mute); margin-top: 10px; } .dsub em { flex: none; font-style: normal; font-weight: 700; color: var(--accent); font-size: 14px; }
+  .hsc { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 -2px; } .hsc .exc { flex: 0 0 112px; min-height: 104px; } .hsc .exc b { font-size: 14px; } .dbh { display: flex; justify-content: space-between; align-items: baseline; } .dbh b { font-size: 17px; } .dbh span { font-size: 13.5px; font-weight: 700; color: var(--accent); }
+  .dbar { height: 8px; border-radius: 4px; background: var(--gray); margin: 8px 0 6px; overflow: hidden; } .dbar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .3s; }
+  .dex { border: 0; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: 13px; font-weight: 700; border-radius: 8px; padding: 5px 10px; margin: -2px 0 8px 34px; cursor: pointer; }
+  .exg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .exc { display: flex; flex-direction: column; align-items: flex-start; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 16px; padding: 12px; font: inherit; color: var(--ink); cursor: pointer; }
+  .exc i { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 8px; } .exc i svg { width: 20px; height: 20px; } .exc b { font-size: 14.5px; line-height: 1.35; } .exc small { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .pgo { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 12px; border: 1.5px solid var(--accent); background: #fff; border-radius: 16px; padding: 14px 16px; font: inherit; font-size: 16.5px; font-weight: 800; color: var(--accent); text-align: left; cursor: pointer; } .pgo small { display: block; font-size: 13px; font-weight: 600; color: var(--sub); margin-bottom: 2px; } .pgo em { font-style: normal; font-size: 22px; }
+  .nvb { color: var(--accent); font-size: 14.5px; margin-left: 4px; } .nvgo { display: block; width: 100%; margin-top: 8px; border: 0; background: var(--accent); color: #fff; border-radius: 14px; padding: 15px; font: inherit; font-size: 16.5px; font-weight: 800; cursor: pointer; }
+  .tip1 { border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 8px; } .tip1 b { display: block; font-size: 16px; } .tip1 p { margin: 4px 0 0; font-size: 14px; color: var(--sub); } .tip1 small { display: block; margin-top: 6px; font-size: 12px; color: var(--mute); }
 </style>
 </head>
 <body>
@@ -663,9 +711,17 @@
     </div>
     <div class="stats3"><div><b>31개</b><span>경기도 시·군</span></div><div><b>66.6만</b><span>점포 데이터</span></div><div><b>7종</b><span>공공데이터</span></div></div>
     <p class="muted">로그인 없이 써요. 입력한 내용은 저장하지 않아요.<br>상가(상권)정보 2026.9.30 · 경기도 일반음식점 인허가 기록 기준</p>
+    <p class="hlinks"><button type="button" data-hl="src">데이터 출처</button><span>·</span><button type="button" data-hl="about">다음길 소개</button></p>
   </section>
 
   <!-- 입력 -->
+  <section id="tb" class="scr hidden"><div id="tbBody"></div></section>
+  <nav class="tabbar" id="tabbar">
+    <button type="button" data-t="home"><i data-tic="home"></i><span>홈</span></button>
+    <button type="button" data-t="plan"><i data-tic="clip"></i><span>내 플랜</span></button>
+    <button type="button" data-t="alert"><i data-tic="clock"></i><span>마감 알림</span></button>
+    <button type="button" data-t="docs" class="tvd"><i data-tic="receipt"></i><span>서류함</span></button>
+  </nav>
   <section id="s1" class="scr hidden">
     <div class="vhead"><div class="vart" style="background:#e8f3ff" id="s1art"></div><h2 id="s1t" style="--hlc:var(--accent)">가게 정보를 알려 주세요</h2></div>
     <p class="lead" id="s1l">세 가지만 고르면 돼요.</p>
@@ -795,10 +851,10 @@
       </ol>
     </div>
     <div class="acts vh" id="s4acts" style="margin-top:18px"><h3>다른 길도 보고 싶다면</h3>
-      <button type="button" data-a2="close"><i class="aic" data-ic="box"></i><span><b>손해 없이 정리하는 방법</b><small>받을 수 있는 돈 · 날짜별 할 일 · 다시 일할 곳</small></span><span class="arr">›</span></button>
+      <button type="button" data-a2="close"><i class="aic" data-ic="box"></i><span><b>폐업 정리 플랜</b><small>받을 수 있는 돈 · 날짜별 할 일 · 다시 일할 곳</small></span><span class="arr">›</span></button>
       <button type="button" data-a2="calc"><i class="aic" data-ic="calc"></i><span><b>숫자로 따져 보기</b><small>언제까지 버틸 수 있는지 계산</small></span><span class="arr">›</span></button>
-      <button type="button" data-a2="move"><i class="aic" data-ic="swap"></i><span><b>업종 바꾸기 · 가게 옮기기</b><small>바꿀 업종과 옮길 동네 3곳씩</small></span><span class="arr">›</span></button>
-      <button type="button" data-a2="sell"><i class="aic" data-ic="store"></i><span><b>권리금 받고 가게 넘기기</b><small>철거 대신 넘기는 순서 · 건물주 · 세금</small></span><span class="arr">›</span></button>
+      <button type="button" data-a2="move"><i class="aic" data-ic="swap"></i><span><b>업종 바꾸기 · 옮기기</b><small>바꿀 업종과 옮길 동네 3곳씩</small></span><span class="arr">›</span></button>
+      <button type="button" data-a2="sell"><i class="aic" data-ic="store"></i><span><b>가게 넘기기</b><small>철거 대신 넘기는 순서 · 건물주 · 세금</small></span><span class="arr">›</span></button>
     </div>
     <div id="t-close" class="hidden">
       <div class="tl">
@@ -960,7 +1016,7 @@
     <p class="cnote" data-vw="tl" id="sIcsNote" style="margin:0 0 6px;text-align:center">계약 끝나는 날을 넣으면 켜져요.</p>
     <div id="sMore" class="vh"></div>
     <div class="acts vh" style="margin-top:18px"><h3>못 넘기게 되면</h3>
-      <button type="button" data-a2="close"><i class="aic" data-ic="box"></i><span><b>손해 없이 정리하는 방법</b><small>철거비 지원은 철거 전에 신청해야 해요 · 같이 준비하세요</small></span><span class="arr">›</span></button>
+      <button type="button" data-a2="close"><i class="aic" data-ic="box"></i><span><b>폐업 정리 플랜</b><small>철거비 지원은 철거 전에 신청해야 해요 · 같이 준비하세요</small></span><span class="arr">›</span></button>
     </div>
     <div class="cta" data-vw="q"><button class="btn sub hidden" id="lqSkip">결과 보기</button><button class="btn" id="lqNext">다음</button></div>
     <div class="cta" data-vw="res"><button class="btn sub hidden" id="lCal">캘린더</button><button class="btn sub altgo">다른 길 보기</button><button class="btn sumgo">상담용 요약</button></div>
@@ -1167,7 +1223,7 @@
     const per = x => /^\d{4}-\d{2}-\d{2}$/.test(x.end) ? `~${x.end.slice(5).replace('-', '.')}` : x.end;
     $('supItem').innerHTML = list.length
       ? `${SIGUN} 소상공인 지원사업<small>소상공인시장진흥공단 외부지원사업 공고 현황(2026.10.19)에서 ${SIGUN} 공고만 골랐어요.</small><ul class="hint3">${list.map(x => `<li>${x.title} · ${per(x)}</li>`).join('')}</ul><a class="go" href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">기업마당에서 공고 보기 ›</a>`
-      : `${SIGUN} 소상공인 지원사업<small>소진공 공고 현황(2026.10.19)에 ${SIGUN} 이름이 붙은 소상공인 공고가 없어요. 경기도 공통 사업은 아래 '손해 없이 정리하는 방법'에 있어요.</small>`;
+      : `${SIGUN} 소상공인 지원사업<small>소진공 공고 현황(2026.10.19)에 ${SIGUN} 이름이 붙은 소상공인 공고가 없어요. 경기도 공통 사업은 아래 '폐업 정리 플랜'에 있어요.</small>`;
   }
 
   async function loadCity(name) {
@@ -1517,11 +1573,11 @@
   const ic = (n, cls = 'ico') => `<i class="${cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ''}</svg></i>`;
   const fillIcons = (root = document) => root.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic, el.className || 'ico'); });
   fillIcons();
-  const SCR = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7'];
+  const SCR = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 'tb'];
   const PATHS = { think: ['s0', 's1', 's2', 's4'], close: ['s0', 's1', 's5'], restart: ['s0', 's1', 's2', 's3'], closed: ['s0', 's1', 's5'] };
   let ORDER = PATHS.think;
   let VIA = false; // 리포트에서 이어 온 흐름인지 (진행 표시용)
-  const TITLE = { s0: '', s1: '가게 정보', s2: '내 상권 리포트', s3: '다시 시작하기', s4: '버티는 방법', s5: '폐업 정리 플랜', s6: '숫자로 따져 보기', s7: '가게 넘기기' };
+  const TITLE = { s0: '', s1: '가게 정보', s2: '내 상권 리포트', s3: '업종 바꾸기 · 옮기기', s4: '버티는 방법', s5: '폐업 정리 플랜', s6: '숫자로 따져 보기', s7: '가게 넘기기', tb: '' };
   let cur = 's0';
   // 폰의 뒤로가기(제스처·버튼)도 앱 안에서 이전 화면으로 가게 기록을 남긴다
   function show(id, fromPop) {
@@ -1539,7 +1595,7 @@
     $('prog').style.width = ((k < 0 ? ORDER.length - 1 : k) / (ORDER.length - 1) * 100) + '%';
     $('backBtn').disabled = k === 0; $('ttl').textContent = TITLE[id];
     window.scrollTo({ top: 0 });
-    pchip(id);
+    pchip(id); tabSync(id);
     if (MODE !== 'svg') setTimeout(() => { if (id === 's1') fitPick(); if (id === 's2') fitRad(); }, 30);
     // 한 화면에 한 가지: 리포트·숫자·정리 플랜은 화면 안에서 보기(view)를 바꾼다
     if (VDEF[id]) {
@@ -1554,6 +1610,7 @@
   const VTITLE = { map: '주변 가게 지도', why: '왜 이런 결과인지', money: '받을 수 있는 돈', debt: '대출 정리하는 법', life: '폐업 뒤 생활비', sched: '전체 일정', docs: '챙길 서류', jobs: '다시 일할 곳', tl: '넘기는 순서', talk: '건물주 · 직원에게 알리기', cut: '해지할 것' };
   function setView(id, v, k, noPush) {
     const sc = $(id); VIEW[id] = { v, k: k || 0 };
+    if (v !== 'q' && ['s2', 's3', 's4', 's5', 's6', 's7'].includes(id)) setTimeout(() => mpSave(id), 0);
     sc.dataset.view = v;
     sc.querySelectorAll('[data-vw]').forEach(el => el.classList.toggle('vh', !el.dataset.vw.split(' ').includes(v)));
     sc.querySelectorAll('details.vopen').forEach(d => { if (!d.classList.contains('vh')) d.open = true; });
@@ -1583,14 +1640,14 @@
       <div class="scg">${chip('👤', '누가', o.who)}${chip('📅', '언제', o.when)}${chip('📍', '어디서', o.where)}</div>
       <div class="scck"><b>이런 분이 받아요</b>${o.checks.map(c => `<div><i></i>${c}</div>`).join('')}</div>
       ${o.warn ? `<div class="scw">⚠️ ${o.warn}</div>` : ''}${o.note ? `<p class="scn">${o.note}</p>` : ''}
-      <div class="scl">${o.links.map(a).join(' ')}</div></div>`;
+      ${o.find ? `<p class="scf">목록에서 <b>'${o.find}'</b>을(를) 찾으세요. 2027년 공고가 나오면 이 목록에 올라와요.</p>` : ''}<div class="scl">${o.links.map(a).join(' ')}</div></div>`;
   }
   // 지원 요약 카드 내용 (2026년 공고 기준 · 매년 1월 공고 때 확인)
   const SUPINFO = {
     '점포 철거비': { pill: '2027년 1월 공고 예정', t: '점포 철거비 지원', big: '최대 600만 원', sub: '전용면적 3.3㎡당 20만 원 · 부가세 제외 · 1인 1회',
       who: '빌린 가게를 정리하는 사장님', when: '철거 공사 전', where: '소상공인24',
       checks: ['가게를 빌려서 쓰고 있어요 (내 건물은 대상 아님)', '2023년 이후 폐업했거나 폐업할 예정이에요', '철거 공사를 아직 시작하지 않았어요'],
-      warn: '철거 공사를 시작하기 <b>전에</b> 신청해야 받아요. 공사 뒤에는 못 받아요.', note: '준비: 임대차계약서 · 철거 견적서 · 철거 전후 사진', links: [['https://www.sbiz24.kr/#/pbanc', '소상공인24 공고 보기']] },
+      warn: '철거 공사를 시작하기 <b>전에</b> 신청해야 받아요. 공사 뒤에는 못 받아요.', note: '준비: 임대차계약서 · 철거 견적서 · 철거 전후 사진', find: '원스톱폐업지원', links: [['https://www.sbiz24.kr/#/pbanc', '소상공인24 공고 목록']] },
     '전직장려수당': { pill: '2027년 1월 공고 예정', t: '전직장려수당', big: '최대 100만 원', sub: '취업 교육 마치면 60만 원 + 취업하면 40만 원',
       who: '폐업한 사장님', when: '교육을 마친 뒤', where: '소상공인24',
       checks: ['2023년 이후 폐업했어요', '희망리턴 특화취업 기초 · 심화 교육을 마쳐요', '취업해서 일정 기간 다니면 40만 원을 더 받아요'],
@@ -1598,7 +1655,7 @@
     '노란우산 폐업 공제금': { pill: '폐업하면 바로', t: '노란우산 폐업 공제금', big: '낸 돈 + 이자', sub: '그동안 낸 돈과 이자를 한 번에 · 압류되지 않아요',
       who: '노란우산공제 가입자', when: '폐업한 뒤', where: '노란우산 · 1666-9988',
       checks: ['노란우산공제에 가입했어요', '폐업 신고를 했어요'],
-      warn: "'해지'가 아니라 <b>'폐업'</b>을 이유로 청구하세요. 해지로 처리하면 세금이 붙을 수 있어요.", links: [['https://www.8899.or.kr', '노란우산 누리집'], ['tel:1666-9988', '1666-9988']] },
+      warn: "'해지'가 아니라 <b>'폐업'</b>을 이유로 청구하세요. 해지로 처리하면 세금이 붙을 수 있어요.", links: [['https://www.8899.or.kr', '노란우산 누리집 (첫 화면)'], ['tel:1666-9988', '1666-9988']] },
     '자영업자 실업급여': { pill: '폐업 후 신청', t: '자영업자 실업급여', big: '구직급여', sub: '고용보험에 가입한 자영업자가 폐업하면 받아요',
       who: '고용보험 가입 사장님', when: '폐업한 뒤', where: '고용24 · 고용센터',
       checks: ['자영업자 고용보험에 1년 이상 가입했어요', '매출 감소 같은 불가피한 사유로 폐업했어요'],
@@ -1615,15 +1672,15 @@
     '경기도 재기장려금': { pill: '2026년 마감 · 2027년 공고 예정', t: '경기도 소상공인 사업정리 지원', big: '200만 원', sub: '재기장려금 + 1:1 컨설팅 (창업 · 경영 · 직업 · 심리 · 금융)',
       who: '경기도 폐업(예정) 소상공인', when: '2027년 공고', where: '경기바로',
       checks: ['2025년 1월 1일 이후 폐업했거나 폐업할 예정이에요', '경기도에서 장사했어요'],
-      note: "새출발기금 채무조정을 받았다면 '새출발 재기 지원'(폐업 시 200만 원)도 확인해 보세요.", links: [['https://ggbaro.kr/web/apply-list.do', '경기바로 지원사업'], ['tel:1600-8001', '1600-8001']] },
+      note: "새출발기금 채무조정을 받았다면 '새출발 재기 지원'(폐업 시 200만 원)도 확인해 보세요.", find: '사업정리 지원', links: [['https://ggbaro.kr/web/apply-list.do', '경기바로 지원사업 목록'], ['tel:1600-8001', '1600-8001']] },
     '재기사업화': { pill: '2026년 2.27 마감 · 2027년 공고 대기', t: '희망리턴 재기사업화 (경영개선)', big: '최대 2,000만 원', sub: '경영진단 · 교육 · 1:1 멘토링 + 사업화 자금',
       who: '매출이 줄어든 운영 중 가게', when: '2027년 공고', where: '소상공인24 · 희망리턴',
       checks: ['2025년 1월 1일 전에 개업했어요', '전년보다 매출이 10% 넘게 줄었어요'],
-      note: '준비: 부가세 신고서 등 매출 감소 자료 · 사업자등록증. 모집 인원이 차면 일찍 마감될 수 있어요.', links: [['https://www.sbiz.or.kr/nhrp/pblanc/pblancList.do', '희망리턴 공고 목록']] },
+      note: '준비: 부가세 신고서 등 매출 감소 자료 · 사업자등록증. 모집 인원이 차면 일찍 마감될 수 있어요.', find: '재기사업화', links: [['https://www.sbiz.or.kr/nhrp/pblanc/pblancList.do', '희망리턴 공고 목록']] },
     '새출발 재기': { pill: '2026년 공고 · 예산 소진 시까지', t: '경기도 새출발 재기 지원사업', big: '최대 300만 원', sub: '영업 중 · 점포환경개선 · 홍보 사업화 자금',
       who: '채무조정 중인 경기 소상공인', when: '2027년 공고 대기', where: '경기바로 · 경상원',
       checks: ['새출발기금 채무조정을 약정했어요', '빚을 밀리지 않고 갚고 있어요', '경기도에서 90일 넘게 장사했어요'],
-      note: '폐업했다면 같은 사업에서 재기장려금 200만 원을 받을 수 있어요.', links: [['https://ggbaro.kr/web/apply-list.do', '경기바로 공고 보기'], ['tel:1600-8001', '1600-8001']] },
+      note: '폐업했다면 같은 사업에서 재기장려금 200만 원을 받을 수 있어요.', find: '새출발 재기', links: [['https://ggbaro.kr/web/apply-list.do', '경기바로 지원사업 목록'], ['tel:1600-8001', '1600-8001']] },
     '건강보험료 조정': { pill: '폐업 신고 뒤 바로', t: '건강보험료 조정 신청', big: '다음 달부터 줄어요', sub: '가게 소득을 빼고 보험료를 다시 계산해요',
       who: '지역가입자 사장님', when: '폐업 신고 뒤', where: 'The건강보험 앱 · 누리집',
       checks: ['폐업 신고를 했어요 (서류 없이 신청)', '가족 직장 건강보험의 피부양자가 될 수 있는지도 물어봐요'],
@@ -1734,7 +1791,7 @@
   const PCHIP = { think: ['계속 고민', '#e8f3ff', '#1b64da'], close: ['폐업 결심', '#fff4e0', '#b25e00'], restart: ['업종 변경', '#efedff', '#5b45c9'], closed: ['폐업 완료', '#e6f8f1', '#0a7d4a'] };
   function pchip(id) {
     const k = START || PATH, c = PCHIP[k], el = $('pchip');
-    el.classList.toggle('hidden', id === 's0' || !c); if (!c) return;
+    el.classList.toggle('hidden', id === 's0' || id === 'tb' || !c); if (!c) return;
     const svg = (document.querySelector(`#sit [data-p="${k}"] .ic svg`) || { outerHTML: '' }).outerHTML;
     el.style.background = c[1]; el.style.color = c[2];
     el.innerHTML = `${svg}${c[0]}`; el.setAttribute('aria-label', '처음 고른 상황: ' + c[0]);
@@ -2182,13 +2239,13 @@
     // 다음 행동
     const A = {
       stay: ['버티는 방법 보기', '우리 시 지원사업 · 경영 상담 · 업종 전환 힌트', 'shield'],
-      move: ['업종 바꾸기 · 가게 옮기기', '같은 데이터로 바꿀 업종과 옮길 동네 3곳씩', 'swap'],
-      close: ['손해 없이 정리하는 방법', '받을 수 있는 돈과 날짜별 할 일', 'box'],
+      move: ['업종 바꾸기 · 옮기기', '같은 데이터로 바꿀 업종과 옮길 동네 3곳씩', 'swap'],
+      close: ['폐업 정리 플랜', '받을 수 있는 돈과 날짜별 할 일', 'box'],
       calc: ['숫자로 따져 보기', '매출·비용을 넣으면 언제까지 버틸 수 있는지 계산', 'calc'],
-      sell: ['권리금 받고 가게 넘기기', '철거 대신 다음 사장님에게 넘기는 순서 · 세금', 'store']
+      sell: ['가게 넘기기', '철거 대신 다음 사장님에게 넘기는 순서 · 세금', 'store']
     };
     const ord = PATH === 'restart' ? ['move', 'calc', 'stay', 'close'] : level === 2 ? ['calc', 'close', 'sell', 'move', 'stay'] : level === 1 ? ['calc', 'stay', 'move', 'close', 'sell'] : ['stay', 'calc', 'move', 'close'];
-    const AS = { stay: '버티는 방법 (지원사업)', move: '업종이나 자리 바꾸기', close: '손해 없이 정리하는 방법', calc: '숫자로 따져 보기', sell: '권리금 받고 넘기기' };
+    const AS = { stay: '버티는 방법', move: '업종 바꾸기 · 옮기기', close: '폐업 정리 플랜', calc: '숫자로 따져 보기', sell: '가게 넘기기' };
     const alts = ['stay', 'move', 'close', 'sell', 'calc'].filter(k => k !== ord[0] && (k !== 'sell' || PATH !== 'restart'));
     const rr = (k, l, v) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b>${v}</b></div><i class="ch" aria-hidden="true">›</i></button>`;
     const reD = new Date(today); reD.setDate(reD.getDate() + 91);
@@ -2218,6 +2275,7 @@
     if (SUM) { SUM.level = level; SUM.sig = ['아직 해 볼 만해요', '대비가 필요해요', '위험 신호가 많아요'][level]; SUM.word = ['양호', '주의', '위험'][level]; SUM.sigFull = `${SUM.word} (${SUM.sig})`; SUM.rec = recT === 'close' ? '정리하기' : '버티기'; }
     document.querySelectorAll('#tabs button').forEach(x => { if (x.dataset.t === recT) x.insertAdjacentHTML('beforeend', '<span class="rk">추천</span>'); });
   }
+  const NV = 1;
   function goAct(a) {
     if (cur === 's2' || cur === 's6' || cur === 's4' || VIA) VIA = true;
     if (a === 'calc') { renderCalc(); show('s6'); return; }
@@ -2379,7 +2437,7 @@
   function sellRows() {
     const { f, y, n } = SV, fac = f ? Math.max(0, f * (1 - Math.min(y, 5) / 5)) : 0, tot = fac + (n > 0 ? n * 12 : 0);
     $('s7top').innerHTML = tot ? `<div class="tbig"><span class="tk">권리금 어림잡기 · 자리값 빼고</span><h2 style="color:var(--accent)">약 ${man(tot)}</h2><p>세금 8.8% 떼고 ${man(tot * 0.912)} · 협상 전 참고용이에요</p></div>`
-      : `<div class="tbig"><span class="tk">권리금 받고 가게 넘기기</span><h2>계약 끝나기 <span style="color:var(--accent)">6개월 전</span>이<br>열쇠예요</h2><p>숫자를 넣으면 권리금도 어림잡아요</p></div>`;
+      : `<div class="tbig"><span class="tk">가게 넘기기</span><h2>계약 끝나기 <span style="color:var(--accent)">6개월 전</span>이<br>열쇠예요</h2><p>숫자를 넣으면 권리금도 어림잡아요</p></div>`;
     const L = [...$('sTl').querySelectorAll('li')].filter(li => !li.classList.contains('past')).slice(0, 3);
     $('s7todo').innerHTML = `<div class="ttodo"><span class="h">지금 할 일</span>` + L.map((li, i) => `<div class="i"><span>${i + 1}</span><b>${li.querySelector('b').textContent}</b><em>${(li.querySelector('.when') || { textContent: '' }).textContent.replace(/^.* · /, '')}</em></div>`).join('') + '</div>';
     const rr = (k, l, v, sm) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b>${v}</b>${sm ? `<small>${sm}</small>` : ''}</div><i class="ch" aria-hidden="true">›</i></button>`;
@@ -2388,7 +2446,7 @@
       (tot ? pkC('est', 'calc', '권리금 계산 자세히', '시설 · 영업 권리금') : pkC('num', 'calc', '권리금 어림잡기', '숫자 3개 넣기')) +
       pkC('m2', 'idcard', '권리금 계약서 작성 예시', '꼭 넣을 특약', '', 'new') + pkC('m3', 'chat', '건물주에게 새 임차인 소개', '보낼 문자 견본', '', 'new') +
       pkC('m0', 'scale', '건물주가 막으면', '하면 안 되는 4가지') + pkC('m1', 'receipt', '권리금 세금', '8.8% 떼고 받아요') +
-      pkC('close', 'box', '못 넘기게 되면', '손해 없이 정리하기') + `</div><button type="button" class="pedit" data-k="edit">답 고치기</button>`;
+      (NV === 2 ? '' : pkC('close', 'box', '못 넘기게 되면', NV === 1 ? '정리할 때 챙길 것' : '폐업 정리 플랜')) + `</div>` + (NV === 2 ? `<button type="button" class="pgo" data-k="close"><span><small>못 넘기게 되면</small>폐업 정리 플랜으로 가기</span><em>→</em></button>` : '') + `<button type="button" class="pedit" data-k="edit">답 고치기</button>`;
     $('lCal').disabled = $('sIcs').disabled;
     $('s7rows').querySelectorAll('button').forEach(b => b.onclick = () => {
       const k = b.dataset.k;
@@ -2396,6 +2454,7 @@
       if (k === 'est') return openInfo(`<h2>권리금 어림잡기</h2>${$('sEst').innerHTML}`);
       if (k === 'num') return setView('s7', 'q', 3, 'replace');
       if (/^m\d$/.test(k)) { const d = M[+k[1]]; return openInfo(`<h2>${d.querySelector('summary span').childNodes[0].nodeValue}</h2><div class="tli" style="font-size:15px;line-height:1.7">${d.querySelector('.bd').innerHTML}</div>`); }
+      if (k === 'close' && NV === 1) { openInfo(`<h2>못 넘기게 되면</h2><p class="cnote">넘길 분을 못 찾아도, 정리하면서 챙길 수 있는 돈이 있어요.</p>` + [['점포 철거비', 'hammer', '최대 600만 원', '철거 공사 전에 신청'], ['노란우산 폐업 공제금', 'umbrella', '낸 돈 + 이자', '폐업 사유로 청구'], ['전직장려수당', 'brief', '최대 100만 원', '취업 교육 먼저']].map(x => `<button type="button" class="mor" data-sup="${x[0]}"><i>${ic(x[1])}</i><span>${x[0]} <b class="nvb">${x[2]}</b><small>${x[3]}</small></span><em>›</em></button>`).join('') + `<p class="cnote" style="margin-top:12px">폐업 예정일 · 면적 같은 질문 몇 개에 답하면, 날짜별 할 일과 받을 수 있는 돈을 정리해 드려요.</p><button type="button" class="nvgo" id="nvGo">내 정리 플랜 만들기 ›</button>`); $('nvGo').onclick = () => { $('sheet').classList.add('hidden'); goAct('close'); }; return; }
       if (k === 'close') return goAct('close');
       if (k === 'edit') return setView('s7', 'q', 0, 'replace');
     });
@@ -2549,7 +2608,7 @@
       if (SH[kk]) openInfo(SH[kk]);
     });
     if ($('exMine')) $('exMine').onclick = () => { Object.keys(CV).forEach(k => CV[k] = 0); CALC_EX = false; renderCalc(); setView('s6', 'q', 0, 'replace'); };
-    $('cMain').dataset.a = level === 2 ? 'close' : 'stay'; $('cMain').textContent = level === 2 ? '손해 없이 정리하는 방법' : '버티는 방법 보기';
+    $('cMain').dataset.a = level === 2 ? 'close' : 'stay'; $('cMain').textContent = level === 2 ? '폐업 정리 플랜 보기' : '버티는 방법 보기';
     box.querySelectorAll('[data-a3]').forEach(b => b.onclick = () => goAct(b.dataset.a3));
     CALC = { text: `월 매출 ${man(s)} · 비용 ${man(cost)} · 생활비 뺀 월 ${man(net)}${net < 0 && k ? ` · 약 ${Math.floor(k / -net)}개월 버팀(${ymLater(k / -net)})` : ''}${ra ? ` · ${ra.where} ${ra.t} 평균의 ${Math.round(s * 12 / ra.avg * 100)}%` : ''}` };
   }
@@ -2654,7 +2713,7 @@
     return `반경 500m ${name} ${near.length}곳 중 프랜차이즈 ${nf.length}곳(${Math.round(p * 100)}%, 시 평균 ${Math.round(cp * 100)}%, 상호명 기준 추정)`;
   }
 
-  // ---------- 다시 시작: 업종 바꾸기 · 가게 옮기기 ----------
+  // ---------- 다시 시작: 업종 바꾸기 · 옮기기 ----------
   const RS = { biz: [], move: [] };
   // 하던 일과 설비·기술이 비슷해서 옮겨 가기 쉬운 업종
   const EASY = {
@@ -2816,7 +2875,7 @@
       { n: '무료 법률·세무·노무 상담', a: 0, amt: '무료', ok: left(new Date('2026-11-30T00:00:00')) >= 0, off: '2026년 접수 마감',
         d: '중소벤처기업부 간편상담이에요. 계약 해지, 세금, 직원 문제를 정리 전에 물어보세요.', extra: dday('2026-11-30'), go: ['tel:1533-0100', '1533-0100'] },
       { n: '경기도 재기장려금', a: 0, amt: '2027년 공고 예정', later: true, ok: D >= new Date('2025-01-01T00:00:00'), off: '2025년 이후 폐업만',
-        d: '경기도시장상권진흥원이 폐업(예정) 소상공인에게 재기장려금 200만 원과 1:1 컨설팅을 주는 사업이에요. <b>2026년 접수는 선착순 예산이 떨어져 마감됐어요.</b> 2027년 공고가 나오면 경기바로에서 신청하세요. 새출발기금 채무조정을 받았다면 \'새출발 재기 지원\'(폐업 시 200만 원, 소득 기준 있음)도 함께 확인해 보세요.', go: ['https://ggbaro.kr/web/apply-list.do', '경기바로 지원사업 보기'], go2: ['tel:1600-8001', '1600-8001'] }
+        d: '경기도시장상권진흥원이 폐업(예정) 소상공인에게 재기장려금 200만 원과 1:1 컨설팅을 주는 사업이에요. <b>2026년 접수는 선착순 예산이 떨어져 마감됐어요.</b> 2027년 공고가 나오면 경기바로에서 신청하세요. 새출발기금 채무조정을 받았다면 \'새출발 재기 지원\'(폐업 시 200만 원, 소득 기준 있음)도 함께 확인해 보세요.', go: ['https://ggbaro.kr/web/apply-list.do', '경기바로 지원사업 목록'], go2: ['tel:1600-8001', '1600-8001'] }
     ];
     const yes = items.filter(i => i.ok), money = yes.reduce((t, i) => t + i.a, 0), others = yes.filter(i => !i.a && !i.later).length;
     const link = i => `<a class="go${i.go[0].startsWith('tel') ? ' tel' : ''}" href="${i.go[0]}"${i.go[0].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${i.go[1]} ›</a>`;
@@ -2920,6 +2979,7 @@
       [P.dt === 'y' || (P.ln && P.ln !== 'no'), '대출 내역 (기관·잔액·금리·만기)', '은행 앱이나 대출 약정서에서 확인 · 상환 방법을 바꾸거나 채무조정 상담할 때 기관별로 정리해 가요'],
       [1, '사실증명 (총사업자등록내역)', '전직장려수당 신청 때 내요 · 홈택스 발급']
     ].filter(d => d[0]);
+    DOCL = DOCS.map(d => [d[1], d[2], d[3] || '']);
     // 체크한 서류는 이 폰(브라우저)에만 기억해 둔다 — 서류 이름과 체크 여부뿐, 매출·대출 같은 숫자는 저장하지 않는다
     if (!PLAN.done) { PLAN.done = {}; try { Object.assign(PLAN.done, JSON.parse(localStorage.getItem('dg_docs') || '{}')); } catch (e) {} }
     const done = PLAN.done;
@@ -3117,7 +3177,7 @@
     const demol = m2 > 0 ? Math.min(Math.ceil(Math.round(m2 / 3.3058 * 10) / 10) * 20, 600) : 600;
     const items = [
       { n: '점포 철거비', a: demol, ok: closing && Q.ls === 'rent', no: Q.st === 'run' ? '폐업을 정하면 대상' : Q.st === 'old' ? '2023년 이후 폐업만' : '임차 점포만' },
-      { n: '재기사업화 사업화자금(2027년 공고)', a: 2000, ok: Q.st === 'run' && Q.dr === 'y' && Q.op === 'before', no: Q.st !== 'run' ? '운영 중인 가게만' : Q.op === 'after' ? '2024년 이전 개업만' : '매출 10% 감소 시' },
+      { n: '희망리턴 재기사업화', a: 2000, ok: Q.st === 'run' && Q.dr === 'y' && Q.op === 'before', no: Q.st !== 'run' ? '운영 중인 가게만' : Q.op === 'after' ? '2024년 이전 개업만' : '매출 10% 감소 시' },
       { n: '전직장려수당', a: 100, ok: closing, no: Q.st === 'old' ? '2023년 이후 폐업만' : '폐업(예정) 시' },
       { n: '사업정리 컨설팅·법률·채무 조정', a: 0, ok: closing, no: Q.st === 'old' ? '2023년 이후 폐업만' : '폐업(예정) 시' },
       { n: '경기도 사업정리 지원', a: 0, ok: false, no: '2026년 접수 마감 · 2027년 공고 예정' },
@@ -3126,10 +3186,10 @@
     ];
     // 어디서 · 언제 · 무엇을 준비하는지 (2026년 공고 기준)
     const HOW = {
-      '점포 철거비': ['소상공인24 · 희망리턴패키지', '2027년 1월 공고 · 철거 공사 전에 신청', '임대차계약서 · 철거 견적서', 'https://www.sbiz24.kr/#/pbanc', '소상공인24에서 공고 보기'],
-      '재기사업화 사업화자금(2027년 공고)': ['소상공인24 · 희망리턴패키지 재기사업화', '2027년 공고 예정 (2026년은 2.27 마감)', '부가세 신고서 등 매출 감소 자료 · 사업자등록증', 'https://www.sbiz.or.kr/nhrp/pblanc/pblancList.do', '희망리턴 공고 목록 보기'],
+      '점포 철거비': ['소상공인24 · 희망리턴패키지', '2027년 1월 공고 · 철거 공사 전에 신청', '임대차계약서 · 철거 견적서', 'https://www.sbiz24.kr/#/pbanc', '소상공인24 공고 목록'],
+      '희망리턴 재기사업화': ['소상공인24 · 희망리턴패키지 재기사업화', '2027년 공고 예정 (2026년은 2.27 마감)', '부가세 신고서 등 매출 감소 자료 · 사업자등록증', 'https://www.sbiz.or.kr/nhrp/pblanc/pblancList.do', '희망리턴 공고 목록 보기'],
       '전직장려수당': ['소상공인24 · 희망리턴 특화취업 교육', '교육을 마치면 받아요 · 2027년 1월 공고', '폐업사실증명원 · 교육 수료', 'https://www.sbiz24.kr/#/pbanc', '소상공인24에서 교육 신청'],
-      '사업정리 컨설팅·법률·채무 조정': ['소상공인24 · 원스톱 폐업지원', '2027년 1월 공고', '사업자등록증 · 대출 내역', 'https://www.sbiz24.kr/#/pbanc', '소상공인24에서 공고 보기'],
+      '사업정리 컨설팅·법률·채무 조정': ['소상공인24 · 원스톱 폐업지원', '2027년 1월 공고', '사업자등록증 · 대출 내역', 'https://www.sbiz24.kr/#/pbanc', '소상공인24 공고 목록'],
       '무료 법률·세무·노무 상담': ['소상공인 통합콜센터', '2026년 11.30까지 접수', '궁금한 계약서 · 서류', 'tel:1533-0100', '1533-0100 전화하기'],
       '폴리텍 재취업 과정(교육비 무료)': ['가까운 한국폴리텍대학', '2027학년도 2026.11.1 ~ 2027.3월 중순 모집', '신분증 · 희망 과정 고르기', 'https://www.kopo.ac.kr', '폴리텍 모집 과정 보기']
     };
@@ -3137,7 +3197,7 @@
     const yes = items.filter(i => i.ok), money = yes.reduce((t, i) => t + i.a, 0), free = yes.filter(i => !i.a).length;
     const fmt = v => v.toLocaleString() + '만 원';
     box.innerHTML = `<div class="qres"><div class="tot">받을 수 있는 지원금<b>${money ? '최대 ' + fmt(money) : '지원금 대상 아님'}</b>무료 지원 ${free}가지 함께</div>
-      <ul>${items.filter(i => Q.st !== 'run' || i.ok || i.a === 2000 || i.n.startsWith('재기사업화')).map(i => i.ok ? `<li class="ok"><div class="top"><span>${i.n}</span><em>${i.a ? fmt(i.a) : '무료'}</em></div>${supKey(i.n) ? `<button type="button" class="qmore" data-sup="${i.n}" data-amt="${i.a ? fmt(i.a) : ''}" data-m2="${m2 > 0 ? m2 : ''}">누가 · 언제 · 어디서 보기 ›</button>` : howHtml(i)}</li>` : `<li class="no"><span>${i.n}</span><em>${i.no}</em></li>`).join('')}</ul>
+      <ul>${items.filter(i => Q.st !== 'run' || i.ok || i.a === 2000 || i.n.startsWith('희망리턴 재기사업화')).map(i => i.ok ? `<li class="ok"><div class="top"><span>${i.n}</span><em>${i.a ? fmt(i.a) : '무료'}</em></div>${supKey(i.n) ? `<button type="button" class="qmore" data-sup="${i.n}" data-amt="${i.a ? fmt(i.a) : ''}" data-m2="${m2 > 0 ? m2 : ''}">누가 · 언제 · 어디서 보기 ›</button>` : howHtml(i)}</li>` : `<li class="no"><span>${i.n}</span><em>${i.no}</em></li>`).join('')}</ul>
       <small>${Q.st === 'run' ? '' : m2 > 0 ? `철거비는 입력한 ${m2}㎡ 기준이에요.` : '철거비는 한도 600만 원 기준이에요.'} 2026년 공고 기준 예상치이며, 실제 지원은 심사로 정해져요.</small></div>`;
     QRES = { text: `${money ? '최대 ' + fmt(money) : '지원금 대상 아님'} + 무료 지원 ${free}가지 (${yes.map(i => i.n + (i.a ? ' ' + fmt(i.a) : '')).join(', ')})` };
   }
@@ -3203,6 +3263,128 @@
     });
   }
 
+  // ---------- 아래 탭: 홈 · 내 플랜 · 마감 알림 · 더보기 ----------
+  // 내 플랜: 결과 링크와 같은 정보(시·군·업종·위치·고른 답)만 이 휴대폰에 기억. 매출·대출 숫자는 저장하지 않음
+  const MP_KEY = 'dg_myplan'; let DOCL = null;
+
+  function mpGet() { try { return JSON.parse(localStorage.getItem('dg_myplan') || 'null'); } catch (e) { return null; } }
+  function mpSave(scr) { try { if (!SIGUN || !me) return; const h = shareUrl().split('#')[1]; const old = mpGet();
+    localStorage.setItem('dg_myplan', JSON.stringify({ h, scr, docs: DOCL || (old && old.docs) || null, path: PATH, name: PICKED ? $('shopq').value : '', sigun: SIGUN, at: new Date().toISOString().slice(0, 10) })); } catch (e) {} }
+  let TAB = 'home';
+  function tabSync(id) {
+    const on = id === 's0' || id === 'tb';
+    $('tabbar').classList.toggle('hidden', !on); document.body.classList.toggle('tabs-on', on);
+    if (id === 's0') TAB = 'home';
+    $('tabbar').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === TAB));
+    if (['s2', 's3', 's4', 's5', 's6', 's7'].includes(id)) mpSave(id);
+  }
+  const PNAME = { think: '버티는 방법', close: '폐업 정리 플랜', restart: '업종 바꾸기 · 옮기기', closed: '폐업 후 챙길 것' };
+  const SNAME = { s2: '상권 리포트', s3: '업종 바꾸기 · 옮기기', s4: '버티는 방법', s5: '폐업 정리 플랜', s6: '숫자로 따져 보기', s7: '가게 넘기기' };
+  function tabOpen(t) {
+    if (t === 'home') { TAB = 'home'; return show('s0'); }
+    TAB = t; const B = $('tbBody'); let h = '';
+    if (t === 'plan') {
+      const m = mpGet();
+      h = `<h2 class="tbh">내 플랜</h2><p class="tbl">마지막으로 본 결과를 이 휴대폰에 기억해 두었어요.</p>` + (m ? `<div class="mpc"><span class="k">${m.at.replace(/-/g, '.')} 마지막으로 본 화면</span><b>${String(m.name || m.sigun + ' 우리 가게').replace(/[&<>"]/g, '')}</b><small>${m.sigun} · ${SNAME[m.scr] || PNAME[m.path] || ''}</small><button type="button" class="go2" id="mpGo">이어서 보기 ›</button></div>
+        <p class="cnote">기억하는 건 시·군, 업종, 위치, 고른 답뿐이에요. 매출·대출 같은 숫자는 저장하지 않아요.</p><button type="button" class="mpx" id="mpDel">기록 지우기</button>`
+        : `<div class="mpe"><b>아직 본 결과가 없어요</b>홈에서 상황을 고르고 가게를 찾으면<br>여기에 이어서 볼 수 있게 남겨 둬요.</div>`);
+    } else if (t === 'alert') {
+      const L = [['새출발기금 채무조정', '빚 원금 감면 · 폐업해도 신청', '2026-12-31'], ['전직장려수당', '취업 교육 신청', '2026-12-10'], ['무료 법률·세무·노무 상담', '1533-0100', '2026-11-30']];
+      const N = [['점포 철거비', '2027년 1월 공고 예정 · 철거 전에 신청'], ['희망리턴 재기사업화', '2027년 공고 대기 · 2026년은 2.27 마감'], ['경기도 재기장려금', '2027년 공고 예정 · 경기바로'], ['새출발 재기 지원', '채무조정 중이면 · 2027년 공고 대기']];
+      const dl = d => Math.round((new Date(d + 'T00:00:00') - today) / 864e5);
+      const open = L.filter(x => dl(x[2]) >= 0), done = L.filter(x => dl(x[2]) < 0);
+      h = `<h2 class="tbh">마감 알림</h2><p class="tbl">놓치면 못 받는 날짜를 모았어요. 누르면 조건과 신청처가 나와요.</p>
+        <div class="alh">지금 신청할 수 있어요</div>${open.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill">${dl(x[2]) === 0 ? 'D-DAY' : 'D-' + dl(x[2])}</span></button>`).join('') || '<p class="cnote">지금 열려 있는 신청이 없어요.</p>'}
+        <div class="alh">곧 공고가 나와요</div>${N.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill b">예정</span></button>`).join('')}
+        ${done.length ? `<div class="alh">마감됐어요</div>${done.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill g">마감</span></button>`).join('')}` : ''}
+        <p class="cnote" style="margin-top:12px">휴대폰 알림은 보내지 않아요. 폐업 정리 플랜에서 '캘린더에 넣기'를 누르면 하루 전에 휴대폰 캘린더가 알려 줘요.</p>`;
+    } else if (t === 'docs') {
+      const m = mpGet(), base = !(m && m.docs), L = base ? DOCB : m.docs; let dn = {}; try { dn = JSON.parse(localStorage.getItem('dg_docs') || '{}'); } catch (e) {}
+      const n = L.filter(d => dn[d[0]]).length, nx = L.filter(d => !dn[d[0]]).slice(0, 2);
+      h = `<h2 class="tbh">서류함</h2><p class="tbl">정리할 때 쓰는 서류 · 예시 · 문자를 모았어요.</p>
+        <button type="button" class="dbox" id="dbOpen"><div class="dbh"><b>${ic('receipt')}챙길 서류</b><span>${n}/${L.length} 준비</span></div><div class="dbar"><i style="width:${Math.round(n / L.length * 100)}%"></i></div>
+        <div class="dnx">${nx.length ? `다음에 챙길 것 · <b>${nx.map(d => d[0].replace(/ \(.*\)/, '')).join(', ')}</b>` : '다 챙겼어요'}</div><div class="dsub">${base ? '기본 서류 · 정리 플랜을 보면 내 상황에 맞게 바뀌어요' : String(m.name || m.sigun).replace(/[&<>"]/g, '') + ' 정리 플랜에 맞춘 서류'}<em>목록 ›</em></div></button>
+        <div class="alh">작성 예시 · 꼭 볼 곳</div><div class="hsc">${Object.keys(EX).map(k => `<button type="button" class="exc" data-ex="${k}"><i>${ic(EXI[k])}</i><b>${EX[k].t.replace(/ 작성 예시| 청구 예시|에서 꼭 볼 곳/, '')}</b></button>`).join('')}</div>
+        <div class="alh">보낼 문자 견본</div><div class="hsc">${MSGB.map((x, i) => `<button type="button" class="exc" data-mb="${i}"><i>${ic('chat')}</i><b>${x[4]}</b></button>`).join('')}</div>`;
+    } else if (t === 'more') {
+      const row = (k, i, t2, sm) => `<button type="button" class="mor" data-m="${k}"><i>${ic(i)}</i><span>${t2}<small>${sm}</small></span><em>›</em></button>`;
+      h = `<h2 class="tbh">더보기</h2>` + row('tips', 'star', '다음길이 정리한 꿀팁', '먼저 알았으면 좋았을 것 8가지') + row('tel', 'chat', '상담 전화 모음', '통합콜센터 · 경상원 · 노란우산 등') + row('next', 'renew', '앞으로 생길 기능', '5단계 확장 아이디어 11가지 · 아직 준비 중') +
+        row('src', 'receipt', '데이터 출처', '공공데이터 7종 · 기준일') + row('about', 'home', '다음길 소개', '로그인 없이 · 입력한 숫자는 저장하지 않아요');
+    }
+    B.innerHTML = h; show('tb'); $('ttl').textContent = { plan: '내 플랜', alert: '마감 알림', more: '더보기', docs: '서류함' }[t];
+    if ($('mpGo')) $('mpGo').onclick = async () => { const m = mpGet(); history.replaceState(null, '', location.pathname + '#' + m.h); await openShared(true); if (m.scr && m.scr !== cur) show(m.scr); };
+    if ($('mpDel')) $('mpDel').onclick = () => { try { localStorage.removeItem(MP_KEY); } catch (e) {} tabOpen('plan'); };
+    if ($('dbOpen')) $('dbOpen').onclick = () => { const m = mpGet(), L = (m && m.docs) || DOCB; let dn = {}; try { dn = JSON.parse(localStorage.getItem('dg_docs') || '{}'); } catch (e) {}
+      openInfo(`<h2>챙길 서류</h2><p class="cnote" id="dbN">${L.length}가지 중 ${L.filter(d => dn[d[0]]).length}가지 준비 · 체크는 이 휴대폰에만 남아요</p><ul class="docl">${L.map(([nm, tx, g]) => `<li><label><input type="checkbox" data-dd="${nm}"${dn[nm] ? ' checked' : ''}><span>${nm}<small>${tx}</small></span></label>${g && EX[g] ? `<button type="button" class="dex" data-exs="${g}">작성 예시 보기 ›</button>` : ''}</li>`).join('')}</ul>`);
+      const S = $('sumBox');
+      S.querySelectorAll('[data-dd]').forEach(i => i.onchange = () => { let dn = {}; try { dn = JSON.parse(localStorage.getItem('dg_docs') || '{}'); } catch (e) {} if (i.checked) dn[i.dataset.dd] = 1; else delete dn[i.dataset.dd];
+        try { localStorage.setItem('dg_docs', JSON.stringify(dn)); } catch (e) {} if (PLAN.done) PLAN.done[i.dataset.dd] = i.checked;
+        const all = S.querySelectorAll('[data-dd]'), c = [...all].filter(x => x.checked).length; $('dbN').textContent = `${all.length}가지 중 ${c}가지 준비 · 체크는 이 휴대폰에만 남아요`; });
+      S.querySelectorAll('[data-exs]').forEach(b => b.onclick = () => openInfo(`<h2>${EX[b.dataset.exs].t}</h2>` + exIn(b.dataset.exs)));
+      $('infoOk').onclick = () => { closeSheet(); tabOpen('docs'); }; };
+    B.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => openInfo(`<h2>${EX[b.dataset.ex].t}</h2>` + exIn(b.dataset.ex)));
+    B.querySelectorAll('[data-mb]').forEach(b => b.onclick = () => { const x = MSGB[+b.dataset.mb];
+      openInfo(`<h2>${x[0]}</h2><p class="cnote">${x[1]}</p><div class="msg" id="msgB">${x[2]}</div><div class="mcopy"><button type="button" id="msgBc">문자 복사하기</button><span>노란 칸은 고쳐 쓰세요</span></div><p class="mtip">${x[3]}</p>`);
+      $('msgBc').onclick = () => { const t = $('msgB').innerText; if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { $('msgBc').textContent = '복사했어요'; }, () => {}); }; });
+    B.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+      const k = b.dataset.m;
+      if (k === 'tips') return tipsOpen('all');
+      if (k === 'next') return openInfo('<h2>앞으로 생길 기능</h2><span class="xbad">아이디어 단계 · 아직 앱에 없어요</span><p class="cnote">지금 다음길 위에 단계마다 더할 확장 아이디어예요.</p>' + XST.map((x, i) => `<div class="xst"><div class="xsn" style="--c:${x[1]}">${i + 1}</div><div class="xsb"><b class="xsh">${x[0]}</b>${x[2].map(y => `<div class="xid"><i style="color:${x[1]}">${ic(y[1])}</i><span><b>${y[0]}</b><small>${y[2]}</small></span></div>`).join('')}</div></div>`).join('') + '<p class="cnote" style="margin-top:10px">AI · 연결 기능은 판단을 돕는 보조 도구예요. 거래와 법률 판단은 공공 창구와 상담으로 이어요.</p>');
+      if (k === 'tel') return openInfo('<h2>상담 전화 모음</h2>' + TELS.map(x => `<div class="tip1"><b>${x[0]}</b><p>${x[1]}</p><a class="go tel" href="tel:${x[2]}">${x[2]} ›</a></div>`).join(''));
+      if (k === 'src') return openInfo(SRC_HTML); if (0) return openInfo('<h2>데이터 출처</h2><p class="cnote">소상공인시장진흥공단 상가(상권)정보(2026.9.30) · 경기도 행정구역별 상권변화지표(2025년 3분기) · 일반음식점 인허가(2026.11) · 국세청 100대 생활업종(2026.9) · 국세청 생활업종 평균 매출(2024년 귀속) · 소진공 외부지원사업 공고(2026.10.19) · 한국폴리텍 재취업과정(2025)</p><p class="cnote">지원금 금액과 마감은 2026년 공고 기준이에요. 신청 전 공고 원문을 확인하세요.</p>');
+      if (k === 'about') return openInfo(ABOUT_HTML); if (0) return openInfo('<h2>다음길 소개</h2><p class="cnote">장사가 어려워진 경기도 사장님이 가게 이름 하나로 상권을 보고, 버티기 · 바꾸기 · 정리하기 · 넘기기 중 다음 길을 고르도록 돕는 웹 앱이에요. 로그인 없이 쓰고, 입력한 매출 · 대출 숫자는 저장하지 않아요. 내 플랜은 이 휴대폰에만 남아요.</p>');
+    });
+  }
+  const DOCB = [['폐업사실증명원', '폐업신고 후 홈택스나 세무서에서 발급 · 거의 모든 지원 신청에 필요해요', 'close'], ['부가가치세 신고서 (최근 1년)', '홈택스 → 전자신고결과조회 · 매출 감소 증빙에 써요', ''], ['본인 명의 통장 사본', '지원금 · 공제금 받을 계좌', ''], ['사실증명 (총사업자등록내역)', '전직장려수당 신청 때 내요 · 홈택스 발급', '']];
+  const EXI = { close: 'receipt', lease: 'idcard', demol: 'hammer', yu: 'umbrella', sell: 'swap' };
+  const MSGB = [['건물주에게 정리 알리기', '정리하기 30일 전까지 · 문자로 보내면 날짜가 남아요', '안녕하세요, 사장님. <u>[가게 이름]</u> 운영하는 <u>[이름]</u>입니다.\n사정이 생겨 <u>[날짜]</u>에 가게를 정리하려고 합니다.\n원상복구를 어디까지 할지와 보증금 돌려받는 날을 미리 상의드리고 싶습니다. 편하신 날에 가게에서 같이 봐 주실 수 있을까요?', '답장도 문자로 받아 두세요. 원상복구 범위를 말로만 정하면 나중에 다투기 쉬워요.', '건물주에게<br>정리 알리기'],
+    ['직원에게 알리기', '그만두는 날 30일 전까지', '<u>[이름]</u> 씨, 그동안 정말 고마웠어요.\n가게 사정이 어려워 <u>[날짜]</u>까지만 영업하게 됐어요.\n마지막 월급(퇴직금이 있으면 함께)은 그날부터 14일 안에 정리해 드릴게요. 실업급여 받을 수 있게 서류도 제가 챙길게요.', '말로 먼저 전하고, 같은 내용을 문자로 한 번 더 남겨 주세요.', '직원에게<br>알리기'],
+    ['건물주에게 새 임차인 소개하기', '가게를 넘길 때 · 계약 끝나기 6개월 전부터', '안녕하세요, 사장님. <u>[가게 이름]</u> 운영하는 <u>[이름]</u>입니다.\n계약이 끝나기 전에 가게를 이어받을 분을 소개드립니다.\n성함 <u>[ ]</u>, 연락처 <u>[ ]</u>, 하실 업종 <u>[ ]</u>입니다.\n이분과 임대차계약을 맺어 주실 수 있는지 <u>[날짜]</u>까지 답을 부탁드립니다.', '건물주가 거절하면 이유를 문자나 글로 받아 두세요. 권리금 손해배상을 청구할 때 근거가 돼요.', '새 임차인<br>소개하기']];
+  document.querySelectorAll('[data-hl]').forEach(b => b.onclick = () => b.dataset.hl === 'src' ? openInfo(SRC_HTML) : openInfo(ABOUT_HTML));
+  const XST = [['위기 발견', '#e5484d', [['① 먼저 찾아가기', 'map', '동네 신호가 나빠지면 시·군이 먼저 알려요']]],
+    ['살릴 수 있는지 판단', '#f08c00', [['② AI 생존 진단 · 30일 계획', 'calc', '내 가게 비용에서 가장 큰 부담을 짚어요'], ['③ 한 화면 비교', 'scale', '폐업 · 3개월 더 · 양도, 남는 돈을 나란히']]],
+    ['정리한다면 손실 최소화', '#3182f6', [['④ 마지막 정산서 · 회수 순서', 'receipt', '통장에 실제로 얼마가 남는지 한 장에'], ['⑤ 철거 · 집기', 'hammer', '철거 견적과 집기 처분을 한 번에 비교'], ['⑥ 계약서 사진', 'idcard', '찍으면 꼭 볼 곳을 짚어 드려요'], ['⑦ 서류 미리 채우기', 'brief', '표준양식에 넣은 내용을 미리 채워요'], ['⑧ 진행 알림', 'cal', '제출한 뒤 진행 상황을 알려 드려요'], ['⑨ 상담 창구', 'chat', '상담사와 같은 화면을 보며 이어 가요']]],
+    ['가게 이어 주기', '#7c5cff', [['⑩ 인수자 · 예비 창업자 연결 (장기)', 'swap', '가게를 이어받을 분까지 연결해요']]],
+    ['새로운 시작', '#12b886', [['⑪ 다시 일하기 · 재창업 연계', 'renew', '가게 경력을 이력서로, 새 출발 지원까지']]]];
+  const SRC_HTML = '<h2>데이터 출처</h2><p class="cnote">소상공인시장진흥공단 상가(상권)정보(2026.9.30) · 경기도 행정구역별 상권변화지표(2025년 3분기) · 일반음식점 인허가(2026.11) · 국세청 100대 생활업종(2026.9) · 국세청 생활업종 평균 매출(2024년 귀속) · 소진공 외부지원사업 공고(2026.10.19) · 한국폴리텍 재취업과정(2025)</p><p class="cnote">지원금 금액과 마감은 2026년 공고 기준이에요. 신청 전 공고 원문을 확인하세요.</p>';
+  const ABOUT_HTML = '<h2>다음길 소개</h2><p class="cnote">장사가 어려워진 경기도 사장님이 가게 이름 하나로 상권을 보고, 버티기 · 바꾸기 · 정리하기 · 넘기기 중 다음 길을 고르도록 돕는 웹 앱이에요. 로그인 없이 쓰고, 입력한 매출 · 대출 숫자는 저장하지 않아요. 내 플랜과 서류 체크는 이 휴대폰에만 남아요.</p>';
+  const TCAT = { money: ['돈 받기', 'coin', '#12b886'], debt: ['빚 · 대출', 'wallet', '#f08c00'], ins: ['보험 · 연금', 'shield', '#3182f6'], shop: ['가게 · 계약', 'store', '#7c5cff'] };
+  const TIP2 = [['money', '철거 공사 <mark>전에</mark> 신청', ['공사를 시작한 뒤엔 못 받아요', '철거 전후 사진 · 세금계산서 챙기기'], '희망리턴 원스톱폐업지원 공고', '점포 철거비'],
+    ['money', '노란우산은 <mark>폐업</mark>으로 청구', ['해지로 하면 세금이 붙을 수 있어요', '공제금은 압류되지 않아요'], '노란우산공제 안내', '노란우산 폐업 공제금'],
+    ['money', '취업 교육 <mark>먼저</mark> 신청', ['교육을 마쳐야 수당이 나와요'], '희망리턴 특화취업지원 안내', '전직장려수당'],
+    ['debt', '폐업 신고 <mark>전에</mark> 대출 은행에 묻기', ['한꺼번에 갚으라고 할 수 있어요', '안 밀렸다면 나눠 갚는 제도가 있어요'], '정책자금 · 은행권 폐업자 지원 안내', '은행 사업자대출'],
+    ['debt', '대출 문자 링크는 <mark>누르지 않기</mark>', ['기관 · 은행은 문자로 먼저 권하지 않아요', '공식 창구에서만 신청해요'], '금융당국 안내', ''],
+    ['ins', '폐업 신고 <mark>뒤</mark> 건보료 조정', ['안 하면 예전 소득대로 계속 나와요'], '국민건강보험공단 안내', '건강보험료 조정'],
+    ['ins', '소득 없으면 연금 <mark>납부예외</mark>', ['그냥 안 내면 밀린 보험료가 돼요'], '국민연금공단 안내', '국민연금 납부예외'],
+    ['shop', '계약 끝나기 <mark>6개월 전</mark>부터 새 임차인 찾기', ['이 기간에 주선해야 권리금을 지켜요'], '상가건물 임대차보호법', '']];
+  const TSH = [['hammer', '철거비는<br>공사 <mark>전에</mark> 신청'], ['umbrella', '노란우산은<br><mark>폐업</mark>으로 청구'], ['brief', '전직 수당은<br>교육 <mark>먼저</mark>'], ['wallet', '폐업 신고 전<br>대출 은행에 <mark>묻기</mark>'],
+    ['chat', '대출 문자 링크<br><mark>누르지 않기</mark>'], ['shield', '폐업 뒤<br>건보료 <mark>조정</mark>'], ['cal', '소득 없으면<br>연금 <mark>납부예외</mark>'], ['store', '권리금은<br><mark>6개월 전</mark>부터']];
+  function tipsOpen(f) {
+    const chips = [['all', '전체 8']].concat(Object.keys(TCAT).map(k => [k, TCAT[k][0]])).map(c => `<button type="button" class="tch${c[0] === f ? ' on' : ''}" data-tf="${c[0]}">${c[1]}</button>`).join('');
+    const cards = TIP2.map((x, i) => [x, i]).filter(([x]) => f === 'all' || x[0] === f).map(([x, i]) => { const c = TCAT[x[0]];
+      return `<button type="button" class="tcard" data-ti="${i}" style="--c:${c[2]}"><span class="tcat">${c[0]}</span><i>${ic(TSH[i][0])}</i><b>${TSH[i][1]}</b><em>보기 ›</em></button>`; }).join('');
+    openInfo(`<h2>다음길이 정리한 꿀팁</h2><p class="cnote">먼저 알았으면 좋았을 것만 뽑았어요. 카드를 눌러 보세요.</p><div class="tchs">${chips}</div><div class="tgrid">${cards}</div>`);
+    document.querySelectorAll('.tch').forEach(b => b.onclick = () => tipsOpen(b.dataset.tf));
+    document.querySelectorAll('.tcard').forEach(b => b.onclick = () => tipOne(+b.dataset.ti, f));
+  }
+  function tipOne(i, f) {
+    const x = TIP2[i], c = TCAT[x[0]];
+    openInfo(`<div class="tone" style="--c:${c[2]}"><i class="tbig">${ic(TSH[i][0])}</i><span class="tcat">${c[0]} · 꿀팁 ${i + 1}/8</span><h2>${x[1]}</h2><ul>${x[2].map(l => `<li>${l}</li>`).join('')}</ul><small>출처 · ${x[3]}</small>
+      <div class="tbtn">${x[4] ? `<button type="button" class="tmore" data-sup="${x[4]}">금액 · 신청처 자세히 ›</button>` : ''}<button type="button" class="tback" id="tBack">‹ 꿀팁 목록</button></div></div>`);
+    $('tBack').onclick = () => tipsOpen(f);
+  }
+  const TIPS = [['철거 공사 전에 철거비 지원부터', '공사를 시작한 뒤에는 지원을 못 받아요. 철거 전후 사진과 세금계산서도 남겨요.', '희망리턴패키지 원스톱폐업지원 공고'],
+    ['노란우산은 해지 말고 폐업으로 청구', '해지로 처리하면 세금이 붙을 수 있어요. 공제금은 압류되지 않아요.', '노란우산공제 안내'],
+    ['폐업 신고 전에 대출받은 곳에 먼저 묻기', '폐업하면 한 번에 갚으라는 요구를 받을 수 있어요. 밀리지 않았다면 나눠 갚게 해 주는 제도가 있어요.', '소상공인정책자금 · 은행권 폐업자 지원 안내'],
+    ['폐업 신고 뒤 건강보험료 조정 신청', '안 하면 지난 소득대로 보험료가 계속 나와요.', '국민건강보험공단 안내'],
+    ['소득이 없으면 국민연금 납부예외', '그냥 안 내면 밀린 보험료가 돼요.', '국민연금공단 안내'],
+    ['권리금 보호는 계약 끝나기 6개월 전부터', '이 기간에 새 임차인을 주선해야 권리금을 지킬 수 있어요.', '상가건물 임대차보호법'],
+    ['취업 교육을 먼저 신청해야 수당이 나와요', '전직장려수당은 교육을 마쳐야 받아요.', '희망리턴패키지 특화취업지원 안내'],
+    ['대출 바꾸라는 문자 링크는 누르지 않기', '정부 기관이나 은행은 문자 · 전화로 먼저 권하지 않아요. 공식 창구에서만 신청하세요.', '금융당국 안내']];
+  const TELS = [['소상공인 통합콜센터', '지원사업 · 경영 상담 안내', '1533-0100'], ['경기도시장상권진흥원', '경기도 재기장려금 · 새출발 재기 지원', '1600-8001'], ['노란우산공제', '폐업 공제금 청구', '1666-9988'], ['신용회복위원회', '여러 곳 빚 조정 상담', '1600-5500'], ['국민건강보험공단', '건강보험료 조정', '1577-1000'], ['국민연금공단', '납부예외 신청', '1355'], ['대한법률구조공단', '임대차 · 권리금 법률 상담', '132']];
+  document.querySelectorAll('#tabbar button').forEach(b => b.addEventListener('click', () => tabOpen(b.dataset.t)));
+  document.querySelectorAll('#tabbar [data-tic]').forEach(e => e.innerHTML = ic(e.dataset.tic));
+
   // 결과 링크: 주소 뒤에 선택값을 담아 같은 결과를 다시 연다 (서버 저장 없음)
   function shareUrl() {
     const p = new URLSearchParams({
@@ -3212,7 +3394,7 @@
     });
     return location.origin + location.pathname + '#' + p.toString();
   }
-  async function openShared() {
+  async function openShared(noSum) {
     const p = new URLSearchParams(location.hash.slice(1));
     const e = IDX[Number(p.get('g'))]; if (!e || !p.get('c')) return;
     const x = Number(p.get('x')), y = Number(p.get('y')); if (!(x && y)) return;
@@ -3230,7 +3412,7 @@
     renderQuiz();
     $('go').click();
     if (PATH === 'think') show('s4'); else if (PATH === 'restart') { renderRestart(); show('s3'); }
-    openSum();
+    if (!noSum) openSum();
     history.replaceState(null, '', location.pathname);
   }
   if (location.hash.length > 1) openShared();
