@@ -66,6 +66,11 @@
   .soon > b { display: block; font-size: 13px; color: #b56d00; margin-bottom: 6px; }
   .soon div { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; padding: 3px 0; }
   .soon .dday { flex: none; }
+  .soon div { padding: 8px 0; border-top: 1px solid #ffe8c2; } .soon > b + div { border-top: 0; }
+  .soon .sn { flex: 1; min-width: 0; border: 0; background: none; padding: 0; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer; line-height: 1.35; } .soon .sn small { display: block; font-size: 12px; font-weight: 500; color: var(--sub); margin-top: 1px; }
+  .soon .sgo { flex: none; background: var(--accent); color: #fff; border-radius: 10px; padding: 7px 10px; font-size: 13px; font-weight: 800; text-decoration: none; }
+  .soon .newb { font-style: normal; font-size: 10.5px; font-weight: 800; color: #fff; background: #12b886; border-radius: 5px; padding: 1px 5px; margin-right: 5px; vertical-align: 1px; }
+  .soon .snote { margin: 6px 0 0; font-size: 11.5px; color: #8a6d3b; line-height: 1.45; }
   .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 14px; }
   .stats3 div { background: var(--gray); border-radius: 14px; padding: 12px 6px; text-align: center; }
   .stats3 b { display: block; font-size: 19px; font-weight: 800; color: var(--accent); letter-spacing: -0.5px; }
@@ -756,9 +761,10 @@
     </div>
     <p class="muted" id="loadMsg" style="text-align:center;margin:-6px 0 14px">불러오는 중…</p>
     <div class="soon" id="soonBox"><b>지금 신청할 수 있어요</b>
-      <div><span>무료 법률·세무·노무 상담</span><span class="dday" data-end="2026-11-30"></span></div>
-      <div><span>폐업 후 취업 교육 신청 (수당 최대 100만 원)</span><span class="dday" data-end="2026-12-10"></span></div>
-      <div><span>빚 부담 줄이는 새출발기금 신청</span><span class="dday" data-end="2026-12-31"></span></div>
+      <div><button type="button" class="sn" data-sup="무료 법률·세무·노무 상담">무료 법률·세무·노무 상담<small>통합콜센터 전화 상담</small></button><span class="dday" data-end="2026-11-30"></span><a class="sgo" href="tel:1533-0100">전화하기</a></div>
+      <div><button type="button" class="sn" data-sup="전직장려수당">폐업 후 취업 교육 신청<small>수당 최대 100만 원 · 소상공인24</small></button><span class="dday" data-end="2026-12-10"></span><a class="sgo" href="https://www.sbiz.or.kr/nhrp/edc/edcCgjbAbout.do" target="_blank" rel="noopener">신청하기 ›</a></div>
+      <div><button type="button" class="sn" data-sup="새출발기금 채무조정">빚 부담 줄이는 새출발기금<small>원금 · 이자 감면 · 새출발기금 누리집</small></button><span class="dday" data-end="2026-12-31"></span><a class="sgo" href="https://www.newstartfund.or.kr" target="_blank" rel="noopener">신청하기 ›</a></div>
+      <p class="snote">이름을 누르면 누가 · 언제 · 무엇을 준비하는지 먼저 볼 수 있어요. 신청은 기관 공식 누리집에서 해요.</p>
     </div>
     <div class="stats3"><div><b>31개</b><span>경기도 시·군</span></div><div><b>66.6만</b><span>점포 데이터</span></div><div><b>7종</b><span>공공데이터</span></div></div>
     <p class="muted">로그인 없이 써요. 입력한 내용은 저장하지 않아요.<br>상가(상권)정보 2026.9.30 · 경기도 일반음식점 인허가 기록 기준</p>
@@ -1895,7 +1901,28 @@
     if (d < 0) { el.textContent = '마감'; el.classList.add('end'); } else el.textContent = d === 0 ? '오늘 마감' : lab + 'D-' + d;
   });
   document.querySelectorAll('#soonBox .dday.end').forEach(el => el.parentNode.remove());
-  if (!document.querySelector('#soonBox .dday')) $('soonBox').remove();
+  if (!document.querySelector('#soonBox .dday')) $('soonBox').classList.add('hidden');
+  // 새 공고: GitHub Actions가 매일 기업마당 공고를 받아 data/notices.json 으로 저장해요
+  let NOTI = [], NOTI_AT = '';
+  const esc = x => String(x || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const notiOpen = i => { const x = NOTI[i]; openInfo(`<span class="pill">새 공고 · 자동으로 찾음</span><h2 style="margin-top:8px">${esc(x.t)}</h2><p class="cnote">${esc(x.org)}${x.start || x.end ? ' · 접수 ' + esc(x.start) + ' ~ ' + esc(x.end) : ''}</p><p style="font-size:15px;line-height:1.6">다음길이 매일 기업마당 공고에서 '폐업 · 재기 · 사업정리' 같은 단어로 찾아 온 공고예요. <b>누가 받을 수 있는지와 준비 서류는 공고 원문에서 꼭 확인하세요.</b></p><a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">공고 원문 보기 ›</a><p class="cnote" style="margin-top:10px">출처 · 기업마당 지원사업 공고 (${esc(NOTI_AT)} 확인)</p>`); };
+  async function loadNoti() {
+    const srcs = ['https://raw.githubusercontent.com/daineom02-source/daeumgil/main/docs/data/notices.json', 'data/notices.json'];
+    for (const u of srcs) { try { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) continue; const j = await r.json(); if (!j || !Array.isArray(j.items)) continue; NOTI_AT = j.updated || '';
+      const tdy = new Date(); tdy.setHours(0, 0, 0, 0); const known = /새출발기금|무료 법률|간편상담/;
+      NOTI = j.items.filter(x => x && x.t && /^https:\/\//.test(x.url || '') && !known.test(x.t) && (!x.end || new Date(x.end + 'T00:00:00') >= tdy)).slice(0, 5); break; } catch (e) {} }
+    if (!NOTI.length) return;
+    const tdy = new Date(); tdy.setHours(0, 0, 0, 0); const dl = d => Math.round((new Date(d + 'T00:00:00') - tdy) / 864e5);
+    const box = $('soonBox'); box.classList.remove('hidden');
+    const note = box.querySelector('.snote');
+    NOTI.slice(0, 3).forEach((x, i) => { const st = x.start && dl(x.start) > 0, d = x.end ? dl(x.end) : null;
+      const row = document.createElement('div'); row.className = 'auto';
+      row.innerHTML = `<button type="button" class="sn" data-ni="${i}">${esc(x.t)}<small><em class="newb">새 공고</em>${esc(x.org)}</small></button><span class="dday">${st ? (x.start.slice(5).replace('-', '.') + ' 접수') : d === null ? '확인' : d === 0 ? '오늘 마감' : 'D-' + d}</span><a class="sgo" href="${esc(x.url)}" target="_blank" rel="noopener">공고 보기 ›</a>`;
+      box.insertBefore(row, note); });
+    note.insertAdjacentHTML('beforeend', ` '새 공고'는 매일 자동으로 찾아요(${esc(NOTI_AT)} 확인) · 조건은 원문에서 확인하세요.`);
+    box.querySelectorAll('[data-ni]').forEach(b => b.onclick = () => notiOpen(+b.dataset.ni));
+  }
+  loadNoti();
 
   let SUM = null;
   // 지난 마감은 '마감'으로 (발표일 등 나중에 열어도 끝난 날짜를 안내하지 않게)
@@ -3431,6 +3458,7 @@
       const open = L.filter(x => dl(x[2]) >= 0), done = L.filter(x => dl(x[2]) < 0);
       h = `<h2 class="tbh">마감 알림</h2><p class="tbl">놓치면 못 받는 날짜를 모았어요. 누르면 조건과 신청처가 나와요.</p>
         <div class="alh">지금 신청할 수 있어요</div>${open.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill">${dl(x[2]) === 0 ? '오늘 마감' : 'D-' + dl(x[2])}</span></button>`).join('') || '<p class="cnote">지금 열려 있는 신청이 없어요.</p>'}
+        ${NOTI.length ? `<div class="alh">새로 나온 공고 <small style="font-weight:600;color:var(--sub)">· 매일 자동 확인 (${esc(NOTI_AT)})</small></div>${NOTI.map((x, i) => `<button type="button" class="alr" data-ni="${i}"><span class="t"><b>${esc(x.t)}</b><small>${esc(x.org)} · 원문에서 조건 확인</small></span><span class="pill">${x.start && dl(x.start) > 0 ? x.start.slice(5).replace('-', '.') + ' 접수' : x.end ? (dl(x.end) === 0 ? '오늘 마감' : 'D-' + dl(x.end)) : '확인'}</span></button>`).join('')}` : ''}
         <div class="alh">곧 공고가 나와요</div>${N.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill b">예정</span></button>`).join('')}
         ${done.length ? `<div class="alh">마감됐어요</div>${done.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill g">마감</span></button>`).join('')}` : ''}
         <p class="cnote" style="margin-top:12px">휴대폰 알림은 보내지 않아요. 폐업 정리 플랜에서 '캘린더에 넣기'를 누르면 하루 전에 휴대폰 캘린더가 알려 줘요.</p>`;
@@ -3462,6 +3490,7 @@
     B.querySelectorAll('[data-mb]').forEach(b => b.onclick = () => { const x = MSGB[+b.dataset.mb];
       openInfo(`<h2>${x[0]}</h2><p class="cnote">${x[1]}</p><div class="msg" id="msgB">${x[2]}</div><div class="mcopy"><button type="button" id="msgBc">문자 복사하기</button><span>노란 칸은 고쳐 쓰세요</span></div><p class="mtip">${x[3]}</p>`);
       $('msgBc').onclick = () => { const t = $('msgB').innerText; if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { $('msgBc').textContent = '복사했어요'; }, () => {}); }; });
+    B.querySelectorAll('[data-ni]').forEach(b => b.onclick = () => notiOpen(+b.dataset.ni));
     B.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
       const k = b.dataset.m;
       if (k === 'tips') return tipsOpen('all');
