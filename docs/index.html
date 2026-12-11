@@ -638,6 +638,9 @@
   .pwd { margin-left: auto; background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #1b64da; cursor: pointer; }
   .pcal { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; padding: 11px; border: 1px solid #e5e8eb; border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--sub); text-decoration: none; } .pcal svg { width: 16px; height: 16px; }
   .dgh { display: flex; align-items: baseline; gap: 6px; margin: 14px 0 2px; font-size: 14px; font-weight: 800; color: #1b64da; } .dgh:first-child { margin-top: 4px; } .dgh em { font-style: normal; font-size: 11.5px; font-weight: 700; color: #b25e00; background: #fff4e5; border-radius: 6px; padding: 2px 6px; } .dgh small { font-size: 12px; font-weight: 600; color: var(--sub); }
+  .pwl { display: grid; gap: 8px; margin-top: 8px; } .pwl button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; text-align: left; background: #eef5ff; border: 1.5px solid #b9d5ff; border-radius: 12px; padding: 10px 12px; font: inherit; color: var(--ink); cursor: pointer; }
+  .pwl b { font-size: 15px; } .pwl small { grid-column: 1; font-size: 12.5px; color: var(--sub); font-weight: 600; } .pwl em { grid-row: 1 / 3; grid-column: 2; font-style: normal; color: #1b64da; font-weight: 800; }
+  .nnone { display: block; margin-top: 6px; color: var(--sub); }
   .scpath small { display: block; margin-top: 8px; font-size: 12.5px; color: #4e5968; line-height: 1.45; }
   .scl { margin-top: 6px; } .scf { font-size: 13.5px; color: var(--sub); background: #f7f9fb; border-radius: 10px; padding: 8px 11px; margin: 6px 0 0; } .scf b { color: var(--ink); }
   .qmore { display: block; margin-top: 6px; border: 0; background: #fff; color: var(--accent); font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 10px; padding: 8px 11px; cursor: pointer; }
@@ -1820,7 +1823,7 @@
       ckh: '여기서 할 수 있어요', checks: ['지역 · 분야로 지원사업 공고를 골라 볼 수 있어요'], path: ['지원사업 공고', "검색창에 '폐업' 입력", '지역: 경기'],
       links: [['https://www.bizinfo.go.kr', '기업마당으로 가기']] } };
   // 정리 계획표의 할 일 → 어디서 · 어떻게 신청하는지 (지원 카드 · 사이트 카드 내용을 그대로 씀)
-  function planWhere(t) {
+  function planWhere(t, P) {
     const S = k => SUPINFO[k] && Object.assign({ sup: k }, SUPINFO[k]), HT = SITEINFO['https://www.hometax.go.kr'];
     const ht = (path, pnote) => ({ where: '홈택스 · 세무서', path, pnote, links: HT.links });
     if (/철거비/.test(t)) return S('점포 철거비');
@@ -1836,6 +1839,8 @@
     if (/취업 교육/.test(t)) return S('전직장려수당');
     if (/보증서 대출/.test(t)) return S('보증서 대출');
     if (/새출발기금/.test(t)) return S('새출발기금 채무조정');
+    if (/대출 상환 방법/.test(t)) { const M = { sb: '정책자금', gs: '보증서 대출', bk: '은행 사업자대출', cd: '카드론·현금서비스' }, K = String((P && P.ln) || '').split(',').map(v => M[v]).filter(Boolean);
+      return K.length ? { where: K.length > 1 ? '고른 대출마다 물어볼 곳이 달라요' : SUPINFO[K[0]].where, picks: K } : null; }
     return null;
   }
   const SITEMAP = {};
@@ -1977,7 +1982,8 @@
   document.querySelectorAll('#soonBox .dday.end').forEach(el => el.parentNode.remove());
   if (!document.querySelector('#soonBox .dday')) $('soonBox').classList.add('hidden');
   // 새 공고: GitHub Actions가 매일 기업마당 공고를 받아 data/notices.json 으로 저장해요
-  let NOTI = [], NOTI_AT = '';
+  let NOTI = [], NOTI_AT = '', NOTI_OK = false;
+  const notiAt = () => { const m = String(NOTI_AT).match(/^\d{4}-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/); return m ? `${+m[1]}.${+m[2]}${m[3] ? ' ' + m[3] : ''}` : ''; };
   const esc = x => String(x || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const notiOpen = i => { const x = NOTI[i]; const tdy = new Date(); tdy.setHours(0, 0, 0, 0); const dl = d => Math.round((new Date(d + 'T00:00:00') - tdy) / 864e5); const md = d => d ? (+d.slice(5, 7)) + '.' + (+d.slice(8, 10)) : '';
     const host = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
@@ -1993,10 +1999,12 @@
       links }) + `<p class="cnote" style="margin-top:10px">출처 · 기업마당 지원사업 공고 (${esc(NOTI_AT)} 확인)</p>`); };
   async function loadNoti() {
     const srcs = ['https://raw.githubusercontent.com/daineom02-source/daeumgil/main/docs/data/notices.json', 'data/notices.json'];
-    for (const u of srcs) { try { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) continue; const j = await r.json(); if (!j || !Array.isArray(j.items)) continue; NOTI_AT = j.updated || '';
+    for (const u of srcs) { try { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) continue; const j = await r.json(); if (!j || !Array.isArray(j.items)) continue; NOTI_AT = j.updated || ''; NOTI_OK = true;
       const tdy = new Date(); tdy.setHours(0, 0, 0, 0); const known = /새출발기금|무료 법률|간편상담/;
       NOTI = j.items.filter(x => x && x.t && /^https:\/\//.test(x.url || '') && !known.test(x.t) && (!x.end || new Date(x.end + 'T00:00:00') >= tdy)).slice(0, 5); break; } catch (e) {} }
-    if (!NOTI.length) return;
+    if (!NOTI.length) { // 공고 파일은 읽었는데 맞는 공고가 없으면, 없다고 알려 줘요
+      const b = $('soonBox'), n = b && b.querySelector('.snote'); if (NOTI_OK && n && !b.classList.contains('hidden')) n.insertAdjacentHTML('beforeend', ` <span class="nnone">새 공고 · ${notiAt()}에 기업마당 공고를 확인했는데, 새로 나온 폐업 · 재기 공고는 없어요. 매일 아침 다시 찾아요.</span>`);
+      return; }
     const tdy = new Date(); tdy.setHours(0, 0, 0, 0); const dl = d => Math.round((new Date(d + 'T00:00:00') - tdy) / 864e5);
     const box = $('soonBox'); box.classList.remove('hidden');
     const note = box.querySelector('.snote');
@@ -3213,9 +3221,13 @@
         c.closest('.pbt').classList.toggle('dn', c.checked); const all = $('mtot').querySelectorAll('[data-pt]'), k = [...all].filter(x => x.checked).length;
         $('pbN').textContent = `${k}/${all.length} 완료`; $('pbBar').style.width = Math.round(k / all.length * 100) + '%'; });
       $('mtot').querySelectorAll('[data-pn]').forEach(b => b.onclick = () => { const [d, t, x] = ev[+b.dataset.pn];
-        const w = planWhere(t), go = l => `<a class="go${l[0].startsWith('tel') ? ' tel' : ''}" href="${l[0]}"${l[0].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l[1]} ›</a>`;
-        const wh = w ? `<div class="pwh"><small>📍 어디서 하나요</small><b>${w.where}</b>${w.sup ? `<button type="button" class="pwd" data-sup="${w.sup}">조건 · 금액 자세히 ›</button>` : ''}</div>${scPath(w)}<div class="scl">${w.links.map(go).join(' ')}</div>` : '';
-        openInfo(`<div class="sc2c"><h2>${t}</h2><p class="cnote">${fmtD(d)} · ${left(d) < 0 ? '지남' : dd(d)}</p><p style="font-size:16px;line-height:1.65;margin:0 0 4px">${x}</p>${wh}<a class="pcal" href="${gcal(d, t, x)}" target="_blank" rel="noopener">${ic('cal')} 구글 캘린더에 이 일정 넣기</a></div>`); });
+        const w = planWhere(t, P), go = l => `<a class="go${l[0].startsWith('tel') ? ' tel' : ''}" href="${l[0]}"${l[0].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l[1]} ›</a>`;
+        const lm = /임대인에게 알리고/.test(t) && msgs[0] && /건물주/.test(msgs[0][0]) ? msgs[0] : null;
+        const wh = w && w.picks ? `<div class="pwh"><small>📍 어디서 하나요</small><b>${w.where}</b></div><div class="pwl">${w.picks.map(k => `<button type="button" data-sup="${k}"><b>${SUPINFO[k].t}</b><small>${SUPINFO[k].where} · ${SUPINFO[k].big}</small><em>›</em></button>`).join('')}</div>`
+          : w ? `<div class="pwh"><small>📍 어디서 하나요</small><b>${w.where}</b>${w.sup ? `<button type="button" class="pwd" data-sup="${w.sup}">조건 · 금액 자세히 ›</button>` : ''}</div>${scPath(w)}<div class="scl">${w.links.map(go).join(' ')}</div>`
+          : lm ? `<div class="pwh"><small>💬 건물주에게 보낼 문자</small><b>${lm[1]}</b></div><div class="msg" id="msgP" style="margin-top:8px">${lm[2]}</div><div class="mcopy"><button type="button" id="msgPc">문자 복사하기</button><span>노란 칸은 고쳐 쓰세요</span></div>` : '';
+        openInfo(`<div class="sc2c"><h2>${t}</h2><p class="cnote">${fmtD(d)} · ${left(d) < 0 ? '지남' : dd(d)}</p><p style="font-size:16px;line-height:1.65;margin:0 0 4px">${x}</p>${wh}<a class="pcal" href="${gcal(d, t, x)}" target="_blank" rel="noopener">${ic('cal')} 구글 캘린더에 이 일정 넣기</a></div>`);
+        if ($('msgPc')) $('msgPc').onclick = () => { const v = $('msgP').innerText; if (navigator.clipboard) navigator.clipboard.writeText(v).then(() => { $('msgPc').textContent = '복사했어요'; }, () => {}); }; });
     }
     // 챙길 서류 (상황에 맞는 것만)
     const DOCS = docGroups(P, closed, false);
@@ -3536,7 +3548,7 @@
       const open = L.filter(x => dl(x[2]) >= 0), done = L.filter(x => dl(x[2]) < 0);
       h = `<h2 class="tbh">마감 알림</h2><p class="tbl">놓치면 못 받는 날짜를 모았어요. 누르면 조건과 신청처가 나와요.</p>
         <div class="alh">지금 신청할 수 있어요</div>${open.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill">${dl(x[2]) === 0 ? '오늘 마감' : 'D-' + dl(x[2])}</span></button>`).join('') || '<p class="cnote">지금 열려 있는 신청이 없어요.</p>'}
-        ${NOTI.length ? `<div class="alh">새로 나온 공고 <small style="font-weight:600;color:var(--sub)">· 매일 자동 확인 (${esc(NOTI_AT)})</small></div>${NOTI.map((x, i) => `<button type="button" class="alr" data-ni="${i}"><span class="t"><b>${esc(x.t)}</b><small>${esc(x.org)} · 원문에서 조건 확인</small></span><span class="pill">${x.start && dl(x.start) > 0 ? x.start.slice(5).replace('-', '.') + ' 접수' : x.end ? (dl(x.end) === 0 ? '오늘 마감' : 'D-' + dl(x.end)) : '확인'}</span></button>`).join('')}` : ''}
+        ${!NOTI.length && NOTI_OK ? `<div class="alh">새로 나온 공고</div><p class="cnote">지금은 새로 나온 폐업 · 재기 공고가 없어요. 매일 아침 기업마당 공고를 자동으로 확인해요 (${notiAt()} 확인).</p>` : ''}${NOTI.length ? `<div class="alh">새로 나온 공고 <small style="font-weight:600;color:var(--sub)">· 매일 자동 확인 (${esc(NOTI_AT)})</small></div>${NOTI.map((x, i) => `<button type="button" class="alr" data-ni="${i}"><span class="t"><b>${esc(x.t)}</b><small>${esc(x.org)} · 원문에서 조건 확인</small></span><span class="pill">${x.start && dl(x.start) > 0 ? x.start.slice(5).replace('-', '.') + ' 접수' : x.end ? (dl(x.end) === 0 ? '오늘 마감' : 'D-' + dl(x.end)) : '확인'}</span></button>`).join('')}` : ''}
         <div class="alh">곧 공고가 나와요</div>${N.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill b">예정</span></button>`).join('')}
         ${done.length ? `<div class="alh">마감됐어요</div>${done.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill g">마감</span></button>`).join('')}` : ''}
         <p class="cnote" style="margin-top:12px">휴대폰 알림은 보내지 않아요. 폐업 정리 플랜에서 '캘린더에 넣기'를 누르면 하루 전에 휴대폰 캘린더가 알려 줘요.</p>`;
