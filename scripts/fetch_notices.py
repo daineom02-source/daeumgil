@@ -13,6 +13,8 @@ API = 'https://www.bizinfo.go.kr/uss/rss/bizinfoApi.do'
 
 # 제목에 이 단어가 있으면 폐업 · 재기 관련 공고로 봐요
 KEEP = ['폐업', '재기', '희망리턴', '사업정리', '재창업', '점포철거', '철거', '원상복구', '새출발', '전직장려', '재도전', '채무조정']
+# 특정 사건 피해자만 받는 좁은 공고는 빼요 (예: '○○ 피해 소상공인')
+NARROW = re.compile(r'피해')
 # 다른 시·도 공고는 빼요 (경기도와 전국 공고만)
 OTHER = ['서울', '부산', '대구', '인천', '광주', '대전', '울산', '세종', '강원', '충북', '충남', '충청', '전북', '전남', '전라', '경북', '경남', '경상', '제주']
 
@@ -74,6 +76,8 @@ def main():
         url = pick(r, 'pblancUrl', 'link', 'detailPgUrl')
         per = pick(r, 'reqstBeginEndDe', 'reqstDt', 'rceptPd')
         if not t or not any(k in t for k in KEEP):
+            continue
+        if NARROW.search(t):
             continue
         if any(o in (t + ' ' + org) for o in OTHER) and '경기' not in (t + ' ' + org):
             continue
