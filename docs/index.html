@@ -221,7 +221,7 @@
   .stat b { display: block; font-size: 24px; font-weight: 800; line-height: 1.25; }
   .stat div:first-child b { color: var(--accent); }
   .stat span { font-size: 12px; color: var(--sub); }
-  .bars { margin-top: 6px; }
+  .bars, .dbars { margin-top: 6px; } .dbars .bar i { background: #c5cbd2; } .dbars .bar.me { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d1d6db; } .dbars .bar.me { color: var(--ink); font-weight: 700; } .dbars .bar.me i { background: var(--accent); }
   .bar { display: grid; grid-template-columns: 92px 1fr 40px; align-items: center; gap: 10px; font-size: 14px; margin: 8px 0; color: var(--sub); }
   .bar i { display: block; height: 10px; border-radius: 5px; background: var(--gray2); }
   .bar.me { color: var(--ink); font-weight: 700; } .bar.me i { background: var(--accent); }
@@ -839,7 +839,7 @@
     </div>
     <details class="more dongsec"><summary>행정동별 같은 업종 점포 수</summary>
       <p class="muted" id="dongBarsNote" style="margin:0"></p>
-      <div class="bars" id="dongBars"></div>
+      <div class="dbars" id="dongBars"></div>
     </details>
     </details>
     <div class="sect" data-vw="map">
@@ -1660,7 +1660,7 @@
   // ---------- 화면 안의 보기 (토스식: 한 화면에 한 가지) ----------
   const VIEW = {}, VDONE = {};
   const VDEF = { s2: () => 'main', s4: () => VDONE.s4 ? 'res' : 'q', s5: () => VDONE.s5 ? 'res' : 'q', s6: () => VDONE.s6 ? 'res' : 'q', s7: () => VDONE.s7 ? 'res' : 'q' };
-  const VTITLE = { map: '주변 가게 지도', why: '이렇게 판단했어요', money: '받을 수 있는 돈', debt: '대출 정리하는 법', life: '폐업 뒤 생활비', sched: '전체 일정', docs: '챙길 서류', jobs: '다시 일할 곳', tl: '넘기는 순서', talk: '건물주 · 직원에게 알리기', cut: '해지할 것' };
+  const VTITLE = { map: '주변 가게 지도', why: '판단 근거', money: '받을 수 있는 돈', debt: '대출 정리하는 법', life: '폐업 뒤 생활비', sched: '전체 일정', docs: '챙길 서류', jobs: '다시 일할 곳', tl: '넘기는 순서', talk: '건물주 · 직원에게 알리기', cut: '해지할 것' };
   function setView(id, v, k, noPush) {
     const sc = $(id); VIEW[id] = { v, k: k || 0 };
     if (v !== 'q' && ['s2', 's3', 's4', 's5', 's6', 's7'].includes(id)) setTimeout(() => mpSave(id), 0);
