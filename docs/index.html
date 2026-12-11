@@ -692,6 +692,29 @@
   .pbl { display: inline-block; margin-left: 6px; font-style: normal; font-size: 11.5px; font-weight: 800; color: #c2410c; border: 1px solid #f5c29a; background: #fff7ed; border-radius: 6px; padding: 0 5px; vertical-align: 1px; }
   .pbu { display: block; width: 100%; text-align: left; border: 0; background: #fff4f2; border-left: 4px solid #e5484d; border-radius: 14px; padding: 12px 14px; margin: 0 0 10px; font: inherit; color: var(--ink); cursor: pointer; }
   .pbu small { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #e5484d; } .pbu small .ico { width: 15px; height: 15px; } .pbu b { display: block; font-size: 17px; margin: 4px 0 3px; line-height: 1.35; } .pbu span { display: block; font-size: 13.5px; line-height: 1.5; color: #4e5968; }
+  .life p .ps { display: block; } .life p .pm { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.5; margin-bottom: 4px; }
+  .life p .pl { position: relative; padding-left: 12px; font-size: 13.5px; line-height: 1.55; color: #4e5968; margin-top: 3px; } .life p .pl::before { content: ''; position: absolute; left: 2px; top: .7em; width: 4px; height: 4px; border-radius: 50%; background: #b0b8c1; }
+  .life p .psrc { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #d1d6db; font-size: 12px; color: var(--mute); } .life p .psrc::before { content: '출처 · '; font-weight: 700; }
+  .how p { position: relative; padding-left: 14px; } .how p::before { content: ''; position: absolute; left: 3px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  #deep #vWhy { display: none; }
+  .whyc { padding: 12px 14px; margin: 8px 0; cursor: pointer; } .whyc .top { cursor: pointer; } .whyc .top::after { content: '›'; font-size: 20px; color: var(--mute); margin-left: 6px; transition: transform .2s; } .whyc.open .top::after { transform: rotate(90deg); }
+  .whyc .top { justify-content: flex-start; } .whyc .top .tag { margin-left: auto; }
+  .whyc:not(.open) .g3, .whyc:not(.open) .pl, .whyc:not(.open) .psrc { display: none !important; } .whyc:not(.open) p { display: none; } .whyc:not(.open) .pm { font-size: 14px; font-weight: 600; color: #4e5968; margin: 0; }
+  .whyc:not(.open) .pm::after { content: ' 자세히'; color: var(--accent); font-weight: 700; font-size: 13px; }
+  .dongsec { margin-top: 10px; }
+  .whyc .g3 { display: none !important; }
+  .vz { display: grid; grid-template-columns: 86px 1fr; gap: 12px; align-items: center; margin-top: 8px; background: #fff; border-radius: 14px; padding: 10px 12px; }
+  .vzh { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; } .vic { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: #eef0f3; color: #6b7684; } .vic svg { width: 18px; height: 18px; }
+  .vbig { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; color: var(--ink); }
+  .whyc[data-s=bad] .vic { background: #fff0f0; color: #e5484d; } .whyc[data-s=bad] .vbig { color: #e5484d; } .whyc[data-s=good] .vic { background: #e6f8f0; color: #0b8a5f; } .whyc[data-s=good] .vbig { color: #0b8a5f; }
+  .vb2 > div { display: grid; grid-template-columns: 62px 1fr 52px; align-items: center; gap: 6px; font-size: 11.5px; color: var(--sub); margin: 3px 0; } .vb2 > div > i { height: 8px; border-radius: 4px; background: #f2f4f6; overflow: hidden; } .vb2 > div > i > i { display: block; height: 100%; border-radius: 4px; background: var(--accent); } .vb2 .o > i > i { background: #c5cbd2; } .vb2 b { text-align: right; font-size: 12.5px; color: var(--ink); }
+  .whyc[data-s=bad] .vb2 > div:first-child > i > i, .whyc[data-s=bad] .vpc > i > i { background: #e5484d; } .whyc[data-s=good] .vb2 > div:first-child > i > i, .whyc[data-s=good] .vpc > i > i { background: #12b886; }
+  .vty { display: flex; gap: 4px; flex-wrap: wrap; } .vty span { font-size: 11.5px; font-weight: 700; color: var(--mute); background: #f2f4f6; border-radius: 6px; padding: 4px 6px; } .vty span.on { color: #fff; background: #6b7684; } .whyc[data-s=bad] .vty span.on { background: #e5484d; } .whyc[data-s=good] .vty span.on { background: #12b886; }
+  .vpc > i { position: relative; display: block; height: 10px; border-radius: 5px; background: #f2f4f6; } .vpc > i > i { display: block; height: 100%; border-radius: 5px; background: var(--accent); } .vpc em { position: absolute; top: -4px; width: 2px; height: 18px; background: var(--ink); }
+  .vpc small { display: flex; justify-content: space-between; gap: 6px; margin-top: 6px; font-size: 11.5px; color: var(--sub); }
+  .vsum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 6px; } .vsum span { border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 700; } .vsum b { display: block; font-size: 22px; line-height: 1.2; }
+  .vsum .b { background: #fff0f0; color: #e5484d; } .vsum .m { background: #f2f4f6; color: #6b7684; } .vsum .g { background: #e6f8f0; color: #0b8a5f; }
+  .vsbar { display: flex; gap: 3px; height: 8px; margin-bottom: 6px; } .vsbar i { flex: 1; border-radius: 4px; } .vsbar .b { background: #e5484d; } .vsbar .m { background: #c5cbd2; } .vsbar .g { background: #12b886; }
   .tip1 { border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 8px; } .tip1 b { display: block; font-size: 16px; } .tip1 p { margin: 4px 0 0; font-size: 14px; color: var(--sub); } .tip1 small { display: block; margin-top: 6px; font-size: 12px; color: var(--mute); }
 </style>
 </head>
@@ -787,14 +810,16 @@
     <div class="thint" data-vw="main"><span>줄을 누르면 이유가 나와요</span><button type="button" class="say hidden" id="sayBtn" aria-pressed="false">결과 읽어 주기</button></div>
     <div class="tlist" id="vAct" data-vw="main"></div>
     <p class="cnote" id="reNote" data-vw="main" style="margin:2px 0 10px;text-align:center"></p>
-    <details class="deep" id="deep" data-vw="why"><summary><span>근거 자세히 보기<small id="deepNote">지표별 설명과 숫자</small></span></summary>
+    <details class="deep" id="deep" data-vw="why"><summary><span>지표 한눈에<small id="deepNote">지표별 설명과 숫자</small></span></summary>
     <ul class="why" id="vWhy"></ul>
-    <div class="ind">
+    <div class="life ind">
       <div class="top"><span>경쟁 밀집</span><span class="tag" id="denTag"></span></div>
+      <div class="g3"><div><b id="dnMine">-</b><span>내 가게 주변</span></div><div><b id="dnAvg">-</b><span>시 평균</span></div><div><b id="dnR">-</b><span>평균의 몇 배</span></div></div>
       <p id="denText"></p>
     </div>
-    <div class="ind">
+    <div class="life ind" id="chgBox">
       <div class="top"><span>동네 상권 변화</span><span class="tag" id="chgTag"></span></div>
+      <div class="g3" id="chgG3"><div><b id="cgT">-</b><span>상권 유형</span></div><div><b id="cgO">-</b><span>영업 중 가게 평균</span></div><div><b id="cgC">-</b><span>폐업한 가게 평균</span></div></div>
       <p id="chgText"></p>
     </div>
     <div class="life hidden" id="ntsBox">
@@ -803,7 +828,7 @@
       <p id="ntText"></p>
     </div>
     <div class="life hidden" id="frBox">
-      <div class="top"><span>주변 같은 업종 중 프랜차이즈</span><span class="tag w" id="frTag"></span></div>
+      <div class="top"><span>주변 프랜차이즈</span><span class="tag w" id="frTag"></span></div>
       <div class="g3"><div><b id="frN">-</b><span>반경 500m</span></div><div><b id="frP">-</b><span>프랜차이즈 비율</span></div><div><b id="frC">-</b><span>시 평균 비율</span></div></div>
       <p id="frText"></p>
     </div>
@@ -812,11 +837,10 @@
       <div class="g3"><div><b id="lfOpen">-</b><span>3년간 새로 연 곳</span></div><div><b id="lfClose">-</b><span>3년간 문 닫은 곳</span></div><div><b id="lfSurv">-</b><span>3년 넘게 버틴 비율</span></div></div>
       <p id="lfText"></p>
     </div>
-    <div class="sect">
-      <h3>행정동별 같은 업종 점포 수</h3>
+    <details class="more dongsec"><summary>행정동별 같은 업종 점포 수</summary>
       <p class="muted" id="dongBarsNote" style="margin:0"></p>
       <div class="bars" id="dongBars"></div>
-    </div>
+    </details>
     </details>
     <div class="sect" data-vw="map">
       <h3 class="vh">반경 500m 지도</h3>
@@ -832,7 +856,7 @@
       </div>
       <details class="more radlist" id="radListBox"><summary id="radListT">반경 안 같은 업종 가게 보기</summary><ol id="radList"></ol><p class="cnote">상가정보(2026.9.30)에 등록된 상호명 기준이에요. 문을 닫았거나 이름이 바뀐 가게가 있을 수 있어요.</p></details>
     </div>
-    <details class="more" data-vw="why"><summary>신호는 어떻게 계산하나요?</summary>
+    <details class="more how" data-vw="why"><summary>이 결과는 이렇게 판단해요</summary>
       <p>기본 지표 2개(경쟁 밀집, 동네 상권축소)가 모두 해당하면 위험, 하나면 주의, 없으면 양호예요. 보조 지표 3개(같은 업종 사장님 수 감소, 3년 넘게 버틴 가게 비율, 프랜차이즈 비율)까지 합쳐 나쁜 신호가 2개 이상이면 주의로, 기본 지표 하나에 나쁜 신호가 3개 이상이면 위험으로 올려요. 경쟁 밀집은 시 평균의 1.5배 이상(초기값), 동네 상권 변화는 행정동이 '상권축소'일 때 해당이에요.</p>
       <p>'얼마나 버텼나'는 경기도 일반음식점 인허가 기록(문 연 날·문 닫은 날)으로 계산해요. 음식점 업종만 나오고, 휴게음식점으로 등록하는 카페·빵집은 일부만 들어 있어요.</p>
       <p>'같은 업종 사장님 수'는 국세청 100대 생활업종 사업자 현황(2026년 9월, 시군구별)이에요. 개인·법인 사업자 수를 1년 전과 비교해요.</p>
@@ -1636,7 +1660,7 @@
   // ---------- 화면 안의 보기 (토스식: 한 화면에 한 가지) ----------
   const VIEW = {}, VDONE = {};
   const VDEF = { s2: () => 'main', s4: () => VDONE.s4 ? 'res' : 'q', s5: () => VDONE.s5 ? 'res' : 'q', s6: () => VDONE.s6 ? 'res' : 'q', s7: () => VDONE.s7 ? 'res' : 'q' };
-  const VTITLE = { map: '주변 가게 지도', why: '왜 이런 결과인지', money: '받을 수 있는 돈', debt: '대출 정리하는 법', life: '폐업 뒤 생활비', sched: '전체 일정', docs: '챙길 서류', jobs: '다시 일할 곳', tl: '넘기는 순서', talk: '건물주 · 직원에게 알리기', cut: '해지할 것' };
+  const VTITLE = { map: '주변 가게 지도', why: '이렇게 판단했어요', money: '받을 수 있는 돈', debt: '대출 정리하는 법', life: '폐업 뒤 생활비', sched: '전체 일정', docs: '챙길 서류', jobs: '다시 일할 곳', tl: '넘기는 순서', talk: '건물주 · 직원에게 알리기', cut: '해지할 것' };
   function setView(id, v, k, noPush) {
     const sc = $(id); VIEW[id] = { v, k: k || 0 };
     if (v !== 'q' && ['s2', 's3', 's4', 's5', 's6', 's7'].includes(id)) setTimeout(() => mpSave(id), 0);
@@ -1653,6 +1677,7 @@
     if (id === 's2' && v === 'map' && MODE !== 'svg') setTimeout(fitRad, 30);
     if (v === 'q') ({ s4: stayStep, s5: planStep, s6: calcStep, s7: sellStep })[id](k || 0);
     if (v === 'res') ({ s4: stayRows, s5: planRows, s7: sellRows })[id]?.();
+    if (v === 'why') indPretty();
   }
   // '근거 자세히 보기' 화면의 '접기'는 리포트 화면으로 돌아가기
   $('deep').querySelector('summary').addEventListener('click', e => {
@@ -2095,12 +2120,15 @@
     const dense = Math.round(ratio * 10) / 10 >= 1.5; // 화면에 보이는 배수(소수 첫째 자리)와 같은 기준
     $('denTag').textContent = dense ? '해당' : '해당 없음';
     $('denTag').className = 'tag ' + (dense ? 'y' : 'n');
+    $('dnMine').textContent = mine + '곳'; $('dnAvg').textContent = avg.toFixed(1) + '곳'; $('dnR').textContent = ratio.toFixed(1) + '배';
+    { const r1 = Math.round(ratio * 10) / 10; $('denText').dataset.sum = dense ? `${SIGUN} 평균보다 경쟁이 많은 자리예요` : r1 < 1 ? `${SIGUN} 평균보다 경쟁이 덜한 자리예요` : `${SIGUN} 평균보다 조금 많은 편이에요`; $('denText').dataset.skip = '1'; }
     $('denText').textContent = `내 가게 주변 ${mine}곳, 시 평균 ${avg.toFixed(1)}곳으로 평균의 ${ratio.toFixed(1)}배예요. ${SIGUN} ${name} 가운데 주변 경쟁이 많은 쪽 상위 ${pct}%예요.`;
     const dn = city.dongs[Number($('dong').value)], ch = CHG[dn];
     const shrink = !!ch && ch.type === '상권축소';
     const desc = { '상권축소': '오래된 가게는 버티지만, 문 닫는 가게는 일찍 닫는 동네예요.', '정체': '가게들이 오래 영업하고, 닫는 가게도 비교적 오래 버틴 뒤 닫는 동네예요.', '다이나믹': '가게가 자주 열고 닫히며 빠르게 바뀌는 동네예요.', '상권확장': '새 가게가 늘며 상권이 커지는 동네예요.' };
     $('chgTag').textContent = !ch ? '자료 없음' : (shrink ? '해당' : '해당 없음');
     $('chgTag').className = 'tag ' + (!ch ? 'w' : (shrink ? 'y' : 'n'));
+    $('chgG3').classList.toggle('hidden', !ch); if (ch) { $('cgT').textContent = ch.type; $('cgO').textContent = ch.open + '개월'; $('cgC').textContent = ch.closed + '개월'; }
     $('chgText').textContent = !ch ? '이 행정동은 상권변화지표에 없어요.' :
       `${dn}은 '${ch.type}'이에요. ${desc[ch.type] || ''} 운영 중인 가게 평균 영업기간 ${ch.open}개월, 폐업한 가게 ${ch.closed}개월이에요${CHG._city ? `(${SIGUN} ${CHG._city.open}개월 · ${CHG._city.closed}개월)` : ''}. 2025년 3분기 기준이며, 업종 구분 없는 동네 전체 지표예요.`;
     const hits = (dense ? 1 : 0) + (shrink ? 1 : 0);
@@ -2197,6 +2225,7 @@
     $('lifeTag').className = 'tag ' + (near.surv === null ? 'w' : low ? 'y' : 'n');
     VL = { s, low, high, all: all.surv, local: near.surv !== null, cl: near.cl, op: near.op };
     const cafe = name === '카페' ? ' 카페는 대부분 휴게음식점으로 등록해서, 일반음식점으로 등록한 곳만 들어 있어요.' : '';
+    $('lfText').dataset.sum = `지난 3년 반경 500m에서 ${near.op}곳 열고 ${near.cl}곳 닫았어요`; $('lfText').dataset.skip = '1';
     $('lfText').textContent = `반경 500m 안에서 지난 3년 동안 ${name} ${near.op}곳이 문을 열고 ${near.cl}곳이 문을 닫았어요.` +
       (near.cl ? ` 문 닫은 가게는 평균 ${ym(near.avg)} 영업했어요.` : '') +
       (s !== null ? ` 3~6년 전에 문 연 가게 중 3년 넘게 버틴 곳은 ${pct(s)}${near.surv === null ? '(표본이 적어 ' + SIGUN + ' 전체 기준)' : ''}${near.surv !== null && all.surv !== null ? `, ${SIGUN} 전체는 ${pct(all.surv)}` : ''}예요.` : '') +
@@ -2217,10 +2246,46 @@
         <div class="tbar"><div><span>${SIGUN} 같은 업종 평균</span><b>${avg.toFixed(1)}곳</b></div><i><i style="width:${avg / mx * 100}%;background:#c9cfd6"></i></i></div>
         <p class="cnote" style="margin-top:14px">${$('denText').textContent}</p>`;
     } else {
-      const el = key === 'nts' ? $('ntsBox') : key === 'fr' ? $('frBox') : key === 'life' ? $('life') : $('chgText').closest('.ind');
-      h = `<div class="${el.className.replace(/\bhidden\b/, '')}">${strip(el)}</div>`;
+      indPretty();
+      const el = key === 'nts' ? $('ntsBox') : key === 'fr' ? $('frBox') : key === 'life' ? $('life') : $('chgBox');
+      h = `<div class="${el.className.replace(/\bhidden\b/, '')} open">${strip(el)}</div>`;
     }
     openInfo(h + `<p class="cnote" style="margin-top:12px">이 신호 하나만으로 정하지 않아요. 지표 5가지를 같이 봐요 · 상가정보 2026.9.30 기준</p>`);
+  }
+  // 지표 설명: 첫 문장은 굵게, 나머지는 한 줄씩, '기준' 문장은 출처로
+  // 판단 근거: 지표마다 큰 숫자 + 작은 그림
+  function indViz() {
+    const num = id => parseFloat(String(($(id) || {}).textContent || '').replace(/[^0-9.\-]/g, '')) || 0;
+    const st = tagId => { const c = ($(tagId) || {}).className || ''; return /\by\b/.test(c) ? 'bad' : /\bn\b/.test(c) ? 'good' : 'mid'; };
+    const bar2 = (a, al, b, bl, u) => { const m = Math.max(Math.abs(a), Math.abs(b), 0.0001); return `<div class="vb2"><div><span>${al}</span><i><i style="width:${Math.abs(a) / m * 100}%"></i></i><b>${a}${u}</b></div><div class="o"><span>${bl}</span><i><i style="width:${Math.abs(b) / m * 100}%"></i></i><b>${b}${u}</b></div></div>`; };
+    const V = {
+      denText: () => ({ ic: 'store', big: $('dnR').textContent, s: num('dnR') >= 1.5 ? 'bad' : num('dnR') > 1 ? 'mid' : 'good', viz: bar2(num('dnMine'), '내 가게 주변', +num('dnAvg').toFixed(1), '시 평균', '곳') }),
+      chgText: () => { const has = !$('chgG3').classList.contains('hidden'), t = has ? $('cgT').textContent : '자료 없음'; return { ic: 'map', big: t, s: t === '상권축소' ? 'bad' : t === '상권확장' ? 'good' : 'mid', viz: `<div class="vty">${['상권축소', '정체', '다이나믹', '상권확장'].map(x => `<span class="${x === t ? 'on' : ''}">${x}</span>`).join('')}</div>` }; },
+      ntText: () => ({ ic: 'users', big: $('ntC').textContent, s: num('ntC') < -3 ? 'bad' : num('ntC') > 3 ? 'good' : 'mid', viz: bar2(num('ntC'), '우리 시', num('ntG'), '경기도', '%') }),
+      frText: () => { const p = num('frP'), c = num('frC'); return { ic: 'building', big: $('frP').textContent, s: st('frTag') === 'bad' ? 'bad' : 'mid', viz: `<div class="vpc"><i><i style="width:${Math.min(p, 100)}%"></i><em style="left:${Math.min(c, 100)}%"></em></i><small><span>반경 500m</span><span>| 시 평균 ${c}%</span></small></div>` }; },
+      lfText: () => { const p = num('lfSurv'); return { ic: 'clock', big: $('lfSurv').textContent, s: /짧게/.test($('lifeTag').textContent) ? 'bad' : /오래/.test($('lifeTag').textContent) ? 'good' : 'mid', viz: `<div class="vpc"><i><i style="width:${Math.min(p, 100)}%"></i></i><small><span>3년 넘게 버틴 비율</span><span>3년간 열고 ${num('lfOpen')} · 닫고 ${num('lfClose')}</span></small></div>` }; } };
+    let nb = 0, ng = 0, nm = 0;
+    Object.keys(V).forEach(id => { const el = $(id); const c = el && el.closest('.life'); if (!c || c.classList.contains('hidden')) return; const o = V[id]();
+      c.dataset.s = o.s; o.s === 'bad' ? nb++ : o.s === 'good' ? ng++ : nm++;
+      let v = c.querySelector('.vz'); if (!v) { v = document.createElement('div'); v.className = 'vz'; c.querySelector('.top').after(v); }
+      v.innerHTML = `<div class="vzh"><i class="vic">${ic(o.ic)}</i><b class="vbig">${o.big}</b></div>${o.viz}`; });
+    let hb = $('vzSum'); if (!hb) { hb = document.createElement('div'); hb.id = 'vzSum'; $('vWhy').after(hb); }
+    hb.innerHTML = `<div class="vsum"><span class="b"><b>${nb}</b>나쁜 신호</span><span class="m"><b>${nm}</b>보통 · 자료 적음</span><span class="g"><b>${ng}</b>괜찮은 신호</span></div><div class="vsbar">${'<i class="b"></i>'.repeat(nb)}${'<i class="m"></i>'.repeat(nm)}${'<i class="g"></i>'.repeat(ng)}</div>`;
+  }
+  function indPretty() {
+    ['denText', 'chgText', 'ntText', 'frText', 'lfText'].forEach(id => { const c = $(id) && $(id).closest('.life'); if (!c || c.classList.contains('whyc')) return;
+      c.classList.add('whyc'); const t = c.querySelector('.top'); t.setAttribute('role', 'button'); t.tabIndex = 0;
+      const tg = () => { c.classList.toggle('open'); t.setAttribute('aria-expanded', c.classList.contains('open')); }; t.onclick = tg; t.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(); } };
+      c.addEventListener('click', e => { if (!e.target.closest('.top') && !c.classList.contains('open')) tg(); }); });
+    try { indViz(); } catch (e) {}
+    ['denText', 'chgText', 'ntText', 'frText', 'lfText'].forEach(id => { const el = $(id); if (!el || el.querySelector('.ps')) return;
+      const t = el.textContent.trim(); if (!t) return;
+      const S = t.split(/(?<=[요다]\.|\)\.)\s+/).filter(Boolean);
+      const isSrc = x => /기준(이에요|이며|이에요\.)|추정이에요|기준이에요/.test(x) && /(국세청|인허가|상가정보|분기|상호명)/.test(x);
+      const src = S.filter(isSrc), body = S.filter(x => !isSrc(x));
+      const head = el.dataset.sum || body[0] || '', rest = el.dataset.sum ? body.slice(+(el.dataset.skip || 0)) : body.slice(1);
+      el.innerHTML = `<span class="ps pm">${head} </span>` + rest.map(x => `<span class="ps pl">${x} </span>`).join('') + (src.length ? `<span class="ps psrc">${src.join(' ')}</span>` : '');
+    });
   }
   function renderVerdict(o) {
     const { name, mine, ratio, dense, ch, shrink, hits, dn } = o;
@@ -2279,7 +2344,7 @@
     const rr = (k, l, v) => `<button type="button" class="r" data-k="${k}"><span>${l}</span><div><b>${v}</b></div><i class="ch" aria-hidden="true">›</i></button>`;
     const reD = new Date(today); reD.setDate(reD.getDate() + 91);
         const qa = (k, i, l, v) => `<button type="button" data-k="${k}" aria-label="${l} ${v}">${ic(i)}<b>${l}</b><small>${v}</small></button>`;
-    $('vAct').innerHTML = `<div class="qa">` + qa('map', 'map', '주변 지도', `${mine}곳`) + qa('why', 'shield', '왜 이런 결과', `숫자 ${2 + (VN ? 1 : 0) + (VL ? 1 : 0) + (VF ? 1 : 0)}가지`) + qa('alt', 'swap', '다른 길', `${alts.length}가지`) + qa('re', 'cal', '3개월 뒤 다시', `${reD.getMonth() + 1}.${reD.getDate()}`) + `</div>`;
+    $('vAct').innerHTML = `<div class="qa">` + qa('map', 'map', '주변 지도', `${mine}곳`) + qa('why', 'shield', '판단 근거', `숫자 ${2 + (VN ? 1 : 0) + (VL ? 1 : 0) + (VF ? 1 : 0)}가지`) + qa('alt', 'swap', '다른 길', `${alts.length}가지`) + qa('re', 'cal', '3개월 뒤 다시', `${reD.getMonth() + 1}.${reD.getDate()}`) + `</div>`;
     $('reNote').textContent = '';
     $('vAct').querySelectorAll('button').forEach(b => b.onclick = () => {
       // 3개월 뒤 같은 가게로 다시 보도록 휴대폰 캘린더에 일정 하나를 넣는다 (결과 링크에는 매출 숫자가 없음)
@@ -2715,6 +2780,7 @@
     const worse = gg && me_.r < gg.r - 0.02, better = gg && me_.r > gg.r + 0.02;
     $('ntsTag').textContent = me_.r < -0.03 ? '줄어드는 중' : me_.r > 0.03 ? '늘어나는 중' : '큰 변화 없음';
     $('ntsTag').className = 'tag ' + (me_.r < -0.03 ? 'y' : me_.r > 0.03 ? 'n' : 'w');
+    $('ntText').dataset.sum = `1년 새 ${Math.abs(d).toLocaleString()}명 ${d < 0 ? '줄었어요' : d > 0 ? '늘었어요' : '그대로예요'}${gg ? (worse ? ' · 경기도보다 빨라요' : better ? ' · 경기도보다 나아요' : ' · 경기도와 비슷해요') : ''}`; $('ntText').dataset.skip = '1';
     $('ntText').textContent = `${SIGUN}에서 ${t} 사업자는 ${me_.n.toLocaleString()}명으로, 1년 전보다 ${Math.abs(d).toLocaleString()}명 ${d < 0 ? '줄었어요' : d > 0 ? '늘었어요' : '그대로예요'}(${sgn(me_.r)}).` +
       (gg ? ` 경기도 전체는 ${sgn(gg.r)}${worse ? '라서, 우리 시가 더 빠르게 줄고 있어요.' : better ? '라서, 우리 시는 상대적으로 나은 편이에요.' : '로 비슷해요.'}` : '') +
       (t !== name ? ` 국세청 통계에서는 ${name}${ga(name)} '${t}'에 포함돼요.` : '') + ` 국세청 100대 생활업종(${NTS.asof}) 기준이에요.`;
@@ -2736,6 +2802,7 @@
     $('frTag').className = 'tag ' + (hi ? 'y' : lo ? 'n' : 'w');
     const bc = {}; nf.forEach(i => { const b = FMETA.brands[FRB.get(i)]; bc[b] = (bc[b] || 0) + 1; });
     const top = Object.entries(bc).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    $('frText').dataset.sum = hi ? '브랜드 가게가 많은 자리예요' : lo ? '개인 가게끼리 경쟁하는 자리예요' : '프랜차이즈 비율이 시 평균과 비슷해요'; $('frText').dataset.skip = '0';
     $('frText').textContent = `반경 500m ${name} ${near.length}곳 중 ${nf.length}곳이 프랜차이즈로 보여요` +
       (top.length ? ` (${top.map(([b, n]) => b + (n > 1 ? ' ' + n + '곳' : '')).join(', ')})` : '') + '. ' +
       (hi ? '브랜드 가게와 가격·홍보로 경쟁해야 하는 자리예요. ' : lo ? '개인 가게끼리 경쟁하는 자리예요. ' : '') +
