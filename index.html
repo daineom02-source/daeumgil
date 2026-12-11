@@ -1698,7 +1698,7 @@
     const a = l => `<a class="go${l[0].startsWith('tel') ? ' tel' : ''}" href="${l[0]}"${l[0].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l[1]} ›</a>`;
     return `<div class="sc2c"><span class="scp">${o.pill}</span><h2>${o.t}</h2><div class="scbig">${o.big}</div><p class="scsub">${o.sub}</p>
       <div class="scg">${chip('👤', '누가', o.who)}${chip('📅', '언제', o.when)}${chip('📍', '어디서', o.where)}</div>
-      <div class="scck"><b>이런 분이 받아요</b>${o.checks.map(c => `<div><i></i>${c}</div>`).join('')}</div>
+      ${o.checks && o.checks.length ? `<div class="scck"><b>${o.ckh || '이런 분이 받아요'}</b>` : '<div class="scck" style="display:none">'}${(o.checks || []).map(c => `<div><i></i>${c}</div>`).join('')}</div>
       ${o.warn ? `<div class="scw">⚠️ ${o.warn}</div>` : ''}${o.note ? `<p class="scn">${o.note}</p>` : ''}
       ${o.find ? `<p class="scf">목록에서 <b>'${o.find}'</b>을(를) 찾으세요. 2027년 공고가 나오면 이 목록에 올라와요.</p>` : ''}<div class="scl">${o.links.map(a).join(' ')}</div></div>`;
   }
@@ -1779,6 +1779,43 @@
     const t = e.target.closest('[data-sup]'); if (!t) return;
     e.preventDefault(); supOpen(t.dataset.sup, t.dataset.amt, parseFloat(t.dataset.m2));
   });
+  // 바깥 정책 사이트로 나가기 전에, 앱 안에서 먼저 내용을 보여 줘요 (카드 안의 버튼은 바로 이동)
+  const SITEINFO = {
+    'https://www.hometax.go.kr': { pill: '국세청 사이트', t: '홈택스', big: '폐업 신고', sub: '폐업 신고 · 폐업사실증명원 발급 · 부가세 신고',
+      who: '사업자 본인', when: '폐업하는 날 (부가세는 다음 달 25일까지)', where: '홈택스 · 세무서',
+      ckh: '여기서 할 수 있어요', checks: ['공동인증서나 간편인증으로 로그인해요', "로그인 뒤 '휴폐업 신고' 메뉴에서 폐업 신고를 해요", '신고하면 폐업사실증명원을 바로 뽑을 수 있어요 · 지원 신청에 거의 다 필요해요'],
+      note: '세무서에 직접 가도 돼요 · 국세상담센터 126', links: [['https://www.hometax.go.kr', '홈택스로 가기'], ['tel:126', '126']] },
+    'https://www.klac.or.kr': { pill: '법률 상담 기관', t: '대한법률구조공단', big: '무료 법률 상담', sub: '전화 132 · 가까운 지부 방문',
+      who: '법률 상담이 필요한 누구나', when: '분쟁이 생겼을 때 · 소송 전에', where: '대한법률구조공단 · 132',
+      ckh: '이런 걸 물어볼 수 있어요', checks: ['권리금 · 보증금 · 원상복구 같은 임대차 다툼', '상가건물임대차분쟁조정위원회 조정 신청 방법'],
+      note: '상담 전 준비: 임대차계약서 · 건물주와 주고받은 문자', links: [['https://www.klac.or.kr', '대한법률구조공단으로 가기'], ['tel:132', '132']] },
+    'https://www.gg.go.kr': { pill: '경기도 사이트', t: '경기 재도전학교', big: '재기 프로그램', sub: '경기도가 운영하는 재창업 · 재취업 교육',
+      who: '폐업했거나 재기를 준비하는 경기도 소상공인', when: '공고가 나올 때', where: '경기도 누리집',
+      ckh: '이런 걸 해요', checks: ['합숙 교육과 전문가 컨설팅', '재창업 · 재취업 준비'],
+      note: "경기도 누리집 검색창에 '재도전학교'를 입력해 공고를 찾으세요.", links: [['https://www.gg.go.kr', '경기도 누리집으로 가기']] },
+    'https://tasis.nts.go.kr/websquare/websquare.html?w2xPath=/cm/index.xml': { pill: '국세청 통계', t: '국세통계포털 · 생활업종 통계', big: '업종 평균 매출', sub: '시·군 · 업종별 사업자 수와 평균 매출',
+      who: '누구나 (로그인 없음)', when: '언제든', where: '국세통계포털',
+      ckh: '여기서 볼 수 있어요', checks: ['시·군과 업종을 고르면 평균 연매출을 볼 수 있어요', '사업자가 20명 이하인 업종은 공개되지 않아요'],
+      links: [['https://tasis.nts.go.kr/websquare/websquare.html?w2xPath=/cm/index.xml', '국세통계포털로 가기']] },
+    'https://www.bizinfo.go.kr': { pill: '중소벤처기업부 사이트', t: '기업마당', big: '지원사업 공고', sub: '중앙부처 · 지자체 · 유관기관 공고를 한곳에',
+      who: '누구나', when: '언제든', where: '기업마당',
+      ckh: '여기서 할 수 있어요', checks: ['지역 · 분야로 지원사업 공고를 골라 볼 수 있어요', "검색창에 '소상공인'이나 '폐업'을 넣어 보세요"],
+      links: [['https://www.bizinfo.go.kr', '기업마당으로 가기']] } };
+  const SITEMAP = {};
+  SITEINFO['https://www.sbiz.or.kr/nhrp/edc/stupAbout.do?pageGubun=1'] = { pill: '2026년 마감 · 2027년 1월 공고 예정', t: '희망리턴 재기사업화 (재창업 · 업종전환)', big: '최대 2,000만 원', sub: '교육 · 컨설팅 + 사업화 자금 (자부담 있음)',
+    who: '폐업 후 다시 창업하거나 업종을 바꾸려는 소상공인', when: '2027년 공고 때', where: '희망리턴패키지',
+    checks: ['폐업한 뒤 아직 새 사업자등록을 하지 않았어요', '또는 전과 다른 업종으로 다시 시작하려고 해요'],
+    note: '자세한 조건은 2027년 공고문에서 확인하세요.', links: [['https://www.sbiz.or.kr/nhrp/edc/stupAbout.do?pageGubun=1', '희망리턴패키지로 가기']] };
+  const normU = u => String(u || '').replace(/\/+$/, '');
+  const URL2SUP = (() => { const m = {}; Object.keys(SUPINFO).forEach(k => (SUPINFO[k].links || []).forEach(l => { if (/^https?:/.test(l[0])) m[normU(l[0])] = m[normU(l[0])] || k; })); return m; })();
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="http"]'); if (!a || a.closest('.sc2c') || a.closest('[data-direct]')) return;
+    if (a.dataset.ni !== undefined) { e.preventDefault(); notiOpen(+a.dataset.ni); return; }
+    const near = (a.closest('details, li, .mrow') || { querySelector: () => null }).querySelector('[data-sup]'), nk = near && SUPINFO[near.dataset.sup] && (SUPINFO[near.dataset.sup].links || []).some(l => normU(l[0]) === normU(a.getAttribute('href'))) ? near.dataset.sup : '';
+    const u = normU(a.getAttribute('href')), k = nk || SITEMAP[a.getAttribute('href')] || URL2SUP[u], si = SITEINFO[u] || SITEINFO[a.getAttribute('href')];
+    if (k && SUPINFO[k]) { e.preventDefault(); supOpen(k); return; }
+    if (si) { e.preventDefault(); openInfo(supCard(si)); }
+  }, true);
   function openInfo(html) {
     $('sumBox').innerHTML = `<div class="tsheet">${html}<button type="button" class="btn ok" id="infoOk">확인</button></div>`;
     $('infoOk').onclick = () => closeSheet();
@@ -1905,7 +1942,18 @@
   // 새 공고: GitHub Actions가 매일 기업마당 공고를 받아 data/notices.json 으로 저장해요
   let NOTI = [], NOTI_AT = '';
   const esc = x => String(x || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const notiOpen = i => { const x = NOTI[i]; openInfo(`<span class="pill">새 공고</span><h2 style="margin-top:8px">${esc(x.t)}</h2><p class="cnote">${esc(x.org)}${x.start || x.end ? ' · 접수 ' + esc(x.start) + ' ~ ' + esc(x.end) : ''}</p><p style="font-size:15px;line-height:1.6">다음길이 매일 기업마당 공고에서 '폐업 · 재기 · 사업정리' 같은 단어로 찾아 온 공고예요. <b>누가 받을 수 있는지와 준비 서류는 공고 원문에서 꼭 확인하세요.</b></p><a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">공고 원문 보기 ›</a><p class="cnote" style="margin-top:10px">출처 · 기업마당 지원사업 공고 (${esc(NOTI_AT)} 확인)</p>`); };
+  const notiOpen = i => { const x = NOTI[i]; const tdy = new Date(); tdy.setHours(0, 0, 0, 0); const dl = d => Math.round((new Date(d + 'T00:00:00') - tdy) / 864e5); const md = d => d ? (+d.slice(5, 7)) + '.' + (+d.slice(8, 10)) : '';
+    const host = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
+    const SITE = { 'sbiz24.kr': '소상공인24', 'www.sbiz24.kr': '소상공인24', 'www.sbiz.or.kr': '희망리턴패키지', 'hope.sbiz.or.kr': '희망리턴패키지', 'ggbaro.kr': '경기바로', 'www.ggbaro.kr': '경기바로', 'www.newstartfund.or.kr': '새출발기금' };
+    const where = x.apply ? (SITE[host(x.apply)] || host(x.apply).replace(/^www\./, '')) : (x.org || '공고 원문');
+    const tel = (String(x.ask || '').match(/\b(1\d{3}-\d{4}|0\d{1,2}-\d{3,4}-\d{4})\b/) || [])[1];
+    const st = x.start && dl(x.start) > 0, d = x.end ? dl(x.end) : null;
+    const links = []; if (x.apply) links.push([esc(x.apply), '신청하러 가기']); links.push([esc(x.url), '기업마당 공고 원문']); if (tel) links.push(['tel:' + tel, tel]);
+    openInfo(supCard({ pill: '새 공고', t: esc(x.t), big: st ? md(x.start) + ' 접수 시작' : d === null ? '접수 중' : d < 0 ? '마감' : d === 0 ? '오늘 마감' : 'D-' + d,
+      sub: esc(x.org) + (x.field ? ' · ' + esc(x.field) : ''), who: esc(x.who) || '공고문 확인', when: x.start || x.end ? '접수 ' + md(x.start) + ' ~ ' + md(x.end) : '공고문 확인', where: esc(where),
+      ckh: '무엇을 지원하나요', checks: String(x.sum || '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 4).map(esc),
+      warn: '누가 받을 수 있는지와 준비 서류는 <b>공고 원문</b>에서 꼭 확인하세요.', note: [x.how ? '신청 방법 · ' + esc(x.how) : '', x.ask ? '문의 · ' + esc(x.ask) : ''].filter(Boolean).join('<br>'),
+      links }) + `<p class="cnote" style="margin-top:10px">출처 · 기업마당 지원사업 공고 (${esc(NOTI_AT)} 확인)</p>`); };
   async function loadNoti() {
     const srcs = ['https://raw.githubusercontent.com/daineom02-source/daeumgil/main/docs/data/notices.json', 'data/notices.json'];
     for (const u of srcs) { try { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) continue; const j = await r.json(); if (!j || !Array.isArray(j.items)) continue; NOTI_AT = j.updated || '';
@@ -1917,10 +1965,10 @@
     const note = box.querySelector('.snote');
     NOTI.slice(0, 3).forEach((x, i) => { const st = x.start && dl(x.start) > 0, d = x.end ? dl(x.end) : null;
       const row = document.createElement('div'); row.className = 'auto';
-      row.innerHTML = `<button type="button" class="sn" data-ni="${i}">${esc(x.t)}<small><em class="newb">새 공고</em>${esc(x.org)}</small></button><span class="dday">${st ? (x.start.slice(5).replace('-', '.') + ' 접수') : d === null ? '확인' : d === 0 ? '오늘 마감' : 'D-' + d}</span><a class="sgo" href="${esc(x.url)}" target="_blank" rel="noopener">공고 보기 ›</a>`;
+      row.innerHTML = `<button type="button" class="sn" data-ni="${i}">${esc(x.t)}<small><em class="newb">새 공고</em>${esc(x.org)}</small></button><span class="dday">${st ? (x.start.slice(5).replace('-', '.') + ' 접수') : d === null ? '확인' : d === 0 ? '오늘 마감' : 'D-' + d}</span><a class="sgo" href="${esc(x.url)}" data-ni="${i}" target="_blank" rel="noopener">공고 보기 ›</a>`;
       box.insertBefore(row, note); });
     note.insertAdjacentHTML('beforeend', ` '새 공고'는 매일 자동으로 찾아요(${esc(NOTI_AT)} 확인) · 조건은 원문에서 확인하세요.`);
-    box.querySelectorAll('[data-ni]').forEach(b => b.onclick = () => notiOpen(+b.dataset.ni));
+    box.querySelectorAll('button[data-ni]').forEach(b => b.onclick = () => notiOpen(+b.dataset.ni));
   }
   loadNoti();
 
