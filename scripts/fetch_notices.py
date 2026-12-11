@@ -44,6 +44,16 @@ def items_of(obj):
     return []
 
 
+def clean(x, n):
+    """HTML 태그 · 공백을 정리하고 n자로 줄여요."""
+    x = re.sub(r'<br\s*/?>|</p>|</li>', '\n', x or '', flags=re.I)
+    x = re.sub(r'<[^>]+>', '', x)
+    x = re.sub(r'&nbsp;|&#160;', ' ', x).replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>').replace('&quot;', '"')
+    x = re.sub(r'[ \t]+', ' ', x)
+    x = re.sub(r'\s*\n\s*', '\n', x).strip()
+    return x if len(x) <= n else x[:n].rstrip() + '…'
+
+
 def dates(s):
     """'20261201 ~ 20261231' · '2026-12-01 ~ 2026-12-31' 같은 접수기간에서 시작 · 끝 날짜를 꺼내요."""
     ds = re.findall(r'(20\d{2})[.\-/]?(\d{2})[.\-/]?(\d{2})', s or '')
@@ -74,10 +84,16 @@ def main():
         t = pick(r, 'pblancNm', 'title', 'bizPbancNm')
         org = pick(r, 'jrsdInsttNm', 'excInsttNm', 'author', 'pbancNtrpNm')
         url = pick(r, 'pblancUrl', 'link', 'detailPgUrl')
+        who = clean(pick(r, 'trgetNm'), 120)
+        summ = clean(pick(r, 'bsnsSumryCn', 'description'), 500)
+        how = clean(pick(r, 'reqstMthPapersCn'), 300)
+        ask = clean(pick(r, 'refrncNm'), 150)
+        apply = pick(r, 'rceptEngnHmpgUrl')
+        field = pick(r, 'pldirSportRealmLclasCodeNm', 'lcategory')
         per = pick(r, 'reqstBeginEndDe', 'reqstDt', 'rceptPd')
         if not t or not any(k in t for k in KEEP):
             continue
-        if NARROW.search(t):
+        if NARROW.search(t) or NARROW.search(who):
             continue
         if any(o in (t + ' ' + org) for o in OTHER) and '경기' not in (t + ' ' + org):
             continue
@@ -91,7 +107,15 @@ def main():
         if t in seen:
             continue
         seen.add(t)
-        out.append({'t': t, 'org': org, 'start': s, 'end': e, 'url': url})
+        it = {'t': t, 'org': org, 'start': s, 'end': e, 'url': url}
+        if who: it['who'] = who
+        if summ: it['sum'] = summ
+        if how: it['how'] = how
+        if ask: it['ask'] = ask
+        if field: it['field'] = field
+        if apply.startswith('https://') or apply.startswith('http://'):
+            it['apply'] = apply.replace('http://', 'https://', 1)
+        out.append(it)
     out.sort(key=lambda x: x['end'] or '9999')
     doc = {'updated': datetime.now(KST).strftime('%Y-%m-%d %H:%M'), 'source': '기업마당 지원사업 공고 API', 'items': out[:20]}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
