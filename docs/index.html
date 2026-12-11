@@ -637,6 +637,7 @@
   .pwh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 12px 0 0; } .pwh small { flex-basis: 100%; font-size: 12.5px; font-weight: 700; color: var(--sub); } .pwh b { font-size: 16px; }
   .pwd { margin-left: auto; background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #1b64da; cursor: pointer; }
   .pcal { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; padding: 11px; border: 1px solid #e5e8eb; border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--sub); text-decoration: none; } .pcal svg { width: 16px; height: 16px; }
+  .dgh { display: flex; align-items: baseline; gap: 6px; margin: 14px 0 2px; font-size: 14px; font-weight: 800; color: #1b64da; } .dgh:first-child { margin-top: 4px; } .dgh small { font-size: 12px; font-weight: 600; color: var(--sub); }
   .scpath small { display: block; margin-top: 8px; font-size: 12.5px; color: #4e5968; line-height: 1.45; }
   .scl { margin-top: 6px; } .scf { font-size: 13.5px; color: var(--sub); background: #f7f9fb; border-radius: 10px; padding: 8px 11px; margin: 6px 0 0; } .scf b { color: var(--ink); }
   .qmore { display: block; margin-top: 6px; border: 0; background: #fff; color: var(--accent); font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 10px; padding: 8px 11px; cursor: pointer; }
@@ -1705,8 +1706,8 @@
   // 근거·비교는 눌렀을 때만 아래에서 올라오는 시트로
   // 지원 요약 카드: 큰 금액 · 누가/언제/어디서 · 조건 체크 · 주의 · 공고 원문 (글을 줄여 한눈에)
   function scPath(o) { const P = o.path || (o.find ? ['공고 목록 열기', `'${o.find}' 찾기`] : null); const pn = o.path ? (o.pnote || '') : o.find ? '2027년 공고가 나오면 이 목록에 올라와요.' : '';
-        const D = o.docs || [], BX = (() => { try { const m = mpGet(); return ((m && m.docs) || DOCB).map(x => x[0]); } catch (e) { return []; } })(), inBox = d => DBOX.some(b => d.startsWith(b) && BX.some(x => x.startsWith(b))), anyBox = D.some(inBox);
-        const dh = D.length ? `<div class="scdoc"><b>📎 준비 서류</b><ul>${D.map(d => `<li>${d}${inBox(d) ? '<em>서류함</em>' : ''}</li>`).join('')}</ul>${anyBox ? '<button type="button" class="scbox" data-boxgo="1">서류함에서 챙겼는지 체크하기 ›</button>' : ''}</div>` : '';
+        const D = o.docs || [], anyBox = o.dg && (() => { try { const m = mpGet(); return ((m && m.docs) || DOCB).some(x => x[3] === o.dg); } catch (e) { return false; } })();
+        const dh = D.length ? `<div class="scdoc"><b>📎 준비 서류</b><ul>${D.map(d => `<li>${d}</li>`).join('')}</ul>${anyBox ? '<button type="button" class="scbox" data-boxgo="1">서류함에도 있어요 · 챙겼는지 체크하기 ›</button>' : ''}</div>` : '';
         return P || D.length ? `<div class="scpath">${P ? `<b>📋 신청 순서</b><div class="scst">${P.map((x, i) => `<span><em>${i + 1}</em>${x}</span>`).join('<i>›</i>')}</div>${pn ? `<small>${pn}</small>` : ''}` : ''}${dh}</div>` : ''; }
   function supCard(o) {
     const chip = (e, k, v) => `<div class="scc"><span class="sce">${e}</span><small>${k}</small><b>${v}</b></div>`;
@@ -1718,26 +1719,25 @@
       ${scPath(o)}<div class="scl">${o.links.map(a).join(' ')}</div></div>`;
   }
   // 지원 요약 카드 내용 (2026년 공고 기준 · 매년 1월 공고 때 확인)
-  // 서류함(챙길 서류)에 들어 있는 서류 이름 — 지원 카드의 준비 서류와 맞춰 '서류함' 표시를 붙여요
-  const DBOX = ['폐업사실증명원', '부가가치세 신고서', '본인 명의 통장 사본', '임대차계약서', '철거 견적서', '철거 전·후 사진', '노란우산 공제금 청구서', '매출 감소 자료', '대출 내역', '사실증명'];
+  document.addEventListener('click', e => { const di = e.target.closest('input.dateinp'); if (di) try { di.showPicker(); } catch (er) {} });
   document.addEventListener('click', e => { if (e.target.closest('[data-boxgo]')) { closeSheet(); tabOpen('docs'); } });
   const SUPINFO = {
     '점포 철거비': { pill: '2027년 1월 공고 예정', t: '점포 철거비 지원', big: '최대 600만 원', sub: '전용면적 3.3㎡당 20만 원 · 부가세 제외 · 1인 1회',
       who: '빌린 가게를 정리하는 사장님', when: '철거 공사 전', where: '소상공인24',
       checks: ['가게를 빌려서 쓰고 있어요 (내 건물은 대상 아님)', '2023년 이후 폐업했거나 폐업할 예정이에요', '철거 공사를 아직 시작하지 않았어요'],
-      warn: '철거 공사를 시작하기 <b>전에</b> 신청해야 받아요. 공사 뒤에는 못 받아요.', docs: ['임대차계약서', '철거 견적서', '철거 전·후 사진'], find: '원스톱폐업지원', links: [['https://www.sbiz24.kr/#/pbanc', '소상공인24 공고 목록']] },
+      warn: '철거 공사를 시작하기 <b>전에</b> 신청해야 받아요. 공사 뒤에는 못 받아요.', docs: ['임대차계약서', '철거 견적서 · 세금계산서', '철거 전·후 사진'], dg: '점포 철거비 지원 신청', find: '원스톱폐업지원', links: [['https://www.sbiz24.kr/#/pbanc', '소상공인24 공고 목록']] },
     '전직장려수당': { pill: '2027년 1월 공고 예정', t: '전직장려수당', big: '최대 100만 원', sub: '취업 교육 마치면 60만 원 + 취업하면 40만 원',
       who: '폐업한 사장님', when: '교육을 마친 뒤', where: '소상공인24',
       checks: ['2023년 이후 폐업했어요', '희망리턴 특화취업 기초 · 심화 교육을 마쳐요', '취업해서 일정 기간 다니면 40만 원을 더 받아요'],
-      warn: '교육을 먼저 신청해야 수당이 나와요.', docs: ['폐업사실증명원', '교육 수료증', '사실증명 (총사업자등록내역)'], links: [['https://www.sbiz.or.kr/nhrp/edc/edcCgjbAbout.do', '전직장려수당 안내']] },
+      warn: '교육을 먼저 신청해야 수당이 나와요.', docs: ['폐업사실증명원', '교육 수료증', '사실증명 (총사업자등록내역)'], dg: '전직장려수당 신청', links: [['https://www.sbiz.or.kr/nhrp/edc/edcCgjbAbout.do', '전직장려수당 안내']] },
     '노란우산 폐업 공제금': { pill: '폐업하면 바로', t: '노란우산 폐업 공제금', big: '낸 돈 + 이자', sub: '그동안 낸 돈과 이자를 한 번에 · 압류되지 않아요',
       who: '노란우산공제 가입자', when: '폐업한 뒤', where: '노란우산 · 1666-9988',
       checks: ['노란우산공제에 가입했어요', '폐업 신고를 했어요'],
-      warn: "'해지'가 아니라 <b>'폐업'</b>을 이유로 청구하세요. 해지로 처리하면 세금이 붙을 수 있어요.", path: ['로그인', '공제금 청구', '사유: 폐업'], pnote: '메뉴를 못 찾으면 1666-9988로 전화하면 돼요.', docs: ['노란우산 공제금 청구서', '신분증'], links: [['https://www.8899.or.kr', '노란우산 누리집'], ['tel:1666-9988', '1666-9988']] },
+      warn: "'해지'가 아니라 <b>'폐업'</b>을 이유로 청구하세요. 해지로 처리하면 세금이 붙을 수 있어요.", path: ['로그인', '공제금 청구', '사유: 폐업'], pnote: '메뉴를 못 찾으면 1666-9988로 전화하면 돼요.', docs: ['폐업사실증명원', '노란우산 공제금 청구서', '신분증'], dg: '노란우산 공제금 청구', links: [['https://www.8899.or.kr', '노란우산 누리집'], ['tel:1666-9988', '1666-9988']] },
     '자영업자 실업급여': { pill: '폐업 후 신청', t: '자영업자 실업급여', big: '구직급여', sub: '고용보험에 가입한 자영업자가 폐업하면 받아요',
       who: '고용보험 가입 사장님', when: '폐업한 뒤', where: '고용24 · 고용센터',
       checks: ['자영업자 고용보험에 1년 이상 가입했어요', '매출 감소 같은 불가피한 사유로 폐업했어요'],
-      path: ['고용24 구직 신청', '고용센터 방문', '수급자격 인정'], docs: ['부가가치세 신고서', '매출 감소 자료 (카드 매출 내역 등) · 폐업 사유를 보여 줘요'], links: [['https://www.work24.go.kr', '고용24'], ['tel:1350', '1350']] },
+      path: ['고용24 구직 신청', '고용센터 방문', '수급자격 인정'], docs: ['부가가치세 신고서 (최근 1년)', '매출 감소 자료 (카드 매출 내역 등)'], dg: '자영업자 실업급여 신청', links: [['https://www.work24.go.kr', '고용24'], ['tel:1350', '1350']] },
     '새출발기금 채무조정': { pill: '2026.12.31 마감', t: '새출발기금 채무조정', big: '원금 감면', sub: '3개월 넘게 밀렸다면 원금 일부 감면 · 아니면 이자 · 기간 조정',
       who: '빚 부담이 큰 소상공인', when: '2026년 12월 31일까지', where: '새출발기금 누리집',
       checks: ['2020년 4월~2025년 6월에 사업했어요', '대출을 갚기 힘들거나 이미 밀렸어요', '폐업했어도 신청할 수 있어요'], links: [['https://xn--jj0bzcx22cxqefnt.kr', '새출발기금.kr에서 신청'], ['tel:1660-1378', '1660-1378']] },
@@ -1806,7 +1806,7 @@
     'https://www.klac.or.kr': { pill: '법률 상담 기관', t: '대한법률구조공단', big: '무료 법률 상담', sub: '전화 132 · 가까운 지부 방문',
       who: '법률 상담이 필요한 누구나', when: '분쟁이 생겼을 때 · 소송 전에', where: '대한법률구조공단 · 132',
       ckh: '이런 걸 물어볼 수 있어요', checks: ['권리금 · 보증금 · 원상복구 같은 임대차 다툼', '상가건물임대차분쟁조정위원회 조정 신청 방법'],
-      docs: ['임대차계약서', '건물주와 주고받은 문자'], links: [['https://www.klac.or.kr', '대한법률구조공단으로 가기'], ['tel:132', '132']] },
+      docs: ['임대차계약서', '건물주와 주고받은 문자'], dg: '무료 법률 상담 (건물주와 다툼이 있을 때)', links: [['https://www.klac.or.kr', '대한법률구조공단으로 가기'], ['tel:132', '132']] },
     'https://www.gg.go.kr': { pill: '경기도 사이트', t: '경기 재도전학교', big: '재기 프로그램', sub: '경기도가 운영하는 재창업 · 재취업 교육',
       who: '폐업했거나 재기를 준비하는 경기도 소상공인', when: '공고가 나올 때', where: '경기도 누리집',
       ckh: '이런 걸 해요', checks: ['합숙 교육과 전문가 컨설팅', '재창업 · 재취업 준비'],
@@ -1828,6 +1828,7 @@
     if (/통합 폐업신고/.test(t)) return ht(HT.path, '시·군·구청 민원실이나 세무서에 직접 가도 돼요 · 국세상담센터 126');
     if (/부가가치세/.test(t)) return ht(['로그인 (간편인증)', '세금신고', '부가가치세 신고'], '폐업한 사업자는 확정신고로 해요 · 모르면 126');
     if (/종합소득세/.test(t)) return ht(['로그인 (간편인증)', '세금신고', '종합소득세 신고'], '5월에 신고 안내가 와요 · 모르면 126');
+    if (/4대보험/.test(t)) return { where: '4대사회보험 정보연계센터', path: ['사업장 로그인 (공동인증서)', '사업장 탈퇴 신고', '직원 자격상실 신고'], pnote: '네 가지 보험을 한 곳에서 한 번에 신고해요. 직원 상실 신고는 건강보험은 14일 안, 나머지는 다음 달 15일까지예요. 직원이 없었다면 건강보험(1577-1000) · 국민연금(1355)에 할 일이 있는지만 물어보세요.', links: [['https://www.4insure.or.kr', '4대사회보험 정보연계센터'], ['tel:1355', '1355']] };
     if (/건강보험료/.test(t)) return S('건강보험료 조정');
     if (/국민연금/.test(t)) return S('국민연금 납부예외');
     if (/노란우산/.test(t)) return S('노란우산 폐업 공제금');
@@ -3204,6 +3205,8 @@
         g[1].map(([[d, t, x], n]) => { const m = MT.find(([r]) => r.test(t)); const ps = left(d) < 0;
           return `<div class="pbt${dn['할 일:' + t] ? ' dn' : ''}${ps ? ' ps' : ''}"><label><input type="checkbox" data-pt="${t}"${dn['할 일:' + t] ? ' checked' : ''}><i></i></label><button type="button" data-pn="${n}"><span>${t}${LAW.test(t) ? '<em class="pbl">법정 기한</em>' : ''}${m ? `<em class="pbm">${m[1]}</em>` : ''}</span><small><b>${md(d)}</b>${ps ? '지남' : dd(d) === 'D-DAY' ? '오늘' : dd(d)}</small></button></div>`; }).join('') + `</details>` : '').join('');
       $('mtot').insertAdjacentHTML('beforeend', `<div class="pb"><h3 class="pbt0">내 폐업 정리 계획표</h3>${urg}${top}${bar}${prog}${body}<p class="cnote" style="margin:8px 0 0">날짜는 오늘(${fmtD(today)})과 폐업 날짜로 계산해요. ${closed ? '폐업한 날' : '폐업 예정일'} 칸(✎)을 누르면 날짜를 바꿀 수 있어요. <b>법정 기한</b>은 법으로 정한 신고 날짜이고, 나머지는 미리 해 두면 좋은 날짜예요. 체크는 이 휴대폰에만 남아요.</p></div>`);
+      // 컴퓨터 브라우저에서는 투명한 날짜 칸을 눌러도 달력이 안 떠서, 누르면 달력을 직접 열어 줘요
+      $('pbDate').onclick = e => { const t = Date.now(); if (t - (window._pkT || 0) < 400) return; window._pkT = t; try { e.target.showPicker(); } catch (er) {} };
       $('pbDate').onchange = () => { const v = $('pbDate').value; if (!v) return; $('cdate').value = v; renderPlan(); try { mpSave('s5'); } catch (e) {} };
       $('mtot').querySelectorAll('[data-pt]').forEach(c => c.onchange = () => { let dn = {}; try { dn = JSON.parse(localStorage.getItem('dg_docs') || '{}'); } catch (e) {}
         if (c.checked) dn['할 일:' + c.dataset.pt] = 1; else delete dn['할 일:' + c.dataset.pt]; try { localStorage.setItem('dg_docs', JSON.stringify(dn)); } catch (e) {}
@@ -3215,28 +3218,17 @@
         openInfo(`<div class="sc2c"><h2>${t}</h2><p class="cnote">${fmtD(d)} · ${left(d) < 0 ? '지남' : dd(d)}</p><p style="font-size:16px;line-height:1.65;margin:0 0 4px">${x}</p>${wh}<a class="pcal" href="${gcal(d, t, x)}" target="_blank" rel="noopener">${ic('cal')} 구글 캘린더에 이 일정 넣기</a></div>`); });
     }
     // 챙길 서류 (상황에 맞는 것만)
-    const DOCS = [
-      [1, '폐업사실증명원', '폐업신고 후 홈택스나 세무서에서 발급 · 거의 모든 지원 신청에 필요해요', 'close'],
-      [1, '부가가치세 신고서 (최근 1년)', '홈택스 → 전자신고결과조회 · 지원 대상 업종 확인과 매출 감소 증빙에 써요'],
-      [1, '본인 명의 통장 사본', '지원금·공제금 받을 계좌'],
-      [P.ls === 'rent', '임대차계약서', '철거비 지원과 원상복구 범위 확인에 필요해요', 'lease'],
-      [P.ls === 'rent' && !closed, '철거 견적서 · 세금계산서', '철거 공사 전에 지원부터 신청하고, 공사 후 세금계산서를 받아 두세요', 'demol'],
-      [P.ls === 'rent' && !closed, '철거 전·후 사진', '같은 위치에서 찍어 두세요 · 철거비 지원 정산에 써요'],
-      [P.yu !== 'n', '노란우산 공제금 청구서 · 신분증', '\'폐업\' 사유로 청구해요 (해지 아님)', 'yu'],
-      [P.ei !== 'n', '매출 감소 자료 (카드 매출 내역 등)', '자영업자 실업급여는 불가피한 폐업 사유를 증빙해야 해요'],
-      [P.dt === 'y' || (P.ln && P.ln !== 'no'), '대출 내역 (기관·잔액·금리·만기)', '은행 앱이나 대출 약정서에서 확인 · 상환 방법을 바꾸거나 채무조정 상담할 때 기관별로 정리해 가요'],
-      [1, '사실증명 (총사업자등록내역)', '전직장려수당 신청 때 내요 · 홈택스 발급']
-    ].filter(d => d[0]);
-    DOCL = DOCS.map(d => [d[1], d[2], d[3] || '']);
+    const DOCS = docGroups(P, closed, false);
+    DOCL = DOCS;
     // 체크한 서류는 이 폰(브라우저)에만 기억해 둔다 — 서류 이름과 체크 여부뿐, 매출·대출 같은 숫자는 저장하지 않는다
     if (!PLAN.done) { PLAN.done = {}; try { Object.assign(PLAN.done, JSON.parse(localStorage.getItem('dg_docs') || '{}')); } catch (e) {} }
     const done = PLAN.done;
     const saveDocs = () => { try { const o = {}; Object.keys(done).forEach(k => { if (done[k]) o[k] = 1; }); localStorage.setItem('dg_docs', JSON.stringify(o)); } catch (e) {} };
-    $('docs').innerHTML = `<ul class="docl">${DOCS.map(([, n, t, g]) => `<li><label><input type="checkbox" data-d="${n}"${done[n] ? ' checked' : ''}><span>${n}<small>${t}</small></span></label>${g ? exBox(g) : ''}</li>`).join('')}</ul>`;
+    $('docs').innerHTML = docList(DOCS, done, 'data-d', exBox);
     $('docs').insertAdjacentHTML('beforeend', `<p class="docsave">체크한 서류는 이 휴대폰에 기억돼서, 나갔다 와도 그대로 남아 있어요. <button type="button" id="docClear">체크 모두 지우기</button></p>`);
-    $('docs').querySelectorAll('input').forEach(i => i.onchange = () => { done[i.dataset.d] = i.checked; saveDocs(); docCount(); });
+    $('docs').querySelectorAll('input[data-d]').forEach(i => i.onchange = () => { done[i.dataset.d] = i.checked; docSync($('docs'), 'data-d', i); saveDocs(); docCount(); });
     $('docClear').onclick = () => { Object.keys(done).forEach(k => delete done[k]); saveDocs(); $('docs').querySelectorAll('input').forEach(i => i.checked = false); docCount(); };
-    const docCount = () => { const n = DOCS.filter(d => done[d[1]]).length; $('docN').textContent = `${DOCS.length}가지 중 ${n}가지 준비`; $('docClear').classList.toggle('hidden', !n); };
+    const docCount = () => { const U = docU(DOCS), n = U.filter(d => done[d]).length; $('docN').textContent = `${U.length}가지 중 ${n}가지 준비`; $('docClear').classList.toggle('hidden', !n); };
     docCount();
     // 건물주 · 직원에게 알리기 (가게 이름 · 날짜만 채우고, 노란 칸은 사장님이 고쳐 써요)
     const shopN = ($('shopq').value || '').trim() || '[가게 이름]', dTxt = `${D.getMonth() + 1}월 ${D.getDate()}일`, n30 = addD(D, -30);
@@ -3550,10 +3542,10 @@
         <p class="cnote" style="margin-top:12px">휴대폰 알림은 보내지 않아요. 폐업 정리 플랜에서 '캘린더에 넣기'를 누르면 하루 전에 휴대폰 캘린더가 알려 줘요.</p>`;
     } else if (t === 'docs') {
       const m = mpGet(), base = !(m && m.docs), L = base ? DOCB : m.docs; let dn = {}; try { dn = JSON.parse(localStorage.getItem('dg_docs') || '{}'); } catch (e) {}
-      const n = L.filter(d => dn[d[0]]).length, nx = L.filter(d => !dn[d[0]]).slice(0, 2);
+      const U = docU(L), n = U.filter(d => dn[d]).length, nx = U.filter(d => !dn[d]).slice(0, 2);
       h = `<h2 class="tbh">서류함</h2><p class="tbl">정리할 때 쓰는 서류 · 예시 · 문자를 모았어요.</p>
-        <button type="button" class="dbox" id="dbOpen"><div class="dbh"><b>${ic('receipt')}챙길 서류</b><span>${n}/${L.length} 준비</span></div><div class="dbar"><i style="width:${Math.round(n / L.length * 100)}%"></i></div>
-        <div class="dnx">${nx.length ? `다음에 챙길 것 · <b>${nx.map(d => d[0].replace(/ \(.*\)/, '')).join(', ')}</b>` : '다 챙겼어요'}</div><div class="dsub">${base ? '기본 서류 · 정리 플랜을 보면 내 상황에 맞게 바뀌어요' : String(m.name || m.sigun).replace(/[&<>"]/g, '') + ' 정리 플랜에 맞춘 서류'}<em>목록 ›</em></div></button>
+        <button type="button" class="dbox" id="dbOpen"><div class="dbh"><b>${ic('receipt')}챙길 서류</b><span>${n}/${U.length} 준비</span></div><div class="dbar"><i style="width:${Math.round(n / U.length * 100)}%"></i></div>
+        <div class="dnx">${nx.length ? `다음에 챙길 것 · <b>${nx.map(d => d.replace(/ \(.*\)/, '')).join(', ')}</b>` : '다 챙겼어요'}</div><div class="dsub">${base ? '신청별로 모았어요 · 정리 플랜을 보면 내 상황에 맞는 것만 남아요' : String(m.name || m.sigun).replace(/[&<>"]/g, '') + ' 정리 플랜에 맞춘 서류'}<em>목록 ›</em></div></button>
         <div class="alh">작성 예시 · 꼭 볼 곳</div><div class="hsc">${Object.keys(EX).map(k => `<button type="button" class="exc" data-ex="${k}"><i>${ic(EXI[k])}</i><b>${EX[k].t.replace(/ 작성 예시| 청구 예시|에서 꼭 볼 곳/, '')}</b></button>`).join('')}</div>
         <div class="alh">보낼 문자 견본</div><div class="hsc">${MSGB.map((x, i) => `<button type="button" class="exc" data-mb="${i}"><i>${ic('chat')}</i><b>${x[4]}</b></button>`).join('')}</div>`;
     } else if (t === 'more') {
@@ -3565,11 +3557,11 @@
     if ($('mpGo')) $('mpGo').onclick = async () => { const m = mpGet(); history.replaceState(null, '', location.pathname + '#' + m.h); await openShared(true); if (m.scr && m.scr !== cur) show(m.scr); };
     if ($('mpDel')) $('mpDel').onclick = () => { try { localStorage.removeItem(MP_KEY); } catch (e) {} tabOpen('plan'); };
     if ($('dbOpen')) $('dbOpen').onclick = () => { const m = mpGet(), L = (m && m.docs) || DOCB; let dn = {}; try { dn = JSON.parse(localStorage.getItem('dg_docs') || '{}'); } catch (e) {}
-      openInfo(`<h2>챙길 서류</h2><p class="cnote" id="dbN">${L.length}가지 중 ${L.filter(d => dn[d[0]]).length}가지 준비 · 체크는 이 휴대폰에만 남아요</p><ul class="docl">${L.map(([nm, tx, g]) => `<li><label><input type="checkbox" data-dd="${nm}"${dn[nm] ? ' checked' : ''}><span>${nm}<small>${tx}</small></span></label>${g && EX[g] ? `<button type="button" class="dex" data-exs="${g}">작성 예시 보기 ›</button>` : ''}</li>`).join('')}</ul>`);
+      const U = docU(L); openInfo(`<h2>챙길 서류</h2><p class="cnote" id="dbN">${U.length}가지 중 ${U.filter(d => dn[d]).length}가지 준비 · 체크는 이 휴대폰에만 남아요</p>${docList(L, dn, 'data-dd', g => EX[g] ? `<button type="button" class="dex" data-exs="${g}">작성 예시 보기 ›</button>` : '')}`);
       const S = $('sumBox');
       S.querySelectorAll('[data-dd]').forEach(i => i.onchange = () => { let dn = {}; try { dn = JSON.parse(localStorage.getItem('dg_docs') || '{}'); } catch (e) {} if (i.checked) dn[i.dataset.dd] = 1; else delete dn[i.dataset.dd];
-        try { localStorage.setItem('dg_docs', JSON.stringify(dn)); } catch (e) {} if (PLAN.done) PLAN.done[i.dataset.dd] = i.checked;
-        const all = S.querySelectorAll('[data-dd]'), c = [...all].filter(x => x.checked).length; $('dbN').textContent = `${all.length}가지 중 ${c}가지 준비 · 체크는 이 휴대폰에만 남아요`; });
+        try { localStorage.setItem('dg_docs', JSON.stringify(dn)); } catch (e) {} if (PLAN.done) PLAN.done[i.dataset.dd] = i.checked; docSync(S, 'data-dd', i);
+        const c = U.filter(d => dn[d]).length; $('dbN').textContent = `${U.length}가지 중 ${c}가지 준비 · 체크는 이 휴대폰에만 남아요`; });
       S.querySelectorAll('[data-exs]').forEach(b => b.onclick = () => openInfo(`<h2>${EX[b.dataset.exs].t}</h2>` + exIn(b.dataset.exs)));
       $('infoOk').onclick = () => { closeSheet(); tabOpen('docs'); }; };
     B.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => openInfo(`<h2>${EX[b.dataset.ex].t}</h2>` + exIn(b.dataset.ex)));
@@ -3586,7 +3578,26 @@
       if (k === 'about') return openInfo(ABOUT_HTML); if (0) return openInfo('<h2>다음길 소개</h2><p class="cnote">장사가 어려워진 경기도 사장님이 가게 이름 하나로 상권을 보고, 버티기 · 바꾸기 · 정리하기 · 넘기기 중 다음 길을 고르도록 돕는 웹 앱이에요. 로그인 없이 쓰고, 입력한 매출 · 대출 숫자는 저장하지 않아요. 내 플랜은 이 휴대폰에만 남아요.</p>');
     });
   }
-  const DOCB = [['폐업사실증명원', '폐업신고 후 홈택스나 세무서에서 발급 · 거의 모든 지원 신청에 필요해요', 'close'], ['부가가치세 신고서 (최근 1년)', '홈택스 → 전자신고결과조회 · 매출 감소 증빙에 써요', ''], ['본인 명의 통장 사본', '지원금 · 공제금 받을 계좌', ''], ['사실증명 (총사업자등록내역)', '전직장려수당 신청 때 내요 · 홈택스 발급', '']];
+  // 서류함: '무엇을 신청하면 이 서류가 필요해요'로 묶어요. 같은 서류가 여러 신청에 나오면 체크는 함께 움직여요.
+  // all=true면 모든 묶음(정리 플랜을 아직 안 봤을 때), 아니면 사장님 상황에 맞는 묶음만
+  function docGroups(P, closed, all) {
+    const rent = all || P.ls === 'rent', F = ['폐업사실증명원', '폐업신고 후 홈택스나 세무서에서 발급 · 거의 모든 지원 신청에 필요해요', 'close'], L = ['임대차계약서', '철거비 지원과 원상복구 범위 확인에 필요해요', 'lease'];
+    return [
+      ['공통 · 거의 모든 지원', 1, [F, ['본인 명의 통장 사본', '지원금 · 공제금 받을 계좌']]],
+      ['점포 철거비 지원 신청', rent && (all || !closed), [L, ['철거 견적서 · 세금계산서', '철거 공사 전에 지원부터 신청하고, 공사 후 세금계산서를 받아 두세요', 'demol'], ['철거 전·후 사진', '같은 위치에서 찍어 두세요 · 철거비 지원 정산에 써요']]],
+      ['노란우산 공제금 청구', all || P.yu !== 'n', [F, ['노란우산 공제금 청구서', "'폐업' 사유로 청구해요 (해지 아님)", 'yu'], ['신분증', '본인 확인용']]],
+      ['자영업자 실업급여 신청', all || P.ei !== 'n', [['부가가치세 신고서 (최근 1년)', '홈택스 → 전자신고결과조회 · 매출 감소 증빙에 써요'], ['매출 감소 자료 (카드 매출 내역 등)', '불가피한 폐업 사유를 보여 줘요']]],
+      ['전직장려수당 신청', 1, [F, ['교육 수료증', '희망리턴 취업 교육을 마치면 받아요'], ['사실증명 (총사업자등록내역)', '홈택스에서 발급']]],
+      ['대출 정리 · 채무조정 상담', all || P.dt === 'y' || (P.ln && P.ln !== 'no'), [['대출 내역 (기관·잔액·금리·만기)', '은행 앱이나 대출 약정서에서 확인 · 기관별로 정리해 가요']]],
+      ['무료 법률 상담 (건물주와 다툼이 있을 때)', rent, [L, ['건물주와 주고받은 문자', '원상복구 · 보증금 이야기를 문자로 남겨 두세요']]]
+    ].filter(g => g[1]).flatMap(([g, , ds]) => ds.map(d => [d[0], d[1], d[2] || '', g]));
+  }
+  const DOCB = docGroups({}, false, true);
+  const docU = L => [...new Set(L.map(d => d[0]))]; // 겹치는 서류는 한 번만 셈
+  function docList(L, dn, attr, exf) { const G = []; L.forEach(d => { const g = d[3] || '챙길 서류'; let x = G.find(y => y[0] === g); if (!x) G.push(x = [g, []]); x[1].push(d); });
+    const seen = {}; return G.map(([g, ds]) => `<div class="dgh">${g}</div><ul class="docl">${ds.map(([n, t, e]) => { const r = seen[n]; seen[n] = 1;
+      return `<li><label><input type="checkbox" ${attr}="${n}"${dn[n] ? ' checked' : ''}><span>${n}<small>${r ? '위에 나온 서류와 같아요 · 체크하면 같이 표시돼요' : t}</small></span></label>${e && !r ? exf(e) : ''}</li>`; }).join('')}</ul>`).join(''); }
+  function docSync(root, attr, i) { const k = attr === 'data-d' ? 'd' : 'dd'; root.querySelectorAll(`[${attr}]`).forEach(x => { if (x.dataset[k] === i.dataset[k]) x.checked = i.checked; }); }
   const EXI = { close: 'receipt', lease: 'idcard', demol: 'hammer', yu: 'umbrella', sell: 'swap' };
   const MSGB = [['건물주에게 정리 알리기', '정리하기 30일 전까지 · 문자로 보내면 날짜가 남아요', '안녕하세요, 사장님. <u>[가게 이름]</u> 운영하는 <u>[이름]</u>입니다.\n사정이 생겨 <u>[날짜]</u>에 가게를 정리하려고 합니다.\n원상복구를 어디까지 할지와 보증금 돌려받는 날을 미리 상의드리고 싶습니다. 편하신 날에 가게에서 같이 봐 주실 수 있을까요?', '답장도 문자로 받아 두세요. 원상복구 범위를 말로만 정하면 나중에 다투기 쉬워요.', '건물주에게<br>정리 알리기'],
     ['직원에게 알리기', '그만두는 날 30일 전까지', '<u>[이름]</u> 씨, 그동안 정말 고마웠어요.\n가게 사정이 어려워 <u>[날짜]</u>까지만 영업하게 됐어요.\n마지막 월급(퇴직금이 있으면 함께)은 그날부터 14일 안에 정리해 드릴게요. 실업급여 받을 수 있게 서류도 제가 챙길게요.', '말로 먼저 전하고, 같은 내용을 문자로 한 번 더 남겨 주세요.', '직원에게<br>알리기'],
