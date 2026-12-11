@@ -12,7 +12,9 @@ OUT = os.path.join(os.path.dirname(__file__), '..', 'docs', 'data', 'notices.jso
 API = 'https://www.bizinfo.go.kr/uss/rss/bizinfoApi.do'
 
 # 제목에 이 단어가 있으면 폐업 · 재기 관련 공고로 봐요
-KEEP = ['폐업', '재기', '희망리턴', '사업정리', '재창업', '점포철거', '철거', '원상복구', '새출발', '전직장려', '재도전', '채무조정']
+KEEP = ['폐업', '재기', '희망리턴', '사업정리', '재창업', '점포철거', '철거', '원상복구', '새출발', '전직장려', '재도전', '채무조정', '재도약', '업종전환']
+# 전체 목록 말고도 이 해시태그로 한 번씩 더 찾아요 (최근 공고가 많아 관련 공고가 밀려나는 것을 막아요)
+TAGS = ['폐업', '재기', '재창업', '희망리턴', '사업정리']
 # 특정 사건 피해자만 받는 좁은 공고는 빼요 (예: '○○ 피해 소상공인')
 NARROW = re.compile(r'피해')
 # 다른 시·도 공고는 빼요 (경기도와 전국 공고만)
@@ -66,20 +68,30 @@ def main():
     if not key:
         print('::warning::BIZINFO_KEY 시크릿이 없어서 공고를 가져오지 않았어요. 예전 파일을 그대로 둬요.')
         return 0
-    q = urllib.parse.urlencode({'crtfcKey': key, 'dataType': 'json', 'searchCnt': '500', 'pageUnit': '500', 'pageIndex': '1'})
-    try:
+    def get(extra):
+        q = urllib.parse.urlencode(dict({'crtfcKey': key, 'dataType': 'json', 'searchCnt': '500', 'pageUnit': '500', 'pageIndex': '1'}, **extra))
         req = urllib.request.Request(API + '?' + q, headers={'User-Agent': 'daeumgil-notices/1.0'})
-        raw = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
-        data = json.loads(raw)
-    except Exception as e:  # 키는 로그에 남기지 않아요
-        print('::warning::기업마당 응답을 읽지 못했어요: %s. 예전 파일을 그대로 둬요.' % type(e).__name__)
+        return items_of(json.loads(urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')))
+    rows, got = [], set()
+    for extra in [{}] + [{'hashtags': t} for t in TAGS]:
+        try:
+            part = get(extra)
+        except Exception as e:  # 키는 로그에 남기지 않아요
+            print('::warning::기업마당 응답을 읽지 못했어요 (%s): %s' % (extra.get('hashtags', '전체'), type(e).__name__))
+            continue
+        print('%s: %d건' % (extra.get('hashtags', '전체 목록'), len(part)))
+        for r in part:
+            u = pick(r, 'pblancUrl', 'link', 'detailPgUrl') or pick(r, 'pblancNm', 'title')
+            if u not in got:
+                got.add(u); rows.append(r)
+    if not rows:
+        print('::warning::받은 공고가 없어요. 예전 파일을 그대로 둬요.')
         return 0
-    rows = items_of(data)
-    print('받은 공고 %d건' % len(rows))
+    print('받은 공고 %d건 (겹친 것 뺀 수)' % len(rows))
     if rows:
         print('첫 공고의 항목 이름:', sorted(rows[0].keys()))  # 응답 모양이 바뀌면 여기서 확인
     today = datetime.now(KST).strftime('%Y-%m-%d')
-    out, seen = [], set()
+    out, seen, hit = [], set(), 0
     for r in rows:
         t = pick(r, 'pblancNm', 'title', 'bizPbancNm')
         org = pick(r, 'jrsdInsttNm', 'excInsttNm', 'author', 'pbancNtrpNm')
@@ -91,8 +103,10 @@ def main():
         apply = pick(r, 'rceptEngnHmpgUrl')
         field = pick(r, 'pldirSportRealmLclasCodeNm', 'lcategory')
         per = pick(r, 'reqstBeginEndDe', 'reqstDt', 'rceptPd')
-        if not t or not any(k in t for k in KEEP):
+        tags = pick(r, 'hashTags', 'hashtags')
+        if not t or not any(k in (t + ' ' + tags) for k in KEEP):
             continue
+        hit += 1
         if NARROW.search(t) or NARROW.search(who):
             continue
         if any(o in (t + ' ' + org) for o in OTHER) and '경기' not in (t + ' ' + org):
@@ -117,7 +131,10 @@ def main():
             it['apply'] = apply.replace('http://', 'https://', 1)
         out.append(it)
     out.sort(key=lambda x: x['end'] or '9999')
-    doc = {'updated': datetime.now(KST).strftime('%Y-%m-%d %H:%M'), 'source': '기업마당 지원사업 공고 API', 'items': out[:20]}
+    print('폐업 · 재기 단어가 들어간 공고 %d건 → 다른 지역 · 피해 지원 · 마감 공고를 빼고 %d건' % (hit, len(out)))
+    for it in out[:20]:
+        print(' -', it['t'], '|', it['org'], '|', it['end'])
+    doc = {'updated': datetime.now(KST).strftime('%Y-%m-%d %H:%M'), 'source': '기업마당 지원사업 공고 API', 'scanned': len(rows), 'items': out[:20]}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
