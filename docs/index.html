@@ -627,6 +627,14 @@
   .scck div { display: flex; gap: 8px; align-items: center; font-size: 14.5px; padding: 4px 0; } .scck i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: #0ca678; position: relative; }
   .scck i::after { content: ''; position: absolute; left: 5px; top: 5px; width: 7px; height: 3.5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg); }
   .scw { background: #fff4e6; color: #d9480f; border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 8px; } .scn { font-size: 13.5px; color: var(--sub); margin: 4px 0 8px; }
+  .scpath { background: #eef5ff; border: 1.5px solid #b9d5ff; border-radius: 14px; padding: 11px 12px; margin: 10px 0 2px; } .scpath > b { display: block; font-size: 14px; color: #1b64da; margin-bottom: 8px; }
+  .scst { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; } .scst span { display: inline-flex; align-items: center; gap: 5px; background: #fff; border-radius: 9px; padding: 6px 9px; font-size: 14px; font-weight: 800; color: var(--ink); box-shadow: 0 1px 0 #d6e6ff; }
+  .scst em { font-style: normal; width: 17px; height: 17px; border-radius: 50%; background: #3182f6; color: #fff; font-size: 11px; display: grid; place-items: center; flex: none; } .scst i { font-style: normal; color: #3182f6; font-weight: 800; }
+  .scdoc { margin-top: 10px; padding-top: 10px; border-top: 1.5px dashed #b9d5ff; } .scpath > .scdoc:first-child { margin-top: 0; padding-top: 0; border-top: 0; } .scdoc > b { display: block; font-size: 14px; color: #1b64da; margin-bottom: 6px; }
+  .scdoc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; } .scdoc li { background: #fff; border-radius: 9px; padding: 7px 10px; font-size: 14px; font-weight: 700; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .scdoc li em { font-style: normal; flex: none; font-size: 11.5px; font-weight: 700; color: #1b64da; background: #e8f3ff; border-radius: 6px; padding: 2px 6px; }
+  .scbox { margin-top: 8px; background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: #1b64da; cursor: pointer; }
+  .scpath small { display: block; margin-top: 8px; font-size: 12.5px; color: #4e5968; line-height: 1.45; }
   .scl { margin-top: 6px; } .scf { font-size: 13.5px; color: var(--sub); background: #f7f9fb; border-radius: 10px; padding: 8px 11px; margin: 6px 0 0; } .scf b { color: var(--ink); }
   .qmore { display: block; margin-top: 6px; border: 0; background: #fff; color: var(--accent); font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 10px; padding: 8px 11px; cursor: pointer; }
   .tabbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(255,255,255,.97); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 6; }
@@ -1700,26 +1708,32 @@
       <div class="scg">${chip('👤', '누가', o.who)}${chip('📅', '언제', o.when)}${chip('📍', '어디서', o.where)}</div>
       ${o.checks && o.checks.length ? `<div class="scck"><b>${o.ckh || '이런 분이 받아요'}</b>` : '<div class="scck" style="display:none">'}${(o.checks || []).map(c => `<div><i></i>${c}</div>`).join('')}</div>
       ${o.warn ? `<div class="scw">⚠️ ${o.warn}</div>` : ''}${o.note ? `<p class="scn">${o.note}</p>` : ''}
-      ${o.find ? `<p class="scf">목록에서 <b>'${o.find}'</b>을(를) 찾으세요. 2027년 공고가 나오면 이 목록에 올라와요.</p>` : ''}<div class="scl">${o.links.map(a).join(' ')}</div></div>`;
+      ${(() => { const P = o.path || (o.find ? ['공고 목록 열기', `'${o.find}' 찾기`] : null); const pn = o.path ? (o.pnote || '') : o.find ? '2027년 공고가 나오면 이 목록에 올라와요.' : '';
+        const D = o.docs || [], BX = (() => { try { const m = mpGet(); return ((m && m.docs) || DOCB).map(x => x[0]); } catch (e) { return []; } })(), inBox = d => DBOX.some(b => d.startsWith(b) && BX.some(x => x.startsWith(b))), anyBox = D.some(inBox);
+        const dh = D.length ? `<div class="scdoc"><b>📎 준비 서류</b><ul>${D.map(d => `<li>${d}${inBox(d) ? '<em>서류함</em>' : ''}</li>`).join('')}</ul>${anyBox ? '<button type="button" class="scbox" data-boxgo="1">서류함에서 챙겼는지 체크하기 ›</button>' : ''}</div>` : '';
+        return P || D.length ? `<div class="scpath">${P ? `<b>📋 신청 순서</b><div class="scst">${P.map((x, i) => `<span><em>${i + 1}</em>${x}</span>`).join('<i>›</i>')}</div>${pn ? `<small>${pn}</small>` : ''}` : ''}${dh}</div>` : ''; })()}<div class="scl">${o.links.map(a).join(' ')}</div></div>`;
   }
   // 지원 요약 카드 내용 (2026년 공고 기준 · 매년 1월 공고 때 확인)
+  // 서류함(챙길 서류)에 들어 있는 서류 이름 — 지원 카드의 준비 서류와 맞춰 '서류함' 표시를 붙여요
+  const DBOX = ['폐업사실증명원', '부가가치세 신고서', '본인 명의 통장 사본', '임대차계약서', '철거 견적서', '철거 전·후 사진', '노란우산 공제금 청구서', '매출 감소 자료', '대출 내역', '사실증명'];
+  document.addEventListener('click', e => { if (e.target.closest('[data-boxgo]')) { closeSheet(); tabOpen('docs'); } });
   const SUPINFO = {
     '점포 철거비': { pill: '2027년 1월 공고 예정', t: '점포 철거비 지원', big: '최대 600만 원', sub: '전용면적 3.3㎡당 20만 원 · 부가세 제외 · 1인 1회',
       who: '빌린 가게를 정리하는 사장님', when: '철거 공사 전', where: '소상공인24',
       checks: ['가게를 빌려서 쓰고 있어요 (내 건물은 대상 아님)', '2023년 이후 폐업했거나 폐업할 예정이에요', '철거 공사를 아직 시작하지 않았어요'],
-      warn: '철거 공사를 시작하기 <b>전에</b> 신청해야 받아요. 공사 뒤에는 못 받아요.', note: '준비: 임대차계약서 · 철거 견적서 · 철거 전후 사진', find: '원스톱폐업지원', links: [['https://www.sbiz24.kr/#/pbanc', '소상공인24 공고 목록']] },
+      warn: '철거 공사를 시작하기 <b>전에</b> 신청해야 받아요. 공사 뒤에는 못 받아요.', docs: ['임대차계약서', '철거 견적서', '철거 전·후 사진'], find: '원스톱폐업지원', links: [['https://www.sbiz24.kr/#/pbanc', '소상공인24 공고 목록']] },
     '전직장려수당': { pill: '2027년 1월 공고 예정', t: '전직장려수당', big: '최대 100만 원', sub: '취업 교육 마치면 60만 원 + 취업하면 40만 원',
       who: '폐업한 사장님', when: '교육을 마친 뒤', where: '소상공인24',
       checks: ['2023년 이후 폐업했어요', '희망리턴 특화취업 기초 · 심화 교육을 마쳐요', '취업해서 일정 기간 다니면 40만 원을 더 받아요'],
-      warn: '교육을 먼저 신청해야 수당이 나와요.', note: '준비: 폐업사실증명원 · 교육 수료증', links: [['https://www.sbiz.or.kr/nhrp/edc/edcCgjbAbout.do', '전직장려수당 안내']] },
+      warn: '교육을 먼저 신청해야 수당이 나와요.', docs: ['폐업사실증명원', '교육 수료증', '사실증명 (총사업자등록내역)'], links: [['https://www.sbiz.or.kr/nhrp/edc/edcCgjbAbout.do', '전직장려수당 안내']] },
     '노란우산 폐업 공제금': { pill: '폐업하면 바로', t: '노란우산 폐업 공제금', big: '낸 돈 + 이자', sub: '그동안 낸 돈과 이자를 한 번에 · 압류되지 않아요',
       who: '노란우산공제 가입자', when: '폐업한 뒤', where: '노란우산 · 1666-9988',
       checks: ['노란우산공제에 가입했어요', '폐업 신고를 했어요'],
-      warn: "'해지'가 아니라 <b>'폐업'</b>을 이유로 청구하세요. 해지로 처리하면 세금이 붙을 수 있어요.", note: '들어가서: 로그인 → 공제금 청구 메뉴에서 청구 사유를 \'폐업\'으로 골라요. 메뉴를 못 찾으면 1666-9988로 전화하면 돼요.', links: [['https://www.8899.or.kr', '노란우산 누리집'], ['tel:1666-9988', '1666-9988']] },
+      warn: "'해지'가 아니라 <b>'폐업'</b>을 이유로 청구하세요. 해지로 처리하면 세금이 붙을 수 있어요.", path: ['로그인', '공제금 청구', '사유: 폐업'], pnote: '메뉴를 못 찾으면 1666-9988로 전화하면 돼요.', docs: ['노란우산 공제금 청구서', '신분증'], links: [['https://www.8899.or.kr', '노란우산 누리집'], ['tel:1666-9988', '1666-9988']] },
     '자영업자 실업급여': { pill: '폐업 후 신청', t: '자영업자 실업급여', big: '구직급여', sub: '고용보험에 가입한 자영업자가 폐업하면 받아요',
       who: '고용보험 가입 사장님', when: '폐업한 뒤', where: '고용24 · 고용센터',
       checks: ['자영업자 고용보험에 1년 이상 가입했어요', '매출 감소 같은 불가피한 사유로 폐업했어요'],
-      note: '들어가서: 고용24에서 구직 신청을 먼저 하고, 가까운 고용센터에서 수급자격을 인정받아요.<br>준비: 부가세 신고서 · 카드 매출 자료 (폐업 사유를 보여 줘요)', links: [['https://www.work24.go.kr', '고용24'], ['tel:1350', '1350']] },
+      path: ['고용24 구직 신청', '고용센터 방문', '수급자격 인정'], docs: ['부가가치세 신고서', '매출 감소 자료 (카드 매출 내역 등) · 폐업 사유를 보여 줘요'], links: [['https://www.work24.go.kr', '고용24'], ['tel:1350', '1350']] },
     '새출발기금 채무조정': { pill: '2026.12.31 마감', t: '새출발기금 채무조정', big: '원금 감면', sub: '3개월 넘게 밀렸다면 원금 일부 감면 · 아니면 이자 · 기간 조정',
       who: '빚 부담이 큰 소상공인', when: '2026년 12월 31일까지', where: '새출발기금 누리집',
       checks: ['2020년 4월~2025년 6월에 사업했어요', '대출을 갚기 힘들거나 이미 밀렸어요', '폐업했어도 신청할 수 있어요'], links: [['https://xn--jj0bzcx22cxqefnt.kr', '새출발기금.kr에서 신청'], ['tel:1660-1378', '1660-1378']] },
@@ -1736,7 +1750,7 @@
     '재기사업화': { pill: '2026년 2.27 마감 · 2027년 공고 대기', t: '희망리턴 재기사업화 (경영개선)', big: '최대 2,000만 원', sub: '경영진단 · 교육 · 1:1 멘토링 + 사업화 자금',
       who: '매출이 줄어든 운영 중 가게', when: '2027년 공고', where: '소상공인24 · 희망리턴',
       checks: ['2025년 1월 1일 전에 개업했어요', '전년보다 매출이 10% 넘게 줄었어요'],
-      note: '준비: 부가세 신고서 등 매출 감소 자료 · 사업자등록증. 모집 인원이 차면 일찍 마감될 수 있어요.', find: '재기사업화', links: [['https://www.sbiz.or.kr/nhrp/pblanc/pblancList.do', '희망리턴 공고 목록']] },
+      docs: ['부가가치세 신고서 (매출 감소 자료)', '사업자등록증'], note: '모집 인원이 차면 일찍 마감될 수 있어요.', find: '재기사업화', links: [['https://www.sbiz.or.kr/nhrp/pblanc/pblancList.do', '희망리턴 공고 목록']] },
     '새출발 재기': { pill: '2026년 공고 · 예산 소진 시까지', t: '경기도 새출발 재기 지원사업', big: '최대 300만 원', sub: '영업 중 · 점포환경개선 · 홍보 사업화 자금',
       who: '채무조정 중인 경기 소상공인', when: '2027년 공고 대기', where: '경기바로 · 경상원',
       checks: ['새출발기금 채무조정을 약정했어요', '빚을 밀리지 않고 갚고 있어요', '경기도에서 90일 넘게 장사했어요'],
@@ -1744,11 +1758,11 @@
     '건강보험료 조정': { pill: '폐업 신고 뒤 바로', t: '건강보험료 조정 신청', big: '다음 달부터 줄어요', sub: '가게 소득을 빼고 보험료를 다시 계산해요',
       who: '지역가입자 사장님', when: '폐업 신고 뒤', where: 'The건강보험 앱 · 누리집',
       checks: ['폐업 신고를 했어요 (서류 없이 신청)', '가족 직장 건강보험의 피부양자가 될 수 있는지도 물어봐요'],
-      warn: '신청하지 않으면 지난 소득대로 보험료가 계속 나와요.', note: '들어가서: 로그인 → \'민원여기요\'에서 보험료 조정을 신청해요. 폐업 신고를 했으면 증빙 서류는 안 내도 돼요.<br>다음 해 11월에 실제 소득으로 정산해서 더 내거나 돌려받아요.', links: [['https://www.nhis.or.kr', '국민건강보험공단'], ['tel:1577-1000', '1577-1000']] },
+      warn: '신청하지 않으면 지난 소득대로 보험료가 계속 나와요.', path: ['로그인', '민원여기요', '보험료 조정 신청'], pnote: '폐업 신고를 했으면 증빙 서류는 안 내도 돼요.', note: '다음 해 11월에 실제 소득으로 정산해서 더 내거나 돌려받아요.', links: [['https://www.nhis.or.kr', '국민건강보험공단'], ['tel:1577-1000', '1577-1000']] },
     '국민연금 납부예외': { pill: '소득이 없을 때', t: '국민연금 납부예외', big: '보험료 미루기', sub: '소득이 없는 동안 보험료를 미뤄요',
       who: '소득이 없어진 사장님', when: '폐업한 뒤', where: '국민연금공단',
       checks: ['폐업해서 소득이 없어요', '형편이 나아지면 추후납부로 가입기간을 채울 수 있어요'],
-      warn: '신청하지 않고 안 내면 밀린 보험료가 돼요.', note: '2026년부터 월 소득 80만 원 미만 지역가입자는 보험료 절반을 지원받을 수 있어요.<br>누리집 신청은 공단 안내문을 받은 분만 돼요. 화면에서 안 되면 1355로 전화하거나 가까운 지사에 가세요.', links: [['https://nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN24001067', '납부예외 신청 화면'], ['tel:1355', '1355']] },
+      warn: '신청하지 않고 안 내면 밀린 보험료가 돼요.', path: ['납부예외 신청 화면', '본인 인증', '신청하기'], pnote: '누리집 신청은 공단 안내문을 받은 분만 돼요. 안 되면 1355로 전화하거나 가까운 지사에 가세요.', note: '2026년부터 월 소득 80만 원 미만 지역가입자는 보험료 절반을 지원받을 수 있어요.', links: [['https://nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN24001067', '납부예외 신청 화면'], ['tel:1355', '1355']] },
     '국민취업지원제도': { pill: '실업급여를 못 받는다면', t: '국민취업지원제도', big: '최대 6개월 수당', sub: '취업 상담 · 훈련 + 구직촉진수당',
       who: '폐업한 자영업자도 가능', when: '폐업한 뒤', where: '고용센터 · 고용24',
       checks: ['실업급여를 받고 있지 않아요', '가구 소득 · 재산 기준에 맞아요'], links: [['https://www.work24.go.kr', '고용24'], ['tel:1350', '1350']] },
@@ -1767,7 +1781,7 @@
       checks: ['여러 금융회사에 빚이 흩어져 있어요', '협약한 카드사의 카드론은 새출발기금도 조정해요'], links: [['https://www.cccs.or.kr', '신용회복위원회'], ['tel:1600-5500', '1600-5500']] },
     '폴리텍 재취업 과정': { pill: '2027학년도 모집 중', t: '폴리텍 재취업 과정', big: '교육비 무료', sub: '훈련수당도 나와요',
       who: '다시 일할 준비를 하는 분', when: '2026.11.1 ~ 2027.3월 중순', where: '가까운 한국폴리텍대학',
-      checks: ['신분증을 챙기고 희망 과정을 골라요'], links: [['https://www.kopo.ac.kr', '폴리텍 모집 과정']] } };
+      checks: ['희망 과정을 골라 가까운 캠퍼스에 지원해요'], docs: ['신분증'], links: [['https://www.kopo.ac.kr', '폴리텍 모집 과정']] } };
   const supKey = n => Object.keys(SUPINFO).find(k => n.startsWith(k)) || (/재기사업화/.test(n) ? '재기사업화' : /사업정리 컨설팅/.test(n) ? '사업정리 컨설팅' : /경기도 사업정리/.test(n) ? '경기도 재기장려금' : /폴리텍/.test(n) ? '폴리텍 재취업 과정' : null);
   function supOpen(n, amt, m2) {
     const k = supKey(n); if (!k) return false;
@@ -1783,23 +1797,23 @@
   const SITEINFO = {
     'https://www.hometax.go.kr': { pill: '국세청 사이트', t: '홈택스', big: '폐업 신고', sub: '폐업 신고 · 폐업사실증명원 발급 · 부가세 신고',
       who: '사업자 본인', when: '폐업하는 날 (부가세는 다음 달 25일까지)', where: '홈택스 · 세무서',
-      ckh: '여기서 할 수 있어요', checks: ['공동인증서나 간편인증으로 로그인해요', "로그인 뒤 '휴폐업 신고' 메뉴에서 폐업 신고를 해요", '신고하면 폐업사실증명원을 바로 뽑을 수 있어요 · 지원 신청에 거의 다 필요해요'],
+      ckh: '여기서 할 수 있어요', checks: ['폐업 신고', '폐업사실증명원 발급 · 지원 신청에 거의 다 필요해요', '부가세 확정신고 · 폐업한 다음 달 25일까지'], path: ['로그인 (간편인증)', '휴폐업 신고', '폐업 신고'],
       note: '세무서에 직접 가도 돼요 · 국세상담센터 126', links: [['https://www.hometax.go.kr', '홈택스로 가기'], ['tel:126', '126']] },
     'https://www.klac.or.kr': { pill: '법률 상담 기관', t: '대한법률구조공단', big: '무료 법률 상담', sub: '전화 132 · 가까운 지부 방문',
       who: '법률 상담이 필요한 누구나', when: '분쟁이 생겼을 때 · 소송 전에', where: '대한법률구조공단 · 132',
       ckh: '이런 걸 물어볼 수 있어요', checks: ['권리금 · 보증금 · 원상복구 같은 임대차 다툼', '상가건물임대차분쟁조정위원회 조정 신청 방법'],
-      note: '상담 전 준비: 임대차계약서 · 건물주와 주고받은 문자', links: [['https://www.klac.or.kr', '대한법률구조공단으로 가기'], ['tel:132', '132']] },
+      docs: ['임대차계약서', '건물주와 주고받은 문자'], links: [['https://www.klac.or.kr', '대한법률구조공단으로 가기'], ['tel:132', '132']] },
     'https://www.gg.go.kr': { pill: '경기도 사이트', t: '경기 재도전학교', big: '재기 프로그램', sub: '경기도가 운영하는 재창업 · 재취업 교육',
       who: '폐업했거나 재기를 준비하는 경기도 소상공인', when: '공고가 나올 때', where: '경기도 누리집',
       ckh: '이런 걸 해요', checks: ['합숙 교육과 전문가 컨설팅', '재창업 · 재취업 준비'],
-      note: "경기도 누리집 검색창에 '재도전학교'를 입력해 공고를 찾으세요.", links: [['https://www.gg.go.kr', '경기도 누리집으로 가기']] },
+      path: ['경기도 누리집', '검색창', "'재도전학교' 입력"], links: [['https://www.gg.go.kr', '경기도 누리집으로 가기']] },
     'https://tasis.nts.go.kr/websquare/websquare.html?w2xPath=/cm/index.xml': { pill: '국세청 통계', t: '국세통계포털 · 생활업종 통계', big: '업종 평균 매출', sub: '시·군 · 업종별 사업자 수와 평균 매출',
       who: '누구나 (로그인 없음)', when: '언제든', where: '국세통계포털',
       ckh: '여기서 볼 수 있어요', checks: ['시·군과 업종을 고르면 평균 연매출을 볼 수 있어요', '사업자가 20명 이하인 업종은 공개되지 않아요'],
       links: [['https://tasis.nts.go.kr/websquare/websquare.html?w2xPath=/cm/index.xml', '국세통계포털로 가기']] },
     'https://www.bizinfo.go.kr': { pill: '중소벤처기업부 사이트', t: '기업마당', big: '지원사업 공고', sub: '중앙부처 · 지자체 · 유관기관 공고를 한곳에',
       who: '누구나', when: '언제든', where: '기업마당',
-      ckh: '여기서 할 수 있어요', checks: ['지역 · 분야로 지원사업 공고를 골라 볼 수 있어요', "검색창에 '소상공인'이나 '폐업'을 넣어 보세요"],
+      ckh: '여기서 할 수 있어요', checks: ['지역 · 분야로 지원사업 공고를 골라 볼 수 있어요'], path: ['지원사업 공고', "검색창에 '폐업' 입력", '지역: 경기'],
       links: [['https://www.bizinfo.go.kr', '기업마당으로 가기']] } };
   const SITEMAP = {};
   SITEINFO['https://www.sbiz.or.kr/nhrp/edc/stupAbout.do?pageGubun=1'] = { pill: '2026년 마감 · 2027년 1월 공고 예정', t: '희망리턴 재기사업화 (재창업 · 업종전환)', big: '최대 2,000만 원', sub: '교육 · 컨설팅 + 사업화 자금 (자부담 있음)',
