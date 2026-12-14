@@ -3690,7 +3690,8 @@
     $('go').click();
     if (PATH === 'think') show('s4'); else if (PATH === 'restart') { renderRestart(); show('s3'); }
     if (!noSum) openSum();
-    history.replaceState(null, '', location.pathname);
+    // 지금 화면을 기록에 남겨 둬요. 비워 두면 '이전'을 눌렀을 때 처음 화면으로 가 버렸어요
+    history.replaceState({ scr: cur, p: PATH }, '', location.pathname);
   }
   if (location.hash.length > 1) openShared();
 })();
