@@ -1743,7 +1743,7 @@
       path: ['고용24 구직 신청', '고용센터 방문', '수급자격 인정'], docs: ['부가가치세 신고서 (최근 1년)', '매출 감소 자료 (카드 매출 내역 등)'], dg: '자영업자 실업급여 신청', links: [['https://www.work24.go.kr', '고용24'], ['tel:1350', '1350']] },
     '새출발기금 채무조정': { pill: '2026.12.31 마감', t: '새출발기금 채무조정', big: '원금 감면', sub: '3개월 넘게 밀렸다면 원금 일부 감면 · 아니면 이자 · 기간 조정',
       who: '빚 부담이 큰 소상공인', when: '2026년 12월 31일까지', where: '새출발기금 누리집',
-      checks: ['2020년 4월~2025년 6월에 사업했어요', '대출을 갚기 힘들거나 이미 밀렸어요', '폐업했어도 신청할 수 있어요'], links: [['https://xn--jj0bzcx22cxqefnt.kr', '새출발기금.kr에서 신청'], ['tel:1660-1378', '1660-1378']] },
+      checks: ['2020년 4월~2025년 6월에 사업했어요', '대출을 갚기 힘들거나 이미 밀렸어요', '폐업했어도 신청할 수 있어요'], path: ['본인 확인', '채무조정 대상 자격 확인', '채무조정 신청'], pnote: '새출발기금.kr에 들어가면 이 순서로 진행돼요. 온라인이 어려우면 1660-1378이나 신용회복위원회 1600-5500에 전화해 방문 상담을 잡으면 돼요.', docs: ['대출 내역 (기관·잔액·금리·만기)'], dg: '대출 정리 · 채무조정 상담', links: [['https://xn--jj0bzcx22cxqefnt.kr', '새출발기금.kr에서 신청'], ['tel:1660-1378', '1660-1378']] },
     '사업정리 컨설팅': { pill: '2027년 1월 공고 예정', t: '사업정리 컨설팅 · 법률 자문', big: '무료', sub: '세무 · 부동산 · 심리 1:1 컨설팅 · 세금 신고 대행 · 임대차 · 노무 법률 자문',
       who: '폐업(예정) 사장님', when: '정리하기 전', where: '소상공인24 · 희망리턴',
       checks: ['2023년 이후 폐업했거나 폐업할 예정이에요'], note: '빚이 있으면 개인회생 · 신용회복 · 새출발기금으로 이어 줘요.', links: [['https://www.sbiz.or.kr/nhrp/cnsl/bsnsArngCnslInfo.do', '희망리턴패키지']] },
@@ -1892,9 +1892,12 @@
     else { const k = ORDER.indexOf(cur); if (k > 0) show(ORDER[k - 1], true); }
   });
   try { history.replaceState({ scr: 's0', p: 'think' }, ''); } catch (e) {}
+  let SHEET_POP = false; // 시트를 닫으려고 뒤로 간 것이면 화면은 그대로 둬요 (예전엔 처음 화면으로 넘어가는 경우가 있었음)
   window.addEventListener('popstate', e => {
-    const st = e.state || { scr: 's0' };
+    const wasSheet = SHEET_POP || !$('sheet').classList.contains('hidden'); SHEET_POP = false;
     $('sheet').classList.add('hidden');
+    if (wasSheet) return;
+    const st = e.state || { scr: 's0' };
     if (st.p && st.p !== PATH) setPath(st.p);
     show(st.scr || 's0', true);
   });
@@ -1938,7 +1941,7 @@
   $('loadMsg').remove();
   $('s2next').addEventListener('click', () => goAct($('s2next').dataset.a || (PATH === 'restart' ? 'move' : 'stay')));
   document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', () => show('s0')));
-  const closeSheet = () => { const open = !$('sheet').classList.contains('hidden'); $('sheet').classList.add('hidden'); if (open && history.state && history.state.sheet) history.back(); };
+  const closeSheet = () => { const open = !$('sheet').classList.contains('hidden'); $('sheet').classList.add('hidden'); if (open && history.state && history.state.sheet) { SHEET_POP = true; history.back(); } };
   $('sheetDim').addEventListener('click', closeSheet);
   // 아래로 끌어내려 닫기 (아이폰·안드로이드의 시트처럼). 맨 위까지 올린 상태에서 끌 때만 닫히고, 그 밖엔 평소처럼 스크롤
   const sheetBody = document.querySelector('#sheet .body'), sheetDim = $('sheetDim');
