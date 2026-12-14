@@ -69,7 +69,7 @@
   .soon div { padding: 8px 0; border-top: 1px solid #ffe8c2; } .soon > b + div { border-top: 0; }
   .soon .sn { flex: 1; min-width: 0; border: 0; background: none; padding: 0; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink); text-align: left; cursor: pointer; line-height: 1.35; } .soon .sn small { display: block; font-size: 12px; font-weight: 500; color: var(--sub); margin-top: 1px; }
   .soon .sgo { flex: none; background: var(--accent); color: #fff; border-radius: 10px; padding: 7px 10px; font-size: 13px; font-weight: 800; text-decoration: none; }
-  .soon .newb { font-style: normal; font-size: 10.5px; font-weight: 800; color: #fff; background: #12b886; border-radius: 5px; padding: 1px 5px; margin-right: 5px; vertical-align: 1px; }
+  .soon .newb, .alr .newb { font-style: normal; font-size: 10.5px; font-weight: 800; color: #fff; background: #12b886; border-radius: 5px; padding: 1px 5px; margin-right: 5px; vertical-align: 1px; }
   .soon .snote { margin: 6px 0 0; font-size: 11.5px; color: #8a6d3b; line-height: 1.45; }
   .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 14px; }
   .stats3 div { background: var(--gray); border-radius: 14px; padding: 12px 6px; text-align: center; }
@@ -641,7 +641,7 @@
   .pwl { display: grid; gap: 8px; margin-top: 8px; } .pwl button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; text-align: left; background: #eef5ff; border: 1.5px solid #b9d5ff; border-radius: 12px; padding: 10px 12px; font: inherit; color: var(--ink); cursor: pointer; }
   .pwl b { font-size: 15px; } .pwl small { grid-column: 1; font-size: 12.5px; color: var(--sub); font-weight: 600; } .pwl em { grid-row: 1 / 3; grid-column: 2; font-style: normal; color: #1b64da; font-weight: 800; }
   .nnone { display: block; margin-top: 6px; color: var(--sub); }
-  .smore { display: block; width: 100%; margin: 4px 0 2px; padding: 10px; background: #fff; border: 1px solid #f3dfb5; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; color: #b25e00; cursor: pointer; }
+  .smore .newb { vertical-align: 1px; margin-right: 2px; } .smore { display: block; width: 100%; margin: 4px 0 2px; padding: 10px; background: #fff; border: 1px solid #f3dfb5; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; color: #b25e00; cursor: pointer; }
   .scpath small { display: block; margin-top: 8px; font-size: 12.5px; color: #4e5968; line-height: 1.45; }
   .scl { margin-top: 6px; } .scf { font-size: 13.5px; color: var(--sub); background: #f7f9fb; border-radius: 10px; padding: 8px 11px; margin: 6px 0 0; } .scf b { color: var(--ink); }
   .qmore { display: block; margin-top: 6px; border: 0; background: #fff; color: var(--accent); font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 10px; padding: 8px 11px; cursor: pointer; }
@@ -2004,8 +2004,8 @@
   }
   // 홈에는 급한 2개만 보여 주고, 나머지는 마감 알림 탭에서 봐요
   function soonTrim() { const box = $('soonBox'), rows = [...box.children].filter(el => el.tagName === 'DIV'); if (rows.length <= 2) return;
-    rows.slice(2).forEach(el => el.classList.add('hidden'));
-    box.querySelector('.snote').insertAdjacentHTML('beforebegin', `<button type="button" class="smore" id="soonMore">마감 알림에서 ${rows.length}개 모두 보기 ›</button>`);
+    const rest = rows.slice(2), nNew = rest.filter(el => el.classList.contains('auto')).length; rest.forEach(el => el.classList.add('hidden'));
+    box.querySelector('.snote').insertAdjacentHTML('beforebegin', `<button type="button" class="smore" id="soonMore">${nNew ? `<em class="newb">새 공고</em> ${nNew}개 더 있어요` : `${rest.length}개 더 있어요`} · 마감 알림에서 보기 ›</button>`);
     $('soonMore').onclick = () => tabOpen('alert'); }
   loadNoti();
 
@@ -3540,7 +3540,7 @@
       const open = L.filter(x => dl(x[2]) >= 0), done = L.filter(x => dl(x[2]) < 0);
       h = `<h2 class="tbh">마감 알림</h2><p class="tbl">놓치면 못 받는 날짜를 모았어요. 누르면 조건과 신청처가 나와요.</p>
         <div class="alh">지금 신청할 수 있어요</div>${open.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill">${dl(x[2]) === 0 ? '오늘 마감' : 'D-' + dl(x[2])}</span></button>`).join('') || '<p class="cnote">지금 열려 있는 신청이 없어요.</p>'}
-        ${!NOTI.length && NOTI_OK ? `<div class="alh">새로 나온 공고</div><p class="cnote">지금은 새로 나온 폐업 · 재기 공고가 없어요. 매일 아침 기업마당 공고를 자동으로 확인해요 (${notiAt()} 확인).</p>` : ''}${NOTI.length ? `<div class="alh">새로 나온 공고 <small style="font-weight:600;color:var(--sub)">· 매일 자동 확인 (${esc(NOTI_AT)})</small></div>${NOTI.map((x, i) => `<button type="button" class="alr" data-ni="${i}"><span class="t"><b>${esc(x.t)}</b><small>${esc(x.org)} · 원문에서 조건 확인</small></span><span class="pill">${x.start && dl(x.start) > 0 ? x.start.slice(5).replace('-', '.') + ' 접수' : x.end ? (dl(x.end) === 0 ? '오늘 마감' : 'D-' + dl(x.end)) : '확인'}</span></button>`).join('')}` : ''}
+        ${!NOTI.length && NOTI_OK ? `<div class="alh">새로 나온 공고</div><p class="cnote">지금은 새로 나온 폐업 · 재기 공고가 없어요. 매일 아침 기업마당 공고를 자동으로 확인해요 (${notiAt()} 확인).</p>` : ''}${NOTI.length ? `<div class="alh">새로 나온 공고 <small style="font-weight:600;color:var(--sub)">· 매일 자동 확인 (${esc(NOTI_AT)})</small></div>${NOTI.map((x, i) => `<button type="button" class="alr" data-ni="${i}"><span class="t"><b>${esc(x.t)}</b><small><em class="newb">새 공고</em>${esc(x.org)} · 원문에서 조건 확인</small></span><span class="pill">${x.start && dl(x.start) > 0 ? x.start.slice(5).replace('-', '.') + ' 접수' : x.end ? (dl(x.end) === 0 ? '오늘 마감' : 'D-' + dl(x.end)) : '확인'}</span></button>`).join('')}` : ''}
         <div class="alh">곧 공고가 나와요</div>${N.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill b">예정</span></button>`).join('')}
         ${done.length ? `<div class="alh">마감됐어요</div>${done.map(x => `<button type="button" class="alr" data-sup="${x[0]}"><span class="t"><b>${x[0]}</b><small>${x[1]}</small></span><span class="pill g">마감</span></button>`).join('')}` : ''}
         <p class="cnote" style="margin-top:12px">휴대폰 알림은 보내지 않아요. 폐업 정리 플랜에서 '캘린더에 넣기'를 누르면 하루 전에 휴대폰 캘린더가 알려 줘요.</p>`;
