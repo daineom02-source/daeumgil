@@ -13,6 +13,8 @@ API = 'https://www.bizinfo.go.kr/uss/rss/bizinfoApi.do'
 
 # 제목에 이 단어가 있으면 폐업 · 재기 관련 공고로 봐요
 KEEP = ['폐업', '재기', '희망리턴', '사업정리', '재창업', '점포철거', '철거', '원상복구', '새출발', '전직장려', '재도전', '채무조정', '재도약', '업종전환']
+# 해시태그로만 걸린 공고는 사업 설명에 이 단어가 있어야 담아요 ('재기'는 '재기획' 같은 말에도 걸려서 뺐어요)
+STRONG = ['폐업', '재창업', '희망리턴', '사업정리', '새출발기금', '채무조정']
 # 전체 목록 말고도 이 해시태그로 한 번씩 더 찾아요 (최근 공고가 많아 관련 공고가 밀려나는 것을 막아요)
 TAGS = ['폐업', '재기', '재창업', '희망리턴', '사업정리']
 # 특정 사건 피해자만 받는 좁은 공고는 빼요 (예: '○○ 피해 소상공인')
@@ -104,7 +106,11 @@ def main():
         field = pick(r, 'pldirSportRealmLclasCodeNm', 'lcategory')
         per = pick(r, 'reqstBeginEndDe', 'reqstDt', 'rceptPd')
         tags = pick(r, 'hashTags', 'hashtags')
-        if not t or not any(k in (t + ' ' + tags) for k in KEEP):
+        # 제목에 폐업·재기 단어가 있으면 담아요. 해시태그에만 있으면 사업 설명에도 그 단어가 있어야 담아요
+        # (해시태그만 보면 입점 지원 · 원단 지원 같은 관계없는 공고가 섞여 들어와서)
+        in_t = any(k in t for k in KEEP)
+        in_tag = any(k in tags for k in KEEP) and any(k in summ for k in STRONG)
+        if not t or not (in_t or in_tag):
             continue
         hit += 1
         if NARROW.search(t) or NARROW.search(who):
