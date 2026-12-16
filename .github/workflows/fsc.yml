@@ -3,10 +3,6 @@ name: 금융위 개인사업자 데이터 받기
 on:
   workflow_dispatch:         # Actions 탭에서 "Run workflow"로 실행 (자료가 1년에 한 번 바뀌어서 자동 실행은 안 함)
     inputs:
-      ops:
-        description: '받을 오퍼레이션 (쉼표로 구분, 비우면 기본 7개)'
-        required: false
-        default: ''
       basym:
         description: '기준년월 (예: 202606, 비우면 전체)'
         required: false
@@ -16,9 +12,21 @@ permissions:
   contents: write
 
 jobs:
-  fsc:
+  fetch:
+    # 오퍼레이션 7개를 따로따로 동시에 받는다 (하나가 늦거나 실패해도 나머지는 저장됨)
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        op:
+          - GetSBProfileInfoService/getOtlInfo
+          - GetSBProfileInfoService/getCsdoStatus
+          - GetSBBankingInfoService/getGrnBalInfo
+          - GetSBBankingInfoService/getDpstLoanInfo
+          - GetSBFinanceInfoService/getFnafInfo
+          - GetSBFinanceInfoService/getDbtInfo
+          - GetSBCreditInfoService/getEvlInfo
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,10 +35,33 @@ jobs:
       - name: 경기도 자료 받기
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/fetch_fsc.py "${{ github.event.inputs.ops }}" "${{ github.event.inputs.basym }}"
+          FSC_MINUTES: '320'   # 320분이 지나면 받은 데까지 저장
+        run: python -u scripts/fetch_fsc.py "${{ matrix.op }}" "${{ github.event.inputs.basym }}"
+      - name: 이름 만들기
+        id: nm
+        run: echo "name=$(basename '${{ matrix.op }}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fsc-${{ steps.nm.outputs.name }}
+          path: data/fsc
+          if-no-files-found: ignore
+
+  save:
+    # 다 끝나면(일부 실패해도) 받은 것만 모아서 한 번에 저장
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fsc-*
+          path: data/fsc
+          merge-multiple: true
       - name: 저장
         run: |
+          ls -la data/fsc || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/fsc
-          if git diff --cached --quiet; then echo "바뀐 것 없음"; else git commit -m "금융위 개인사업자 데이터 (경기)" && git push; fi
+          if git diff --cached --quiet; then echo "받은 것 없음"; else git commit -m "금융위 개인사업자 데이터 (경기)" && git push; fi
