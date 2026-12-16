@@ -6,7 +6,7 @@
 - 실행: python scripts/fetch_fsc.py [오퍼레이션 목록] [기준년월]
   오퍼레이션 목록 예: GetSBProfileInfoService/getOtlInfo,GetSBBankingInfoService/getGrnBalInfo
 """
-import csv, json, os, sys, time, urllib.parse, urllib.request
+import csv, gzip, json, os, sys, time, urllib.parse, urllib.request
 from collections import Counter
 
 BASE = 'https://apis.data.go.kr/1160100/service/'
@@ -18,7 +18,8 @@ SIGUN = ['가평군', '고양시', '과천시', '광명시', '광주시', '구�
 # 지역(bizAreaNm)으로 거를 수 없는 오퍼레이션: 전국을 받아서 경기도만 남긴다
 NO_AREA = {'getCsdoStatus'}
 DEFAULT_OPS = ('GetSBProfileInfoService/getOtlInfo,GetSBProfileInfoService/getCsdoStatus,'
-               'GetSBBankingInfoService/getGrnBalInfo,GetSBBankingInfoService/getDpstLoanInfo')
+               'GetSBBankingInfoService/getGrnBalInfo,GetSBBankingInfoService/getDpstLoanInfo,'
+               'GetSBFinanceInfoService/getFnafInfo,GetSBFinanceInfoService/getDbtInfo')
 ROWS = 1000
 DAILY_LIMIT = 9500  # 오퍼레이션마다 하루 10,000번. 여유를 둔다
 
@@ -92,14 +93,18 @@ def main():
         cols = sorted({k for x in rows for k in x})
         cnt = Counter(tuple(str(x.get(c, '')) for c in cols) for x in rows)
         name = op + (f'_{bas}' if bas else '')
-        with open(os.path.join(OUT, name + '.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+        # 금액처럼 값이 제각각인 자료는 묶어도 줄이 많아서, 10만 줄이 넘으면 압축(.csv.gz)해 저장한다 (GitHub 파일 100MB 제한)
+        big = len(cnt) > 100000
+        fn = os.path.join(OUT, name + ('.csv.gz' if big else '.csv'))
+        opener = (lambda: gzip.open(fn, 'wt', newline='', encoding='utf-8-sig')) if big else (lambda: open(fn, 'w', newline='', encoding='utf-8-sig'))
+        with opener() as f:
             w = csv.writer(f); w.writerow(cols + ['건수'])
             for k, v in sorted(cnt.items()):
                 w.writerow(list(k) + [v])
         meta[name] = {'오퍼레이션': path, '기준년월_요청': bas or '전체', '받은_경기_행수': len(rows), '묶은_행수': len(cnt),
                       '열': cols, '기준년월_값': dict(Counter(str(x.get('basYm', '')) for x in rows)),
                       '시군별_totalCount': totals, '호출수': used, '받은날': time.strftime('%Y-%m-%d')}
-        print(f'  → {name}.csv : 경기 {len(rows):,}건 → {len(cnt):,}줄로 묶음 (호출 {used}번)')
+        print(f'  → {os.path.basename(fn)} : 경기 {len(rows):,}건 → {len(cnt):,}줄로 묶음 (호출 {used}번)')
     with open(meta_path, 'w', encoding='utf-8') as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
 
