@@ -1,0 +1,32 @@
+{
+ "getCsdoStatus": {
+  "오퍼레이션": "GetSBProfileInfoService/getCsdoStatus",
+  "기준년월_요청": "전체",
+  "받은_경기_행수": 556,
+  "묶은_행수": 484,
+  "열": [
+   "basYm",
+   "bizAreaNm",
+   "bizBzcCd",
+   "bizBzcCdNm",
+   "csdoClsfNm",
+   "empeCntNm",
+   "estbYr",
+   "rprAggrNm",
+   "rprSexNm"
+  ],
+  "기준년월_값": {
+   "202606": 209,
+   "202306": 58,
+   "202506": 165,
+   "202406": 93,
+   "202208": 31
+  },
+  "시군별_totalCount": {
+   "전국": 2396
+  },
+  "호출수": 3,
+  "받은날": "2026-12-16",
+  "시간이_다돼_중간에_멈춤": false
+ }
+}
