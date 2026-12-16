@@ -19,7 +19,8 @@ SIGUN = ['가평군', '고양시', '과천시', '광명시', '광주시', '구�
 NO_AREA = {'getCsdoStatus'}
 DEFAULT_OPS = ('GetSBProfileInfoService/getOtlInfo,GetSBProfileInfoService/getCsdoStatus,'
                'GetSBBankingInfoService/getGrnBalInfo,GetSBBankingInfoService/getDpstLoanInfo,'
-               'GetSBFinanceInfoService/getFnafInfo,GetSBFinanceInfoService/getDbtInfo')
+               'GetSBFinanceInfoService/getFnafInfo,GetSBFinanceInfoService/getDbtInfo,'
+               'GetSBCreditInfoService/getEvlInfo')
 ROWS = 1000
 DAILY_LIMIT = 9500  # 오퍼레이션마다 하루 10,000번. 여유를 둔다
 
