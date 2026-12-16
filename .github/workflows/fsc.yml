@@ -4,7 +4,7 @@ on:
   workflow_dispatch:         # Actions 탭에서 "Run workflow"로 실행 (자료가 1년에 한 번 바뀌어서 자동 실행은 안 함)
     inputs:
       ops:
-        description: '받을 오퍼레이션 (쉼표로 구분, 비우면 기본 6개)'
+        description: '받을 오퍼레이션 (쉼표로 구분, 비우면 기본 7개)'
         required: false
         default: ''
       basym:
