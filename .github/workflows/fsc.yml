@@ -1,0 +1,36 @@
+name: 금융위 개인사업자 데이터 받기
+
+on:
+  workflow_dispatch:         # Actions 탭에서 "Run workflow"로 실행 (자료가 1년에 한 번 바뀌어서 자동 실행은 안 함)
+    inputs:
+      ops:
+        description: '받을 오퍼레이션 (쉼표로 구분, 비우면 기본 3개)'
+        required: false
+        default: ''
+      basym:
+        description: '기준년월 (예: 202606, 비우면 전체)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  fsc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 경기도 자료 받기
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python scripts/fetch_fsc.py "${{ github.event.inputs.ops }}" "${{ github.event.inputs.basym }}"
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fsc
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; else git commit -m "금융위 개인사업자 데이터 (경기)" && git push; fi
