@@ -17,7 +17,8 @@ SIGUN = ['가평군', '고양시', '과천시', '광명시', '광주시', '구�
          '용인시', '의왕시', '의정부시', '이천시', '파주시', '평택시', '포천시', '하남시', '화성시']
 # 지역(bizAreaNm)으로 거를 수 없는 오퍼레이션: 전국을 받아서 경기도만 남긴다
 NO_AREA = {'getCsdoStatus'}
-DEFAULT_OPS = 'GetSBProfileInfoService/getOtlInfo,GetSBProfileInfoService/getCsdoStatus,GetSBBankingInfoService/getGrnBalInfo'
+DEFAULT_OPS = ('GetSBProfileInfoService/getOtlInfo,GetSBProfileInfoService/getCsdoStatus,'
+               'GetSBBankingInfoService/getGrnBalInfo,GetSBBankingInfoService/getDpstLoanInfo')
 ROWS = 1000
 DAILY_LIMIT = 9500  # 오퍼레이션마다 하루 10,000번. 여유를 둔다
 
