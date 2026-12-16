@@ -22,6 +22,8 @@ DEFAULT_OPS = ('GetSBProfileInfoService/getOtlInfo,GetSBProfileInfoService/getCs
                'GetSBFinanceInfoService/getFnafInfo,GetSBFinanceInfoService/getDbtInfo,'
                'GetSBCreditInfoService/getEvlInfo')
 ROWS = 1000
+START = time.time()
+DEADLINE = float(os.environ.get('FSC_MINUTES', '330')) * 60  # 이 시간이 지나면 받은 데까지 저장하고 끝낸다
 DAILY_LIMIT = 9500  # 오퍼레이션마다 하루 10,000번. 여유를 둔다
 
 
@@ -53,12 +55,17 @@ def fetch(path, base_params, budget):
     rows, used = list(first), 1
     pages = -(-total // ROWS) if total else 1
     for p in range(2, pages + 1):
+        if time.time() - START > DEADLINE:
+            print(f'  ! 시간이 다 돼서 {p - 1}/{pages}쪽까지만 받음', flush=True)
+            break
         if used >= budget:
             print(f'  ! 하루 호출 한도에 가까워 {p - 1}/{pages}쪽에서 멈춤 (내일 이어서 실행)')
             break
         _, items = call(path, dict(base_params, pageNo=p, numOfRows=ROWS))
         rows += items; used += 1
-        time.sleep(0.15)
+        if p % 50 == 0:
+            print(f'    {p}/{pages}쪽 ({int(time.time() - START) // 60}분)', flush=True)
+        time.sleep(0.1)
     return total, rows, used
 
 
@@ -68,9 +75,8 @@ def main():
     ops = [o.strip().strip('/') for o in (sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else DEFAULT_OPS).split(',') if o.strip()]
     bas = sys.argv[2].strip() if len(sys.argv) > 2 else ''
     os.makedirs(OUT, exist_ok=True)
-    meta_path = os.path.join(OUT, 'meta.json')
-    meta = json.load(open(meta_path, encoding='utf-8')) if os.path.exists(meta_path) else {}
     for path in ops:
+        meta = {}
         op = path.split('/')[-1]
         base = {'basYm': bas} if bas else {}
         rows, used, totals = [], 0, {}
@@ -85,7 +91,9 @@ def main():
                 # 이름이 겹치는 다른 지역(예: 광주광역시)이 섞이지 않게 한 번 더 거른다
                 r = [x for x in r if str(x.get('bizAreaNm', '')).startswith('경기도 ' + sg)]
                 totals[sg] = t; used += u; rows += r
-                print(f'  {sg}: {t:,}건')
+                print(f'  {sg}: {t:,}건 ({int(time.time() - START) // 60}분)', flush=True)
+                if time.time() - START > DEADLINE:
+                    print('  ! 시간이 다 돼서 여기까지만 저장'); break
                 if used >= DAILY_LIMIT:
                     print('  ! 하루 호출 한도에 가까워 여기서 멈춤'); break
         if not rows:
@@ -104,10 +112,11 @@ def main():
                 w.writerow(list(k) + [v])
         meta[name] = {'오퍼레이션': path, '기준년월_요청': bas or '전체', '받은_경기_행수': len(rows), '묶은_행수': len(cnt),
                       '열': cols, '기준년월_값': dict(Counter(str(x.get('basYm', '')) for x in rows)),
-                      '시군별_totalCount': totals, '호출수': used, '받은날': time.strftime('%Y-%m-%d')}
+                      '시군별_totalCount': totals, '호출수': used, '받은날': time.strftime('%Y-%m-%d'),
+                      '시간이_다돼_중간에_멈춤': time.time() - START > DEADLINE}
+        with open(os.path.join(OUT, 'meta_' + name + '.json'), 'w', encoding='utf-8') as mf:
+            json.dump(meta, mf, ensure_ascii=False, indent=1)
         print(f'  → {os.path.basename(fn)} : 경기 {len(rows):,}건 → {len(cnt):,}줄로 묶음 (호출 {used}번)')
-    with open(meta_path, 'w', encoding='utf-8') as f:
-        json.dump(meta, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':
